@@ -9,8 +9,8 @@ Plan the change. Don't make it. The argument is the request.
 
 ## Before starting
 
-- Run the `agent-plugin:gather-context` skill with the request as its focus. Read `.context/index.md`, the focus file, and the area files the request touches.
-- Read the root `AGENTS.md` and any nested ones on the path.
+- Run the `agent-plugin:gather-context` skill with the request as its focus. Read `.agent/context/index.md`, the focus file, and the area files the request touches.
+- Read the root `AGENTS.md` and any nested ones on the path. Project docs are under `.agent/` when `.agent/AGENTS.md` exists, mirroring the repo's paths, and at the repo root otherwise.
 - Read the code the change touches yourself. Trace the real flow end to end, and find every caller of anything you plan to change.
 
 ## Rules

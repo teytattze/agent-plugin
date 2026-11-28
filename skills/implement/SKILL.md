@@ -9,8 +9,8 @@ Write the test, make it pass, get it reviewed, clean it up, get it reviewed agai
 
 ## Before starting
 
-- Run the `agent-plugin:gather-context` skill with the request as its focus, unless your caller says context is already gathered and names the focus file. Read `.context/index.md`, the focus file, and the area files the request touches to find the files, tests, and existing code the slices touch.
-- Read the request and the code it touches. Read the root `AGENTS.md` and any nested ones on the path.
+- Run the `agent-plugin:gather-context` skill with the request as its focus, unless your caller says context is already gathered and names the focus file. Read `.agent/context/index.md`, the focus file, and the area files the request touches to find the files, tests, and existing code the slices touch.
+- Read the request and the code it touches. Read the root `AGENTS.md` and any nested ones on the path. Project docs are under `.agent/` when `.agent/AGENTS.md` exists, mirroring the repo's paths, and at the repo root otherwise.
 - Find the test command. Run the suite once. If it's already red, stop and tell the user.
 - Split the work into slices: one observable behavior each. Run the cycle once per slice.
 
@@ -18,7 +18,7 @@ Write the test, make it pass, get it reviewed, clean it up, get it reviewed agai
 
 - Spawn a new sub-agent for every phase, including every retry. Never reuse or message an earlier one.
 - Spawn it with `model: "opus"` and `effort: "medium"`.
-- Give it only what it needs: the user's request, the slice, the test command, the relevant file paths, the `.context/` focus and area files to read first, and, on a retry, the findings it must address. Don't pass your own reasoning or earlier agents' explanations.
+- Give it only what it needs: the user's request, the slice, the test command, the relevant file paths, the `.agent/context/` focus and area files to read first, and, on a retry, the findings it must address. Don't pass your own reasoning or earlier agents' explanations.
 - Tell it to report the files it changed and the suite output.
 - After it returns, run the suite yourself and check the result matches what the phase requires before moving on.
 
