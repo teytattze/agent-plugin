@@ -1,6 +1,6 @@
 ---
 name: project-docs
-description: Write, update, or review a repo's AGENTS.md, README.md, PRODUCT.md, and doc/engineering/ rule files using a fixed, lean section convention. Use when creating or editing any of these files, bootstrapping project docs, restructuring existing docs, or deciding which file a piece of project information belongs in.
+description: Write, update, or review a repo's README.md and its `.agent-plugin/` docs (AGENTS.md, PRODUCT.md, and doc/engineering/ rule files) using a fixed, lean section convention. Use when creating or editing any of these files, bootstrapping project docs, restructuring existing docs, or deciding which file a piece of project information belongs in.
 ---
 
 # Project docs
@@ -15,29 +15,18 @@ Three files, one reader each, plus engineering rule files. Every fact lives in e
 | `doc/engineering/AGENTS.md` | A coding agent looking for a rule | Index |
 | `doc/engineering/<topic>.md` | A coding agent applying a rule | Rule · Reference |
 
-To create a file, start from its template in `references/`, at the same relative path (`doc/engineering/topic.md` for a topic file). Replace every `<placeholder>`, and fix the links for nested files.
-
-## Docs root
-
-Every path in this skill is relative to the docs root.
-
-- **Own repo**: the docs root is the repo root, and the docs are committed.
-- **Overlay**: when `.agent-plugin/AGENTS.md` exists, the docs root is `.agent-plugin/`. The docs are local and git-ignored, for a codebase that keeps its own docs. The `agent-plugin:setup-codebase` skill creates it.
-
-In an overlay:
-
-- Write only `AGENTS.md` and `doc/engineering/`. The codebase's own `README.md` and product docs stay the source for theirs: link to them from Reference.
-- A nested file mirrors the repo path, so the docs for `apps/web/` are `.agent-plugin/apps/web/AGENTS.md` and `.agent-plugin/apps/web/doc/engineering/`.
-- Paths in Structure and globs in `paths:` are still relative to the repo root.
-- Don't create `CLAUDE.md` files. The root `CLAUDE.local.md` loads `.agent-plugin/AGENTS.md`.
-- Never edit the codebase's own tracked docs to match this convention.
+To create a file, start from its template in `references/` (`doc/engineering/topic.md` for a topic file). Replace every `<placeholder>`, and fix the links for nested files.
 
 ## Placement
 
-- `PRODUCT.md` lives only at the repo root. There is one per repo.
-- `README.md` and `AGENTS.md` live at the root and may also be nested in any directory that needs its own. A nested file covers only its directory's subtree. It inherits everything from its parents and links up instead of repeating them.
-- `doc/engineering/` lives at the repo root and holds repo-wide rules. Add a `<topic>.md` when a topic has its first rule.
-- In a monorepo, an app or package with its own rules gets its own `doc/engineering/` at its root, such as `apps/web/doc/engineering/`. It covers only that app. It inherits the root's rules and doesn't repeat them.
+- Everything except `README.md` lives under `.agent-plugin/` at the repo root. Paths in this skill are relative to it unless they say otherwise.
+- `README.md` lives in the repo itself, at the root, and may be nested in any directory that needs its own.
+- `PRODUCT.md` lives only at `.agent-plugin/PRODUCT.md`. There is one per repo.
+- `AGENTS.md` lives at `.agent-plugin/AGENTS.md`. A directory that needs its own gets one at the mirrored path, so `apps/web/` has `.agent-plugin/apps/web/AGENTS.md`. A nested file covers only its directory's subtree. It inherits everything from its parents and links up instead of repeating them.
+- `doc/engineering/` lives at `.agent-plugin/doc/engineering/` and holds repo-wide rules. Add a `<topic>.md` when a topic has its first rule.
+- In a monorepo, an app or package with its own rules gets its own `doc/engineering/` at the mirrored path, such as `.agent-plugin/apps/web/doc/engineering/`. It covers only that app. It inherits the root's rules and doesn't repeat them.
+- Paths in Structure and globs in `paths:` are relative to the repo root, not to `.agent-plugin/`.
+- A codebase set up with the `agent-plugin:setup-codebase` skill keeps its own docs, and `.agent-plugin/` is git-ignored there. Don't write `README.md` or `PRODUCT.md` in it, and never edit its tracked docs to match this convention. Link to them from Reference instead.
 
 Each section is a `##` heading with exactly that name. Add no other sections. If a section has nothing true to say yet, write `None.` under it.
 
@@ -61,7 +50,7 @@ Each section is a `##` heading with exactly that name. Add no other sections. If
 - **Rule**: conventions and constraints an agent would get wrong unless told. Write each as a one-line imperative. Design, code-style, and convention rules go in a `doc/engineering/` topic file instead.
 - **Reference**: links to README.md, PRODUCT.md, and external docs. Don't copy their content. Every `AGENTS.md` links here to the nearest `doc/engineering/AGENTS.md`: its own app's if there is one, otherwise the root's.
 
-Next to every `AGENTS.md`, root or nested, there must be a `CLAUDE.md` that contains only `@AGENTS.md`, so Claude Code loads it. If it's missing, create it.
+Claude Code must load the root one: `CLAUDE.md` or `CLAUDE.local.md` at the repo root must contain the line `@.agent-plugin/AGENTS.md`. If neither does, add it to `CLAUDE.local.md` when `.agent-plugin/` is git-ignored, and to `CLAUDE.md` otherwise. Nested ones aren't loaded automatically. Skills read them.
 
 ## doc/engineering/
 

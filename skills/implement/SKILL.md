@@ -10,7 +10,7 @@ Write the test, make it pass, get it reviewed, clean it up, get it reviewed agai
 ## Before starting
 
 - Run the `agent-plugin:gather-context` skill with the request as its focus, unless your caller says context is already gathered and names the focus file. Read `.agent-plugin/context/index.md`, the focus file, and the area files the request touches to find the files, tests, and existing code the slices touch.
-- Read the request and the code it touches. Read the root `AGENTS.md` and any nested ones on the path. Project docs are under `.agent-plugin/` when `.agent-plugin/AGENTS.md` exists, mirroring the repo's paths, and at the repo root otherwise.
+- Read the request and the code it touches. Read `.agent-plugin/AGENTS.md` and any nested ones on the path. They mirror the repo's paths under `.agent-plugin/`.
 - Find the test command. Run the suite once. If it's already red, stop and tell the user.
 - Split the work into slices: one observable behavior each. Run the cycle once per slice.
 

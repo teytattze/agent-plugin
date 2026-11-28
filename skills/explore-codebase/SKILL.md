@@ -16,7 +16,7 @@ If the caller names the areas to explore, explore exactly those and skip the spl
 ## Plan
 
 - Read the `agent-plugin:project-docs` skill. It says where the project docs live and what each one holds.
-- List the top-level layout yourself (`git ls-files`, or the directory tree), and read the root `README.md`, and the docs root's `AGENTS.md` and `doc/engineering/AGENTS.md` if present.
+- List the top-level layout yourself (`git ls-files`, or the directory tree), and read the root `README.md`, `.agent-plugin/AGENTS.md`, and `.agent-plugin/doc/engineering/AGENTS.md` if present.
 - Split the codebase into 3–6 independent areas: by top-level directory, package, or layer. Weight the split toward the focus.
 
 ## Spawn
@@ -39,7 +39,7 @@ If the caller names the areas to explore, explore exactly those and skip the spl
     ### External dependencies
     ### Tests
     ### Docs
-    <the area's `AGENTS.md` and `doc/engineering/` files>
+    <the area's `AGENTS.md` and `doc/engineering/` files under `.agent-plugin/`>
 
     ### Focus: <focus>
     <anything touching the focus, in more detail>
