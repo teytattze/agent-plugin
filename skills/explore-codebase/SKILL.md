@@ -11,7 +11,7 @@ You orchestrate. Sub-agents explore one area each. You merge.
 
 The skill's argument is the focus. Every sub-agent gets it. With no argument, explore the whole codebase evenly.
 
-If the caller names the areas to explore, explore exactly those and skip the split.
+If the caller names the areas to explore, explore exactly those and skip the split. If the caller asks for focus only, each sub-agent returns just its `## Area` heading and `### Focus` section.
 
 ## Plan
 
