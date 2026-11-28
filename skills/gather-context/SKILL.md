@@ -56,7 +56,7 @@ areas: <the area paths it covers>
 - Delete `.agent-plugin/context/` if it exists.
 - Run the `agent-plugin:explore-codebase` skill with no focus, so the map serves every request.
 - Write each area's report to its file, then write the index.
-- Keep it out of git: if `git check-ignore -q .agent-plugin/context` fails, append `.agent-plugin/context/` to the file `git rev-parse --git-path info/exclude` names.
+- Keep it out of git: if `git check-ignore -q .agent-plugin` fails, append `.agent-plugin/` to the file `git rev-parse --git-path info/exclude` names.
 
 **Refresh**
 - Match each changed file to the area whose path contains it. A file in no area gets a new area.

@@ -2,7 +2,7 @@
 
 ## Overview
 
-<One or two sentences on what this is.> See [PRODUCT.md](.agent-plugin/PRODUCT.md) for why it exists.
+<One or two sentences on what this is.> See [PRODUCT.md](PRODUCT.md) for why it exists.
 
 ## Project Setup
 
@@ -23,4 +23,4 @@ cd <repo>
 
 ## Reference
 
-- [PRODUCT.md](.agent-plugin/PRODUCT.md)
+- [PRODUCT.md](PRODUCT.md)

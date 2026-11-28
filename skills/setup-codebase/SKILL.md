@@ -5,14 +5,14 @@ description: Set up a codebase you don't own for this plugin. Copies its existin
 
 # Set up codebase
 
-A codebase has its own docs layout and its own agent config. This skill gives it this plugin's docs as a local copy, and switches the codebase's agent config off so the two don't mix.
+A codebase has its own docs layout and its own agent config. This skill gives it this plugin's layout as a local overlay, and switches the codebase's agent config off so the two don't mix.
 
 - Everything is local to you. Never edit, delete, stage, or commit a tracked file. Never edit `.gitignore`.
 - Run from the repo root. Safe to run again: it updates what is there.
 
 ## Layout
 
-- `.agent-plugin/AGENTS.md`, `.agent-plugin/doc/engineering/`: the project docs, as the `agent-plugin:project-docs` skill defines them.
+- `.agent-plugin/AGENTS.md`, `.agent-plugin/doc/engineering/`: the project docs, as the `agent-plugin:project-docs` skill defines them for an overlay.
 - `.agent-plugin/context/`: written later by `agent-plugin:gather-context`.
 - `.agent-plugin/sources.md`: what was copied from where, and what was left out.
 - `CLAUDE.local.md`: loads `.agent-plugin/AGENTS.md` into every session.
@@ -42,7 +42,7 @@ Read every file found, and any file they import or link to for rules.
 
 ## 3. Copy
 
-Run the `agent-plugin:project-docs` skill to write the docs from the inventory.
+Run the `agent-plugin:project-docs` skill to write the overlay docs from the inventory.
 
 - Keep every rule that still holds. Rewrite each as a one-line imperative and file it by topic, with the globs it applies to.
 - From a skill, command, or agent, take the conventions it encodes, such as commit format, branch names, or test layout. Leave its workflow behind.
@@ -52,7 +52,7 @@ Run the `agent-plugin:project-docs` skill to write the docs from the inventory.
 - Leave out rules about tools you are switching off, such as when to run one of the codebase's own skills.
 - On a rerun, add what is new and remove rules whose source is gone. Keep rules the user added by hand: a rule with no source in `sources.md` is theirs.
 
-Write `.agent-plugin/sources.md`: one line per source file saying which doc its rules went to, then a `## Left out` list with the reason for each.
+Write `.agent-plugin/sources.md`: one line per source file saying which overlay file its rules went to, then a `## Left out` list with the reason for each.
 
 ## 4. Load
 

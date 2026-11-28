@@ -10,7 +10,7 @@ You orchestrate. Sub-agents implement and review. Every step runs in a new, fres
 ## Before starting
 
 - Run the `agent-plugin:gather-context` skill with the request as its focus. Read `.agent-plugin/context/index.md`, the focus file, and the area files the request touches.
-- Read `.agent-plugin/AGENTS.md` and any nested ones on the path. They mirror the repo's paths under `.agent-plugin/`.
+- Read the root `AGENTS.md` and any nested ones on the path. Project docs are under `.agent-plugin/` when `.agent-plugin/AGENTS.md` exists, mirroring the repo's paths, and at the repo root otherwise.
 - Find the test command. Run the suite once. If it's already red, stop and tell the user.
 
 ## Waves
