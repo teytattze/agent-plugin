@@ -22,7 +22,7 @@ You orchestrate. Spawn every sub-agent below in a single message so they run in 
 - Flag injection, missing auth, unvalidated untrusted input, and leaked secrets. Name how each is exploited.
 
 **Conventions** (you, plus 1 sub-agent per topic)
-- Find the docs root: `.agent/` when `.agent/AGENTS.md` exists, where docs mirror the repo's paths, and the repo root otherwise.
+- Find the docs root: `.agent-plugin/` when `.agent-plugin/AGENTS.md` exists, where docs mirror the repo's paths, and the repo root otherwise.
 - Read the root `AGENTS.md` and every nested `AGENTS.md` on the path to each changed file. Check the change against their Rule sections yourself.
 - Read the root `doc/engineering/AGENTS.md` and, in a monorepo, the one in each changed file's app, if they exist. A topic applies when a changed file matches a glob in its Paths column.
 - Give each topic's sub-agent its rule file (plus the app's file of the same name, if there is one, which wins inside that app) and only the changed files that match its globs. It checks that topic's rules only.

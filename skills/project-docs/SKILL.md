@@ -22,14 +22,14 @@ To create a file, start from its template in `references/`, at the same relative
 Every path in this skill is relative to the docs root.
 
 - **Own repo**: the docs root is the repo root, and the docs are committed.
-- **Overlay**: when `.agent/AGENTS.md` exists, the docs root is `.agent/`. The docs are local and git-ignored, for a codebase that keeps its own docs. The `agent-plugin:setup-codebase` skill creates it.
+- **Overlay**: when `.agent-plugin/AGENTS.md` exists, the docs root is `.agent-plugin/`. The docs are local and git-ignored, for a codebase that keeps its own docs. The `agent-plugin:setup-codebase` skill creates it.
 
 In an overlay:
 
 - Write only `AGENTS.md` and `doc/engineering/`. The codebase's own `README.md` and product docs stay the source for theirs: link to them from Reference.
-- A nested file mirrors the repo path, so the docs for `apps/web/` are `.agent/apps/web/AGENTS.md` and `.agent/apps/web/doc/engineering/`.
+- A nested file mirrors the repo path, so the docs for `apps/web/` are `.agent-plugin/apps/web/AGENTS.md` and `.agent-plugin/apps/web/doc/engineering/`.
 - Paths in Structure and globs in `paths:` are still relative to the repo root.
-- Don't create `CLAUDE.md` files. The root `CLAUDE.local.md` loads `.agent/AGENTS.md`.
+- Don't create `CLAUDE.md` files. The root `CLAUDE.local.md` loads `.agent-plugin/AGENTS.md`.
 - Never edit the codebase's own tracked docs to match this convention.
 
 ## Placement

@@ -1,6 +1,6 @@
 ---
 name: setup-codebase
-description: Set up a codebase you don't own for this plugin. Copies its existing conventions and rules into local project docs under `.agent/`, switches off its own Claude skills, commands, agents, rules, and hooks for you only, and keeps everything this plugin writes out of git. Use when entering a new codebase, when asked to set up, onboard, or bootstrap a codebase for the plugin, or to refresh that setup after the codebase's own rules change.
+description: Set up a codebase you don't own for this plugin. Copies its existing conventions and rules into local project docs under `.agent-plugin/`, switches off its own Claude skills, commands, agents, rules, and hooks for you only, and keeps everything this plugin writes out of git. Use when entering a new codebase, when asked to set up, onboard, or bootstrap a codebase for the plugin, or to refresh that setup after the codebase's own rules change.
 ---
 
 # Set up codebase
@@ -12,15 +12,15 @@ A codebase has its own docs layout and its own agent config. This skill gives it
 
 ## Layout
 
-- `.agent/AGENTS.md`, `.agent/doc/engineering/`: the project docs, as the `agent-plugin:project-docs` skill defines them for an overlay.
-- `.agent/context/`: written later by `agent-plugin:gather-context`.
-- `.agent/sources.md`: what was copied from where, and what was left out.
-- `CLAUDE.local.md`: loads `.agent/AGENTS.md` into every session.
+- `.agent-plugin/AGENTS.md`, `.agent-plugin/doc/engineering/`: the project docs, as the `agent-plugin:project-docs` skill defines them for an overlay.
+- `.agent-plugin/context/`: written later by `agent-plugin:gather-context`.
+- `.agent-plugin/sources.md`: what was copied from where, and what was left out.
+- `CLAUDE.local.md`: loads `.agent-plugin/AGENTS.md` into every session.
 - `.claude/settings.local.json`: switches the codebase's agent config off.
 
 ## 1. Ignore
 
-For each of `.agent/`, `CLAUDE.local.md`, and `.claude/settings.local.json`: if `git check-ignore -q <path>` fails, append the path to the file `git rev-parse --git-path info/exclude` names.
+For each of `.agent-plugin/`, `CLAUDE.local.md`, and `.claude/settings.local.json`: if `git check-ignore -q <path>` fails, append the path to the file `git rev-parse --git-path info/exclude` names.
 
 If any of the three is tracked by git, stop and tell the user. An ignore rule can't hide a tracked file.
 
@@ -52,11 +52,11 @@ Run the `agent-plugin:project-docs` skill to write the overlay docs from the inv
 - Leave out rules about tools you are switching off, such as when to run one of the codebase's own skills.
 - On a rerun, add what is new and remove rules whose source is gone. Keep rules the user added by hand: a rule with no source in `sources.md` is theirs.
 
-Write `.agent/sources.md`: one line per source file saying which overlay file its rules went to, then a `## Left out` list with the reason for each.
+Write `.agent-plugin/sources.md`: one line per source file saying which overlay file its rules went to, then a `## Left out` list with the reason for each.
 
 ## 4. Load
 
-`CLAUDE.local.md` at the repo root must contain the line `@.agent/AGENTS.md`. Create the file, or append the line if it's missing. Leave the rest of the file alone.
+`CLAUDE.local.md` at the repo root must contain the line `@.agent-plugin/AGENTS.md`. Create the file, or append the line if it's missing. Leave the rest of the file alone.
 
 ## 5. Switch off
 
@@ -75,4 +75,4 @@ The paths are absolute, so each worktree and each clone needs its own run.
 - What was switched off, by kind and count.
 - What was left out, from `sources.md`.
 - That the switch-off takes effect in the next session.
-- To undo: delete `.agent/`, the import line in `CLAUDE.local.md`, and the keys added to `.claude/settings.local.json`.
+- To undo: delete `.agent-plugin/`, the import line in `CLAUDE.local.md`, and the keys added to `.claude/settings.local.json`.

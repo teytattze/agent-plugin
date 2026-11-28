@@ -9,8 +9,8 @@ You orchestrate. Sub-agents implement and review. Every step runs in a new, fres
 
 ## Before starting
 
-- Run the `agent-plugin:gather-context` skill with the request as its focus. Read `.agent/context/index.md`, the focus file, and the area files the request touches.
-- Read the root `AGENTS.md` and any nested ones on the path. Project docs are under `.agent/` when `.agent/AGENTS.md` exists, mirroring the repo's paths, and at the repo root otherwise.
+- Run the `agent-plugin:gather-context` skill with the request as its focus. Read `.agent-plugin/context/index.md`, the focus file, and the area files the request touches.
+- Read the root `AGENTS.md` and any nested ones on the path. Project docs are under `.agent-plugin/` when `.agent-plugin/AGENTS.md` exists, mirroring the repo's paths, and at the repo root otherwise.
 - Find the test command. Run the suite once. If it's already red, stop and tell the user.
 
 ## Waves
@@ -23,7 +23,7 @@ For each wave, in order:
 
 **IMPLEMENT** (1 sub-agent per task, in parallel)
 - Spawn each with `model: "opus"` and `effort: "medium"`.
-- Give each the request, its task, the test command, and the relevant file paths. Tell it context is already gathered in `.agent/context/` and name the focus file. Have it run the `agent-plugin:implement` skill on its task and report the files it changed and the suite output.
+- Give each the request, its task, the test command, and the relevant file paths. Tell it context is already gathered in `.agent-plugin/context/` and name the focus file. Have it run the `agent-plugin:implement` skill on its task and report the files it changed and the suite output.
 - When all return, run the suite yourself. If it's red, send the failure to a new sub-agent for the task that caused it.
 
 **REVIEW** (sub-agent)
