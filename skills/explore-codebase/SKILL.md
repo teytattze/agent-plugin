@@ -1,6 +1,6 @@
 ---
 name: explore-codebase
-description: Map what a codebase contains by splitting it into areas, exploring each in a parallel Haiku sub-agent, and merging their reports, with a path on every finding. Covers what exists and where, not why it was built that way or how it works internally. Use when asked to explore, map, survey, or get oriented in a codebase, optionally with a focus area given as the argument.
+description: Map what a codebase contains by splitting it into areas, exploring each in a parallel Haiku sub-agent, and merging their reports, with a path on every finding. Covers what exists and where, not why it was built that way or how it works internally. Use when asked to explore, map, survey, or get oriented in a codebase, optionally with a focus area given as the argument. To prepare context for other skills, use `gather-context` instead.
 ---
 
 # Explore codebase
@@ -10,6 +10,8 @@ You orchestrate. Sub-agents explore one area each. You merge.
 ## Focus
 
 The skill's argument is the focus. Every sub-agent gets it. With no argument, explore the whole codebase evenly.
+
+If the caller names the areas to explore, explore exactly those and skip the split.
 
 ## Plan
 
@@ -46,7 +48,7 @@ The skill's argument is the focus. Every sub-agent gets it. With no argument, ex
 
 ## Merge
 
-Print in the conversation, or to a file only if the user names one:
+Return to the caller if a skill called you. Otherwise print in the conversation, or to a file only if the user names one:
 
 1. `# Codebase: <name>`, the focus, and 2–3 lines on what the project is, its language, and stack.
 2. Each area's report as returned, minus duplicates across areas.

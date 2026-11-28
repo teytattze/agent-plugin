@@ -9,7 +9,7 @@ Plan the change. Don't make it. The argument is the request.
 
 ## Before starting
 
-- Run the `agent-plugin:explore-codebase` skill with the request as its focus.
+- Run the `agent-plugin:gather-context` skill. Read `.context/index.md` and the area files the request touches.
 - Read the root `AGENTS.md` and any nested ones on the path.
 - Read the code the change touches yourself. Trace the real flow end to end, and find every caller of anything you plan to change.
 

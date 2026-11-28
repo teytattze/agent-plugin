@@ -9,7 +9,7 @@ You orchestrate. Sub-agents implement and review. Every step runs in a new, fres
 
 ## Before starting
 
-- Run the `agent-plugin:explore-codebase` skill with the request as its focus.
+- Run the `agent-plugin:gather-context` skill. Read `.context/index.md` and the area files the request touches.
 - Read the root `AGENTS.md` and any nested ones on the path.
 - Find the test command. Run the suite once. If it's already red, stop and tell the user.
 
@@ -23,12 +23,13 @@ For each wave, in order:
 
 **IMPLEMENT** (1 sub-agent per task, in parallel)
 - Spawn each with `model: "opus"` and `effort: "medium"`.
-- Give each the request, its task, the test command, and the relevant file paths. Have it run the `agent-plugin:implement` skill on its task and report the files it changed and the suite output.
+- Give each the request, its task, the test command, and the relevant file paths. Tell it context is already gathered in `.context/`. Have it run the `agent-plugin:implement` skill on its task and report the files it changed and the suite output.
 - When all return, run the suite yourself. If it's red, send the failure to a new sub-agent for the task that caused it.
 
 **REVIEW** (sub-agent)
 - Have it run the `agent-plugin:code-review` skill on the wave's changes, then address every finding and report what it changed.
-- Spawn a new review sub-agent after each fix. Loop until it reports no findings, then start the next wave.
+- Spawn a new review sub-agent after each fix. Loop until it reports no findings.
+- Run `agent-plugin:gather-context` again so the next wave reads the new code, then start the next wave.
 
 ## Rules
 
