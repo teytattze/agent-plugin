@@ -52,6 +52,13 @@ Write `.context/plans/<slug>/technical-plan.md`: the top-level doc for the chang
 
 - Don't edit code. Write only under `.context/`, unless the user names another place.
 - One section per milestone, in the breakdown's order, with its PR title.
-- A task is one observable behavior, small enough for one `agent-plugin:implement` run.
+- Every task has exactly one type. Split a task that needs two.
+  - `refactor`: changes structure, not behavior. The suite stays green throughout.
+  - `fix`: corrects existing behavior. Starts from a test that reproduces the bug.
+  - `feature`: adds behavior. Starts from a failing test for it.
+  - `cleanup`: deletions, renames, and doc edits the change leaves behind.
+- A `fix` or `feature` task is one observable behavior, small enough for one `agent-plugin:implement` run. A `refactor` or `cleanup` task is one structural change, small enough for one `agent-plugin:refactor` move.
+- A wave holds one type. Within a milestone, order the waves `refactor`, then `fix`, then `feature`, then `cleanup`.
+- A bug or cleanup the scope didn't ask for is not a task. It goes under Follow-ups.
 - Tasks in a wave touch no file in common and need nothing from each other. A task depends only on earlier waves of its milestone, or on earlier milestones.
 - Add nothing the breakdown and design don't have. A gap goes to Open questions.

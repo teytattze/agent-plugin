@@ -1,6 +1,6 @@
 ---
 name: multi-stages-implement
-description: Implement a large feature from its technical plan: milestones in order, each one PR, each built as waves of parallel tasks through the `implement` skill and reviewed through `code-review`. Use when a request is too big for one `implement` run, or when the user says "multi-stage", "waves", "milestones", or "plan then implement".
+description: Implement a large feature from its technical plan: milestones in order, each one PR, each built as waves of parallel tasks, each wave one type of change (refactor, fix, feature, or cleanup), each task through the `refactor` or `implement` skill and each wave through `code-review`. Use when a request is too big for one `implement` run, when it needs restructuring before the feature, or when the user says "multi-stage", "waves", "milestones", or "plan then implement".
 ---
 
 # Multi-stages implement
@@ -22,26 +22,29 @@ For each wave:
 
 **IMPLEMENT** (1 sub-agent per task, in parallel)
 - Spawn each with `model: "opus"` and `effort: "medium"`.
-- Give each the request, its task, the files and test the plan lists for it, the test command, and the plan's path. Tell it context is already gathered in `.context/` and name the focus file. Have it run the `agent-plugin:implement` skill on its task and report the files it changed and the suite output.
+- Give each the request, its task and type, the files and test the plan lists for it, the test command, and the plan's path. Tell it context is already gathered in `.context/` and name the focus file. Have it run `agent-plugin:refactor` on a `refactor` or `cleanup` task, or `agent-plugin:implement` on a `fix` or `feature` task, and report the files it changed, the suite output, and its Follow-ups.
 - When all return, run the suite yourself. If it's red, send the failure to a new sub-agent for the task that caused it.
 
 **REVIEW** (sub-agent)
-- Have it run the `agent-plugin:code-review` skill on the wave's changes, then address every finding and report what it changed.
-- Spawn a new review sub-agent after each fix. Loop until it reports no findings.
+- Have it run the `agent-plugin:code-review` skill on the wave's changes only, not the whole branch. Also ask whether the diff holds anything that isn't the wave's type: a behavior change in a `refactor` or `cleanup` wave, or restructuring of untouched code in a `fix` or `feature` wave.
+- Have it address the findings about code the wave changed, undo anything of the wrong type, and report what it changed. It lists every other finding as a Follow-up and leaves it alone.
+- Spawn a new review sub-agent after each fix. Loop until it reports no findings to address.
 - Run `agent-plugin:gather-context` again with the same focus so the next wave reads the new code.
 
 When the milestone's last wave is done:
 
 **MILESTONE REVIEW** (sub-agent)
-- Have it run the `agent-plugin:code-review` skill on the whole milestone's changes, check them against the milestone's Verify line in the plan, then address every finding and report what it changed. Loop with a new sub-agent until clean.
+- Have it run the `agent-plugin:code-review` skill on the whole milestone's changes, check them against the milestone's Verify line in the plan, then address the findings about code the milestone changed and report what it changed. The rest are Follow-ups. Loop with a new sub-agent until clean.
 - Report the milestone to the user. If they asked for PRs, ship it with the `agent-plugin:ship-pr` skill. Wait for the user before starting the next milestone.
 
 ## Rules
 
+- Stay in the plan. A task that turns out to need work the plan doesn't have stops the wave: tell the user, don't widen the task.
+- Don't act on Follow-ups. Collect them for the output.
 - Stop and ask the user when a finding needs a product decision, or after the same loop fails three times. Log their answer in `.context/decisions/` as the `agent-plugin:gather-context` skill describes.
 - If the code makes a task in the plan wrong, stop and tell the user. Don't rewrite the plan yourself.
 - Commit only if the user asked for commits.
 
 ## Output
 
-After each milestone: its PR title, one line per wave with its tasks and the tests added, then any findings left unfixed and why.
+After each milestone: its PR title, one line per wave with its type, its tasks, and the tests added, then Follow-ups: out-of-scope bugs and cleanups, and findings left unfixed, each with a `path:line` and why.

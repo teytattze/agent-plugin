@@ -37,14 +37,17 @@ Write the test, make it pass, get it reviewed, clean it up, get it reviewed agai
 - Missing or wrong test: back to RED. Wrong code: back to GREEN. Clear: continue.
 
 **REFACTOR** (sub-agent)
-- Improve names, remove duplication, reuse what the codebase already has. Don't change behavior and don't weaken the tests.
+- Improve names, remove duplication, reuse what the codebase already has. Touch only code this slice added or changed. Don't change behavior and don't weaken the tests.
 - The whole suite must stay green.
 
 **REVIEW** (sub-agent, quality)
 - Have it run the `agent-plugin:code-review` skill on the diff. Findings only, no edits.
-- Real findings: bugs back to GREEN, the rest to REFACTOR. Clear: start the next slice.
+- Real findings about code this slice added or changed: bugs back to GREEN, the rest to REFACTOR. Findings about code it didn't touch: Follow-ups. Clear: start the next slice.
 
 ## Rules
+
+- Stay in scope. Don't fix bugs or clean up code the request didn't ask about. List them under Follow-ups.
+- If a slice can't be built without restructuring existing code first, stop and tell the user what's in the way. That's a job for `agent-plugin:refactor`, not for GREEN.
 
 - No phase edits a test to make it pass. If a test is wrong, send it back to RED with the reason.
 - Stop and ask the user when a finding needs a product decision, or after the same review fails twice.
@@ -52,4 +55,4 @@ Write the test, make it pass, get it reviewed, clean it up, get it reviewed agai
 
 ## Output
 
-When every slice is done: one line per slice with the tests added, then any findings left unfixed and why.
+When every slice is done: one line per slice with the tests added, then Follow-ups: out-of-scope bugs and cleanups, and findings left unfixed, each with a `path:line` and why.

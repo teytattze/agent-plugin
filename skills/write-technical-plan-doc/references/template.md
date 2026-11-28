@@ -17,18 +17,22 @@ plan: `<slug>` · status: draft | approved · updated: <YYYY-MM-DD>
 PR: `<type>: <title, as in the breakdown>`
 Verify: <as in the breakdown>
 
-### Wave 1
+### Wave 1: refactor
 
-- **T1** <one behavior> — files: `path`, `path` (new) — test: <the test that proves it, and its file>
-- **T2** <one behavior> — files: `path` — test: <…>
+- **T1** <one structural change> — files: `path`, `path` (new) — test: <the tests that pin the behavior, and their file>
 
-### Wave 2
+### Wave 2: feature
 
-- **T3** <one behavior> — needs: T1 — files: `path` — test: <…>
+- **T2** <one behavior> — needs: T1 — files: `path` — test: <the test that proves it, and its file>
+- **T3** <one behavior> — files: `path` — test: <…>
 
 ## Risks
 
 - <what could go wrong while running this, e.g. a task that may touch more files than listed>
+
+## Follow-ups
+
+- <a bug or cleanup found on the way that the scope didn't ask for> — `path`
 
 ## Decisions
 

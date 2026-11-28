@@ -6,7 +6,8 @@ Score each criterion 0 (missing or wrong), 1 (partly), or 2 (fully).
 
 ## Hard fails
 
-- A milestone that's a layer (only models, only UI, only plumbing) with nothing someone can check.
+- A milestone that's a layer (only models, only UI, only plumbing) with nothing someone can check. A `refactor` milestone for restructuring the design's Fit section names is not a layer.
+- Restructuring the design's Fit section names, folded into a `feat` or `fix` milestone instead of its own `refactor` milestone ahead of it.
 - A Done when item from the scope that no milestone covers, with no reason under Not covered.
 - A dependency cycle, or a milestone that depends on a later one.
 - A milestone that leaves the main branch broken or a feature half-working for users with no flag.
@@ -15,7 +16,7 @@ Score each criterion 0 (missing or wrong), 1 (partly), or 2 (fully).
 
 | # | Criterion | 2 means |
 |---|---|---|
-| 1 | Vertical slices | Every milestone delivers a behavior someone can check end to end. |
+| 1 | Vertical slices | Every milestone delivers a behavior someone can check end to end, or is a `refactor` milestone that changes no behavior. |
 | 2 | Coverage | Every Done when item is covered by a milestone. Not covered is empty or each item says why. |
 | 3 | Shippable alone | Each milestone can merge on its own and the main branch keeps working. |
 | 4 | Order | Dependencies are explicit and point backward only. The order is explained. |
