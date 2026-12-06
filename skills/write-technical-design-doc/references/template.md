@@ -11,6 +11,10 @@ needs: [scope](technical-scope.md)
 
 <how it works today, step by step, each step with its `path`; leave out for something brand new>
 
+## Fit
+
+<what in the current structure blocks or bends the change, with its `path`, and the structure it needs instead; `Fits as is` if nothing>
+
 ## Data model
 
 | Entity | Field | Type | Rule | New / changed |

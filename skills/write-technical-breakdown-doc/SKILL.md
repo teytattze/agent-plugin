@@ -52,4 +52,5 @@ Write `.context/plans/<slug>/technical-breakdown.md`: the milestones the change 
 
 - Don't edit code. Write only under `.context/`, unless the user names another place.
 - Slice by behavior, not by layer. "Add the models" is not a milestone; "users can save a draft" is.
+- The one exception is a `refactor` milestone: restructuring the design's Fit section calls for, with no behavior change, ahead of the milestones that need it. Its PR type is `refactor`, and its Verify is that the suite stays green and behavior is unchanged. Don't fold that restructuring into a `feat` or `fix` milestone.
 - Add nothing the design doesn't have. A gap in the design goes to Open questions.

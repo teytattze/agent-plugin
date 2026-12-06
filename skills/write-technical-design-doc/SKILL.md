@@ -18,7 +18,7 @@ Write `.context/plans/<slug>/technical-design.md`: how the scoped change works, 
 ## Steps
 
 1. **Frame** (optional): if the scope leaves the overall approach open, ask 1–3 high-level questions about it. Skip when the scope or the code already settles it.
-2. **Research**: trace the current flow end to end. Find every caller of anything that changes, and the patterns and code the design can reuse.
+2. **Research**: trace the current flow end to end. Find every caller of anything that changes, and the patterns and code the design can reuse. Check the fit: can the current structure take this change as it is, or does something need restructuring first?
 3. **Deep dive**: interview the user (see Interview) on data shape and ownership, where state lives, the flow and where it can fail, interface contracts, compatibility and migration, the options worth weighing, and how to test it.
 4. **Draft**: fill `references/template.md`. If the scope adds no data, flow, or interface change, write only the Summary and `No design changes: <why>`, skip the interview, and still review.
 5. **Review**: run the loop in Review.
