@@ -15,6 +15,10 @@ description: Build or refresh `.context/`, the shared codebase context that othe
 - `.context/index.md`: the commit the map was made at, what the project is, and one line per area.
 - `.context/<area>.md`: one area's report, as `agent-plugin:explore-codebase` returns it. `<area>` is the area's path with `/` written as `-`.
 - `.context/focus/<slug>.md`: one focus. `<slug>` is the focus in 3–5 kebab-case words.
+- `.context/decisions/product.md` and `technical.md`: answers the user gave, shared across requests. See Decisions.
+- `.context/plans/<slug>/`: the technical docs for one request, with the same `<slug>` as its focus. Written by the `write-technical-*-doc` skills.
+
+The map (`index.md`, area files, `focus/`) can be rebuilt. `decisions/` and `plans/` can't: never delete them.
 
 `index.md`:
 
@@ -53,7 +57,7 @@ areas: <the area paths it covers>
 - Otherwise: Refresh.
 
 **Build**
-- Delete `.context/` if it exists.
+- Delete `.context/index.md`, the area files, and `.context/focus/` if they exist. Keep `decisions/` and `plans/`.
 - Run the `agent-plugin:explore-codebase` skill with no focus, so the map serves every request.
 - Write each area's report to its file, then write the index.
 - Keep it out of git: if `git check-ignore -q .context` fails, append `.context/` to the file `git rev-parse --git-path info/exclude` names.
@@ -72,6 +76,26 @@ Skip this without an argument. Do it after the common layer is current.
 - Otherwise pick the areas the focus touches from `index.md`, usually 1–3.
 - Run the `agent-plugin:explore-codebase` skill with the argument as its focus, those areas as its areas, and focus only.
 - Write the focus file, replacing a stale one for the same focus.
+
+## Decisions
+
+Skills that interview the user log each answer so no later skill asks again.
+
+- **Product** (`product.md`): what users see, scope, priorities. **Technical** (`technical.md`): data, interfaces, libraries, patterns.
+- Start a new file with `# Product decisions` or `# Technical decisions`. Append entries at the end:
+
+```
+## <the question, short>
+
+- answer: <the answer>
+- by: user | default
+- date: <YYYY-MM-DD>
+- plan: <slug>
+- status: active | superseded by "<the newer entry's heading>"
+```
+
+- Never delete or rewrite an entry. When an answer changes, append the new one and mark the old one superseded.
+- Before asking the user anything, check for an active entry that answers it. If one does, use it and cite its heading.
 
 ## Output
 
