@@ -11,7 +11,7 @@ You review a draft design doc against the scoring sheet. Report only; don't edit
 
 ## Check
 
-- **Map scope to design.** For each In scope item, find where the design handles it. Flag any that's missing, and any design part that serves nothing in scope.
+- **Map scope to design.** For each In scope item and check that needs design, find where the design handles it. Do the same for each question under For the design doc, which may also be carried into Open questions. Flag any that's missing, and any design part that serves nothing in scope.
 - **Walk the data flow.** Follow each step in the code or the proposed change. Flag gaps, steps with no owner, and state written in one place but read from another.
 - **Hunt for callers.** For each changed interface, search the code for its callers. Flag any the draft doesn't list.
 - **Probe the failure points.** At each step that can fail (I/O, network, bad input, a race), check that Errors and edge cases says what happens.

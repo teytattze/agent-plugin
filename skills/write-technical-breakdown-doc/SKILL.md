@@ -18,7 +18,7 @@ Write `.context/plans/<slug>/technical-breakdown.md`: the milestones the change 
 ## Steps
 
 1. **Frame** (optional): if how the change should reach users is unclear (all at once, behind a flag, in phases), ask 1–3 high-level questions. Skip when the scope or design already says.
-2. **Research**: map each Done when item from the scope and each part of the design to the code it touches. Find the seams where the change splits cleanly.
+2. **Research**: map each numbered check from the scope's In scope section and each part of the design to the code it touches. Find the seams where the change splits cleanly.
 3. **Deep dive**: interview the user (see Interview) on which behavior should ship first, what's worth a PR on its own, what can wait, flags or rollout, and what a reviewer checks for each milestone.
 4. **Draft**: fill `references/template.md`. A small change is one milestone; that's fine.
 5. **Review**: run the loop in Review.

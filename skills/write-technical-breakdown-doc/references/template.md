@@ -11,10 +11,10 @@ needs: [scope](technical-scope.md) · [design](technical-design.md)
 
 ### M1: <behavior someone can check>
 
-- **Covers**: <the scope's Done when items this milestone delivers>
+- **Covers**: <the scope checks this milestone delivers, by number with a few words, e.g. 1.1–1.2 saving events>
 - **Changes**: <the design parts and code areas it touches> — `path`
 - **Depends on**: none | M<n>
-- **Verify**: <how a reviewer checks it works, by hand or by test>
+- **Verify**: <how a reviewer checks it works, by hand or by test, using the method each covered check is tagged with>
 - **Leaves behind**: <flags, stubs, or limits users will notice; leave out if none>
 
 ## Order
@@ -23,7 +23,7 @@ needs: [scope](technical-scope.md) · [design](technical-design.md)
 
 ## Not covered
 
-<Done when items no milestone delivers, and why; leave out if none>
+<scope checks no milestone delivers, by number, and why; leave out if none>
 
 ## Risks
 

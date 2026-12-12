@@ -6,7 +6,7 @@ Score each criterion 0 (missing or wrong), 1 (partly), or 2 (fully). A doc that 
 
 ## Hard fails
 
-- An In scope item from the scope doc that the design doesn't cover.
+- An In scope item or check from the scope doc that needs a data, flow, or interface change the design doesn't cover.
 - A claim about the code that the code contradicts.
 - A changed interface that doesn't list its callers.
 - An unresolved choice inside the design body instead of under Open questions.
@@ -16,7 +16,7 @@ Score each criterion 0 (missing or wrong), 1 (partly), or 2 (fully). A doc that 
 | # | Criterion | 2 means |
 |---|---|---|
 | 1 | Summary | States the approach in 2–4 lines a newcomer can follow. |
-| 2 | Matches the scope | Covers every In scope item and adds nothing that's Out of scope. |
+| 2 | Matches the scope | Covers every In scope item and check that needs design, settles or carries over each question under For the design doc, and adds nothing that's Out of scope. |
 | 3 | Data model | Every new or changed entity has its fields, types, and rules. Migration of existing data is covered. |
 | 4 | Data flow | Goes from trigger to result. Every step names its component and path. |
 | 5 | Interfaces | Every new or changed boundary has its contract and its errors. |
