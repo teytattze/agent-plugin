@@ -13,12 +13,13 @@ description: Build or refresh `.context/`, the shared codebase context that othe
 ## Layout
 
 - `.context/index.md`: the commit the map was made at, what the project is, and one line per area.
+- `.context/conventions.md`: the repo-wide conventions, documented and observed. Area-specific ones stay in the area files.
 - `.context/<area>.md`: one area's report, as `agent-plugin:explore-codebase` returns it. `<area>` is the area's path with `/` written as `-`.
 - `.context/focus/<slug>.md`: one focus. `<slug>` is the focus in 3–5 kebab-case words.
 - `.context/decisions/product.md` and `technical.md`: answers the user gave, shared across requests. See Decisions.
 - `.context/plans/<slug>/`: the technical docs for one request, with the same `<slug>` as its focus. Written by the `write-technical-*-doc` skills.
 
-The map (`index.md`, area files, `focus/`) can be rebuilt. `decisions/` and `plans/` can't: never delete them.
+The map (`index.md`, `conventions.md`, area files, `focus/`) can be rebuilt. `decisions/` and `plans/` can't: never delete them.
 
 `index.md`:
 
@@ -34,6 +35,23 @@ commit: <full sha of HEAD when mapped>
 
 ## Gaps
 <areas not covered or unclear; leave out if none>
+
+Missing docs:
+- <path>: <what project-docs expects there>
+```
+
+`conventions.md`:
+
+```
+# Conventions
+
+commit: <full sha of HEAD when mapped>
+
+## Documented
+- <rule> — <source path> (<globs>)
+
+## Observed
+- <convention> — <evidence path>
 ```
 
 `focus/<slug>.md`:
@@ -53,20 +71,21 @@ areas: <the area paths it covers>
 **Check**
 - No `.context/index.md`, or git doesn't know its commit: Build.
 - List what changed since the commit: `git diff --name-only <commit>` plus `git ls-files --others --exclude-standard`.
-- Nothing changed: the map is current.
+- Nothing changed: the map is current. If `conventions.md` is missing, Refresh with no stale areas.
 - Otherwise: Refresh.
 
 **Build**
-- Delete `.context/index.md`, the area files, and `.context/focus/` if they exist. Keep `decisions/` and `plans/`.
+- Delete `.context/index.md`, `.context/conventions.md`, the area files, and `.context/focus/` if they exist. Keep `decisions/` and `plans/`.
 - Run the `agent-plugin:explore-codebase` skill with no focus, so the map serves every request.
-- Write each area's report to its file, then write the index.
+- Write each area's report to its file. Write its `## Conventions` to `conventions.md`, then write the index with its `## Gaps`.
 - Keep it out of git: if `git check-ignore -q .context` fails, append `.context/` to the file `git rev-parse --git-path info/exclude` names.
 
 **Refresh**
-- Match each changed file to the area whose path contains it. A file in no area gets a new area.
+- Match each changed file to the area whose path contains it. Files at the repo root and under `doc/engineering/` belong to no area: they only make the conventions stale. Any other file in no area gets a new area.
 - If more than half the areas are stale, Build.
-- Run the `agent-plugin:explore-codebase` skill with the stale areas as its areas and no focus. Overwrite their files.
-- Delete the file and index line of any area whose path is gone. Update the changed index lines and the commit.
+- Run the `agent-plugin:explore-codebase` skill with the stale areas as its areas and no focus, or with conventions only if no area is stale. Overwrite the stale areas' files.
+- Overwrite `conventions.md` with what it returned. Rewrite the index's `Missing docs:` from the root docs it reported plus the `missing:` lines in every area file, so gaps in areas that weren't explored again are kept.
+- Delete the file and index line of any area whose path is gone. Update the changed index lines and both commits.
 
 ## Focus layer
 
@@ -99,13 +118,14 @@ Skills that interview the user log each answer so no later skill asks again.
 
 ## Output
 
-One line per layer: reused, refreshed (name the areas), or built. For a focus, give the focus file's path. Don't print the reports.
+One line per layer: reused, refreshed (name the areas), or built. For a focus, give the focus file's path. If any docs are missing, one more line naming them and suggesting the `agent-plugin:project-docs` skill to add them. Don't print the reports.
 
 ## Reading the context
 
 For any skill or sub-agent that uses `.context/`:
 
-- Read `.context/index.md`, the focus file if you were given one, then only the area files the task touches.
+- Read `.context/index.md`, `.context/conventions.md`, the focus file if you were given one, then only the area files the task touches, including their Conventions.
+- Follow documented conventions. Treat observed ones as the default where the docs are silent. Before applying a documented rule, read its source file: it wins over the summary.
 - The context says what exists and where. Read the code itself before changing it or making a claim about it.
 - If the code contradicts the context, trust the code.
 - Don't run this skill from a sub-agent whose caller already gathered context.
