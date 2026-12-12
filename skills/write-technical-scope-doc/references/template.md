@@ -1,39 +1,49 @@
-# Scope: <the request in one line>
+# Scope: <what will be different, in plain words>
 
 plan: `<slug>` · status: draft | approved · updated: <YYYY-MM-DD>
 
-## Problem
+## Summary
 
-<who has the problem and what happens today, 1–3 lines>
+**Problem.** <who has it and what happens today, 1–2 short sentences>
 
-## Goal
+**Goal.** <what changes for them; what, not how; 1 sentence>
 
-<what changes for the user when this is done, 1–3 lines; what, not how>
+**What ships.** <the change in 1–2 sentences, defining only the terms the rest of the doc needs; leave out if the Goal already says it>
 
-## In scope
+## What you're agreeing to
 
-- <a capability or behavior this change delivers>
-
-## Out of scope
-
-- <a thing someone might expect, left out> — <why>
-
-## Done when
-
-- <an outcome someone else can check, e.g. "running `x` with no config prints a clear error">
-
-## Constraints
-
-<compatibility, performance, security, deadlines, policy; leave out if none>
-
-## Current state
-
-- <what exists today that this touches> — `path`
-
-## Decisions
-
-- <decision> — product | technical: "<the entry's heading in `.context/decisions/`>"
+1. **<A cost, risk, gap, or limit the approver might object to, as a full sentence.>** <What it means in practice, 1 sentence.>
 
 ## Open questions
 
-- <anything still open, and who decides it>
+For you:
+
+- <a question the approver must settle>
+
+For the design doc:
+
+- <a question the design will settle>
+
+## In scope
+
+Each numbered line is a Done when check. <What each tag used below means, e.g. *(by hand)*: checked manually, result in the PR description. *(unit)*: a committed unit test. *(open)*: no method agreed yet. No tag: read it in the PR.>
+
+### 1. <A behavior this change delivers, as a short sentence>
+
+<a rule or limit the checks don't show, 1–2 sentences; leave out if none>
+
+- **1.1** <one outcome someone else can check> *(<tag>)*
+
+## Out of scope
+
+- **<A thing someone would otherwise assume ships>**: <why, or what to do instead, in a few words>
+
+## Constraints
+
+- <a deadline, compatibility, performance, or policy limit specific to this change, not a standing repo rule; leave out if none>
+
+## Sources
+
+- Decisions: [product](../../decisions/product.md), [technical](../../decisions/technical.md)
+- Point <n>: product | technical, "<the entry's heading in `.context/decisions/`>"
+- <a claim above about today's code>: `path:line`
