@@ -15,7 +15,6 @@ plan: `<slug>` · status: draft | approved · updated: <YYYY-MM-DD>
 ## M1: <behavior someone can check>
 
 PR: `<type>: <title, as in the breakdown>`
-Verify: <as in the breakdown>
 
 ### Wave 1: refactor
 
@@ -25,6 +24,14 @@ Verify: <as in the breakdown>
 
 - **T2** <one behavior> — needs: T1 — design: `domain-logic.md` R1–R2, `data-flow.md` N1 — files: `path` — test: <the test that proves it, and its file>
 - **T3** <one behavior> — design: <…> — files: `path` — test: <…>
+
+### By hand
+
+<only for acceptance criteria no task's test proves; leave out if none>
+
+Setup: <what to start or create first; leave out if nothing special>
+
+- <scope check or design part>: <what to set up and do> → <what you should see>
 
 ## Risks
 

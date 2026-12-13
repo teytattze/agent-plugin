@@ -19,7 +19,7 @@ Write `.context/plans/<slug>/technical-breakdown.md`: the milestones the change 
 
 1. **Frame** (optional): if how the change should reach users is unclear (all at once, behind a flag, in phases), ask 1–3 high-level questions. Skip when the scope or design already says.
 2. **Research**: map each numbered check from the scope's In scope section and each part of the design to the code it touches. Find the seams where the change splits cleanly. Follow the design's Rollout. Settle each of its questions under For the breakdown, or carry it into Open questions.
-3. **Deep dive**: interview the user (see Interview) on which behavior should ship first, what's worth a PR on its own, what can wait, flags or rollout, and what a reviewer checks for each milestone.
+3. **Deep dive**: interview the user (see Interview) on which behavior should ship first, what's worth a PR on its own, what can wait, flags or rollout, and what must be true to accept each milestone.
 4. **Draft**: fill `references/template.md`. A small change is one milestone; that's fine.
 5. **Review**: run the loop in Review.
 6. **Publish**: write the doc with `status: draft`. Show its path and one line per milestone. Ask the user to approve or change it. On approval, set `status: approved`. If you changed a doc that was already approved, set every later doc in `.context/plans/<slug>/` back to `status: draft`.
@@ -51,6 +51,10 @@ Write `.context/plans/<slug>/technical-breakdown.md`: the milestones the change 
 ## Rules
 
 - Don't edit code. Write only under `.context/`, unless the user names another place.
-- Slice by behavior, not by layer. "Add the models" is not a milestone; "users can save a draft" is.
-- The one exception is a `refactor` milestone: restructuring the design's Fit section calls for, with no behavior change, ahead of the milestones that need it. Its PR type is `refactor`, and its Verify is that the suite stays green and behavior is unchanged. Don't fold that restructuring into a `feat` or `fix` milestone.
+- Slice by behavior, not by layer. "Add the models" is not a milestone; "users can save a draft" is. A release order in the design, such as the server before the web app, is not a reason to split a small change: keep it one PR and put the order under Order and Risks.
+- The one exception is a `refactor` milestone: restructuring the design's Fit section calls for, with no behavior change, ahead of the milestones that need it. Its PR type is `refactor`, and its acceptance criteria name the behavior that must stay the same, with no scope check. Don't fold that restructuring into a `feat` or `fix` milestone.
+- Acceptance criteria say what happens, not how it's built or tested, because the person accepting the PR may never open the code. The test: if the milestone were rebuilt with different classes and tests, could they still say yes or no to the line? They can be a user, an operator, or a developer who uses the result, so name only what that person types or reads. Write "An event whose stored data can't be read is retried, then dead-lettered", not "bus test for an undecodable payload". Tests, commands, and by-hand steps go in the plan.
+- One outcome per criterion: split a line when one half could be true and the other false. Say what happens when things fail, too.
+- Promise no more than the scope and design do. When the design says a check can fail, such as an upload that can be lost while offline, put that limit in the line, in every milestone it applies to. If the limit contradicts the scope check, add it to Open questions too.
+- Keep the list short enough to use. A behavior only the design has gets a line when the person accepting would notice it or object to it, not for every detail. Group more than about 10 lines under short labels. If one milestone delivers the whole scope, write "Every check in the [scope](technical-scope.md)", then add only what the design adds. A check that applies to every PR goes once under the milestone table, in the same plain words: "the full build passes", not the command.
 - Add no behavior, interface, or storage the design doesn't have. A gap in the design goes to Open questions. Work a scope check needs but the design leaves out, such as doc edits, is fine.

@@ -52,6 +52,7 @@ Write `.context/plans/<slug>/technical-plan.md`: the top-level doc for the chang
 
 - Don't edit code. Write only under `.context/`, unless the user names another place.
 - One section per milestone, in the breakdown's order, with its PR title.
+- Every acceptance criterion in the breakdown, with each limit it states, is proven by a task's `test:` or a By hand line, at the level the design's Testing gives. Don't copy the criteria; they live in the breakdown.
 - Every task has exactly one type. Split a task that needs two.
   - `refactor`: changes structure, not behavior. The suite stays green throughout.
   - `fix`: corrects existing behavior. Starts from a test that reproduces the bug.

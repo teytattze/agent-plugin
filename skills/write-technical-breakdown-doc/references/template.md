@@ -9,12 +9,14 @@ needs: [scope](technical-scope.md) · [design](technical-design.md)
 |---|---|---|---|
 | M1 | <behavior someone can check> | — | `<type>: <conventional commit title>` |
 
+**Every milestone**: <scope checks that apply to every PR, such as a green build, with their numbers; leave out if none>
+
 ### M1: <behavior someone can check>
 
-- **Covers**: <the scope checks this milestone delivers, by number with a few words, e.g. 1.1–1.2 saving events>
+- **Acceptance criteria**:
+  - <one outcome that is true once this merges, with any limit on it> (<the scope check it meets, e.g. 1.2, or "part of 1.2" if a later milestone finishes it; or the design part, e.g. R5, if the scope has none>)
 - **Changes**: <the design parts, e.g. R1–R3 or a table, and the code areas it touches> — `path`
 - **Depends on**: none | M<n>
-- **Verify**: <how a reviewer checks it works, by hand or by test, using the method each covered check is tagged with>
 - **Leaves behind**: <flags, stubs, or limits users will notice; leave out if none>
 
 ## Order
