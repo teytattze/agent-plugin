@@ -17,7 +17,7 @@ Score each criterion 0 (missing or wrong), 1 (partly), or 2 (fully).
 | # | Criterion | 2 means |
 |---|---|---|
 | 1 | Docs | Links all three docs. Each summary agrees with its doc. |
-| 2 | Matches the breakdown | One section per milestone, same order, same PR title and Verify. |
+| 2 | Matches the breakdown | One section per milestone, same order, same PR title. Every acceptance criterion has a test or a By hand line. |
 | 3 | Tasks | Each has one type. A `fix` or `feature` task is one observable behavior, sized for one `implement` run; a `refactor` or `cleanup` task is one structural change, sized for one `refactor` move. Every task the design covers names the parts it builds. Together they deliver the milestone. |
 | 4 | Waves | Tasks in a wave share one type, are independent, and touch different files. Waves run `refactor`, `fix`, `feature`, `cleanup` within a milestone. As few waves as the dependencies allow. |
 | 5 | Files | Every path exists, or is marked new, matches the design where it gives the path, and follows the repo's layout. No file a task will clearly need is missing. |

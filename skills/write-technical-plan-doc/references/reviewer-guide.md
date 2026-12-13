@@ -11,7 +11,7 @@ You review a draft plan doc against the scoring sheet. Report only; don't edit t
 
 ## Check
 
-- **Compare with the breakdown.** Same milestones, same order, same PR titles and Verify lines.
+- **Compare with the breakdown.** Same milestones, same order, same PR titles. For each acceptance criterion in the breakdown, name the task test or By hand line that would fail if it were false. Flag any with neither.
 - **Check every wave for collisions.** List the files of each task in a wave. Any file in two tasks is a hard fail.
 - **Check every dependency.** For each task, ask what it uses that another task adds. That task must be in an earlier wave or milestone.
 - **Look for missing files.** For each task, think about what it really changes: callers, exports, config, fixtures, docs. Flag files the task will need that aren't listed, since they can cause collisions the plan doesn't show.

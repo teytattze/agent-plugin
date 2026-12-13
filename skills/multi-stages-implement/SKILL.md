@@ -11,7 +11,7 @@ You orchestrate. Sub-agents implement and review. Every step runs in a new, fres
 
 - Get the plan: `.context/plans/<slug>/technical-plan.md`. If the user named one, use it. If there's no approved plan for the request, run the `agent-plugin:technical-planning` skill first.
 - Run the `agent-plugin:gather-context` skill with the request as its focus. Read `.context/index.md`, the focus file, and the area files the plan touches.
-- Read the plan, the breakdown and design docs it links, the files in `design/` the design links, and the root `AGENTS.md` and any nested ones on the path.
+- Read the plan, the scope, design, and breakdown docs it links, the files in `design/` the design links, and the root `AGENTS.md` and any nested ones on the path.
 - Run the plan's test command once. If it's already red, stop and tell the user.
 
 ## Milestones
@@ -34,8 +34,8 @@ For each wave:
 When the milestone's last wave is done:
 
 **MILESTONE REVIEW** (sub-agent)
-- Have it run the `agent-plugin:code-review` skill on the whole milestone's changes, check them against the milestone's Verify line in the plan, then address the findings about code the milestone changed and report what it changed. The rest are Follow-ups. Loop with a new sub-agent until clean.
-- Report the milestone to the user. If they asked for PRs, ship it with the `agent-plugin:ship-pr` skill. Wait for the user before starting the next milestone.
+- Have it run the `agent-plugin:code-review` skill on the whole milestone's changes, run the milestone's By hand steps it can, and mark each of its acceptance criteria in the breakdown met, not met, or not checked, with what showed it. Reading the code isn't enough for met. Not met is a finding. Then have it address the findings about code the milestone changed and report what it changed. The rest are Follow-ups. Loop with a new sub-agent until clean.
+- Report the milestone to the user, with any criterion not met or not checked and the By hand steps left for them. If they asked for PRs, ship it with the `agent-plugin:ship-pr` skill. Wait for the user before starting the next milestone.
 
 ## Rules
 
@@ -47,4 +47,4 @@ When the milestone's last wave is done:
 
 ## Output
 
-After each milestone: its PR title, one line per wave with its type, its tasks, and the tests added, then Follow-ups: out-of-scope bugs and cleanups, and findings left unfixed, each with a `path:line` and why.
+After each milestone: its PR title, each acceptance criterion with its result, one line per wave with its type, its tasks, and the tests added, then Follow-ups: out-of-scope bugs and cleanups, and findings left unfixed, each with a `path:line` and why.
