@@ -4,6 +4,8 @@ Score each criterion 0 (missing or wrong), 1 (partly), or 2 (fully).
 
 **Pass**: no hard fail, no criterion at 0, and a total of at least 13 of 16.
 
+A criterion or hard fail about a doc that was skipped on purpose doesn't apply; score that criterion 2. With no breakdown, the acceptance criteria are the scope's checks, and the plan owns the PR title.
+
 ## Hard fails
 
 - A milestone from the breakdown that's missing, or out of order.
@@ -14,6 +16,7 @@ Score each criterion 0 (missing or wrong), 1 (partly), or 2 (fully).
 - Tasks marked to run together that need each other or touch the same file.
 - A task with no type or more than one, or types out of order within a milestone.
 - No test command, or one that doesn't run.
+- A skipped doc the change turns out to need: no breakdown for what is more than one PR, or no design for a choice neither the scope nor the code settles.
 
 ## Criteria
 

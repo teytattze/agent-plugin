@@ -22,7 +22,7 @@ For you:
 
 For the design doc:
 
-- <a question the design will settle>
+- <a question the design will settle; leave out when no design follows>
 
 ## In scope
 
@@ -37,6 +37,14 @@ Each numbered line is a Done when check. <What each tag used below means, e.g. *
 ## Out of scope
 
 - **<A thing someone would otherwise assume ships>**: <why, or what to do instead, in a few words>
+
+## Blast radius
+
+<only when no design follows>
+
+| What's affected | What happens to it |
+|---|---|
+| <something that reads, writes, stores, sends, or shows what changes, in plain words> | <changes how, or why it keeps working; the number of the check that shows it, if it could break> |
 
 ## Constraints
 

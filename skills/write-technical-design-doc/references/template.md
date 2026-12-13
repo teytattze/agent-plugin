@@ -41,7 +41,7 @@ For you:
 
 For the breakdown:
 
-- <a question about order, rollout, or size>
+- <a question about order, rollout, or size; leave out when no breakdown follows>
 
 ## Choices
 

@@ -22,6 +22,8 @@ You review a draft scope doc against the scoring sheet. Report only; don't edit 
 - **Check the decisions.** Every choice the doc relies on has an active entry, cited or not. Nothing contradicts an active entry.
 - **Look for design leaking in.** Flag table designs, file lists, steps, libraries, or wiring that say how it's built.
 
+- **If no design follows, check that a coder could build from this doc.** Search the code for everything that reads, writes, stores, sends, or shows what changes, and compare it with Blast radius. Flag a place it misses, a claim that something keeps working when it doesn't, and one that could break with neither a check nor what must be released first. If a technical choice is left that the code doesn't settle, and a wrong answer would be costly or hard to undo, say under Needs the user that the change needs a design.
+
 ## Report
 
 ```
@@ -49,4 +51,4 @@ Sort each gap into one of three:
 
 - **It would change the approval**: a hard fail, so say revise.
 - **The doc would let a wrong build pass**: a finding marked *(gap)*. Examples are a promise with no check, a failure nobody checks for, a check that passes when the feature is broken, or a warning too vague to act on. The verdict can still be pass, but the writer fixes it and has the doc reviewed again.
-- **Anything else**: Left out. Each *(gap)* costs another round, so don't mark one for an edge case the design can settle.
+- **Anything else**: Left out. Each *(gap)* costs another round, so don't mark one for an edge case the design can settle. When no design follows, nothing later will settle it: mark it *(gap)* if a coder could guess wrong.

@@ -10,15 +10,16 @@ Write the test, make it pass, get it reviewed, clean it up, get it reviewed agai
 ## Before starting
 
 - Run the `agent-plugin:gather-context` skill with the request as its focus, unless your caller says context is already gathered and names the focus file. Read `.context/index.md`, the focus file, and the area files the request touches to find the files, tests, and existing code the slices touch.
-- Read the request, any design parts your caller named, and the code it touches. Read the root `AGENTS.md` and any nested ones on the path.
+- Read the request, any technical docs or parts of them your caller named, and the code it touches. Read the root `AGENTS.md` and any nested ones on the path.
 - Find the test command. Run the suite once. If it's already red, stop and tell the user.
 - Split the work into slices: one observable behavior each. Run the cycle once per slice.
+- If you were given technical docs as the whole job, not as background for one task of a plan, read the files in `design/` the design links too. The slices together cover each numbered check in the scope, each Blast radius row that changes, and each rule, failure, and change in the design. Make doc edits after the last slice, in their own sub-agent, with no test.
 
 ## Spawning a phase
 
 - Spawn a new sub-agent for every phase, including every retry. Never reuse or message an earlier one.
 - Spawn it with `model: "opus"` and `effort: "medium"`.
-- Give it only what it needs: the user's request, the slice, the test command, the relevant file paths, the `.context/` focus and area files to read first, any design files and parts your caller named, and, on a retry, the findings it must address. Don't pass your own reasoning or earlier agents' explanations.
+- Give it only what it needs: the user's request, the slice, the test command, the relevant file paths, the `.context/` focus and area files to read first, any technical docs and parts your caller named, and, on a retry, the findings it must address. Don't pass your own reasoning or earlier agents' explanations.
 - Tell it to report the files it changed and the suite output.
 - After it returns, run the suite yourself and check the result matches what the phase requires before moving on.
 
@@ -55,4 +56,4 @@ Write the test, make it pass, get it reviewed, clean it up, get it reviewed agai
 
 ## Output
 
-When every slice is done: one line per slice with the tests added, then Follow-ups: out-of-scope bugs and cleanups, and findings left unfixed, each with a `path:line` and why.
+When every slice is done: one line per slice with the tests added, any scope check no test shows and how to check it, then Follow-ups: out-of-scope bugs and cleanups, and findings left unfixed, each with a `path:line` and why.

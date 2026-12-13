@@ -13,7 +13,7 @@ Write `.context/plans/<slug>/technical-breakdown.md`: the milestones the change 
 - Read `.context/index.md`, the focus file, and the area files the request touches. Read the root `AGENTS.md` and any nested ones on the path.
 - Read `.context/decisions/product.md` and `.context/decisions/technical.md` if they exist.
 - If a doc or decision under `.context/` holds only a `remote:` link, it's published: read it from its page, and make any update there instead of in `.context/`, as Published docs in the `agent-plugin:gather-context` skill says.
-- **Needs** `technical-scope.md` and `technical-design.md`. If one is missing, say so and ask whether to run its skill first (`agent-plugin:write-technical-scope-doc`, `agent-plugin:write-technical-design-doc`). If one is a draft, say so and go on. Read the files in `design/` that the design links too.
+- **Needs** `technical-scope.md` and `technical-design.md`. If the design is missing because it was skipped on purpose, go on without it (see No design): your caller says so, or the active entry ``Which docs does `<slug>` need?`` in `.context/decisions/technical.md` does. If one is missing otherwise, say so and ask whether to run its skill first (`agent-plugin:write-technical-scope-doc`, `agent-plugin:write-technical-design-doc`). If one is a draft, say so and go on. Read the files in `design/` that the design links too.
 - If `technical-breakdown.md` already exists, update it instead of starting over.
 
 ## Steps
@@ -23,7 +23,16 @@ Write `.context/plans/<slug>/technical-breakdown.md`: the milestones the change 
 3. **Deep dive**: interview the user (see Interview) on which behavior should ship first, what's worth a PR on its own, what can wait, flags or rollout, and what must be true to accept each milestone.
 4. **Draft**: fill `references/template.md`. A small change is one milestone; that's fine.
 5. **Review**: run the loop in Review.
-6. **Publish**: write the doc with `status: draft`. Show its path and one line per milestone, with when it can start. Ask the user to approve or change it. On approval, set `status: approved`. If you changed a doc that was already approved, set every later doc in `.context/plans/<slug>/` back to `status: draft`.
+6. **Publish**: write the doc with `status: draft`. Show its path and one line per milestone, with when it can start. Ask the user to approve or change it. On approval, set `status: approved`. If you added this doc, or changed one that was already approved, set every later doc in `.context/plans/<slug>/` back to `status: draft`.
+
+## No design
+
+When the design was skipped, the scope and the pattern the code already has stand in for it:
+
+- Changes names the code areas and the pattern to follow, with its path. Criteria come from the scope's checks and its Blast radius.
+- Where this skill checks something against the design, check it against the scope instead. Leave the design out of the `needs:` line.
+- The same edit in many places, with no behavior change, can be split by area into `refactor` milestones. Their criteria name the behavior that stays the same and the scope checks they meet.
+- If a milestone needs a choice neither the scope nor the code settles, or restructuring first, stop and tell your caller, or the user if there is none, that the change needs a design. If your caller says the user skipped the design knowing the risk, ask them the question instead, log the answer, and go on.
 
 ## Interview
 
@@ -35,7 +44,7 @@ Write `.context/plans/<slug>/technical-breakdown.md`: the milestones the change 
 
 ## Review
 
-- Spawn a fresh sub-agent. Give it the draft's path, the absolute paths of this skill's `references/scoring-sheet.md` and `references/reviewer-guide.md`, the upstream docs, and the `.context/` files you read. Don't pass your reasoning.
+- Spawn a fresh sub-agent. Give it the draft's path, the absolute paths of this skill's `references/scoring-sheet.md` and `references/reviewer-guide.md`, the upstream docs, which of them was skipped on purpose, and the `.context/` files you read. Don't pass your reasoning.
 - It returns scores, hard fails, and findings. Fix the findings, then spawn a new reviewer. Never reuse one.
 - Stop when it passes, or after 3 rounds. Then show the user what still fails.
 - A finding only the user can settle becomes a question, not a guess.
