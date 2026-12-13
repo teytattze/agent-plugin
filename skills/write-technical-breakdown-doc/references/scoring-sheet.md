@@ -21,6 +21,6 @@ Score each criterion 0 (missing or wrong), 1 (partly), or 2 (fully).
 | 3 | Shippable alone | Each milestone can merge on its own and the main branch keeps working. |
 | 4 | Order | Dependencies are explicit and point backward only. The order is explained. |
 | 5 | Size | Each milestone fits one PR a reviewer can read in one sitting. |
-| 6 | Acceptance criteria | Each is one outcome someone can accept or reject without reading the code. It names its scope check or design part and promises no more than that, with any limit the design sets in the line. None names a test, a command, or an internal part, repeats another line, or is a detail the reader wouldn't notice. A `refactor` milestone names the behavior that must stay the same. |
+| 6 | Acceptance criteria | Each is numbered within its milestone and is one outcome someone can accept or reject without reading the code. It names its scope check or design part and promises no more than that, with any limit the design sets in the line. None names a test, a command, or an internal part, repeats another line, or is a detail the reader wouldn't notice. A `refactor` milestone names the behavior that must stay the same. |
 | 7 | Matches the design | Changes map to parts of the design. No behavior, interface, or storage is added. |
 | 8 | Conventions | Plain English, short sentences, the template's headings in order, no filler, no empty sections, readable by someone who wasn't in the interview. |

@@ -1,11 +1,11 @@
 ---
 name: write-technical-plan-doc
-description: Write the technical plan doc for a change: it links the scope, design, and breakdown docs with a summary of each, then lays out each milestone as waves of parallel tasks with their files and tests, ready for `multi-stages-implement`. Interviews the user, researches the code, and loops a fresh reviewer over the draft before publishing to `.context/plans/`. Use when asked to turn a breakdown into an execution plan, or write a plan doc.
+description: Write the technical plan doc for a change: for each milestone in the breakdown, a short table of tasks in order, each one a behavior with the acceptance criteria it proves and the design it builds, ready for `multi-stages-implement`. Interviews the user, researches the code, and loops a fresh reviewer over the draft before publishing to `.context/plans/`. Use when asked to turn a breakdown into an execution plan, or write a plan doc.
 ---
 
 # Write technical plan doc
 
-Write `.context/plans/<slug>/technical-plan.md`: the top-level doc for the change. It links the scope, design, and breakdown docs with a short summary of each, then lays out how each milestone gets built, as waves of tasks with their files and tests. `agent-plugin:multi-stages-implement` runs from this file. The argument is the request.
+Write `.context/plans/<slug>/technical-plan.md`: how each milestone in the breakdown gets built, as tasks in order. Each task is a behavior, linked to the acceptance criteria it proves and the design it builds. The user approves it and `agent-plugin:multi-stages-implement` runs from it, so it has to be quick to read and complete enough to build from. The argument is the request.
 
 ## Before starting
 
@@ -18,11 +18,11 @@ Write `.context/plans/<slug>/technical-plan.md`: the top-level doc for the chang
 ## Steps
 
 1. **Frame** (optional): if how to run the work is unclear (how much in parallel, whether to stop between milestones), ask 1–3 high-level questions. Skip when the docs or the repo already say.
-2. **Research**: find the test command (scripts, Makefile, CI config) and run it once to confirm it works. For each milestone, find every file its tasks touch, and the existing tests and helpers each task can reuse.
-3. **Deep dive**: interview the user (see Interview) on anything the upstream docs leave open about running the work: test command, test levels, task order, files that must change together. Most questions here are already answered upstream; drop them.
-4. **Draft**: fill `references/template.md`. Split each milestone into tasks, then group the tasks into waves (see Rules).
+2. **Research**: find the test command (scripts, Makefile, CI config) and run it once to confirm it works. For each milestone, trace the files its tasks will touch, with their callers, tests, and helpers. Use that to order the tasks and find the traps; the files themselves stay out of the doc.
+3. **Deep dive**: interview the user (see Interview) on anything the upstream docs leave open about running the work: test command, test levels, task order, what gets checked by hand. Most questions here are already answered upstream; drop them.
+4. **Draft**: fill `references/template.md`. Split each milestone into tasks and order them (see Rules). Then reread it, cut every line another doc already says, and count the words (see Length).
 5. **Review**: run the loop in Review.
-6. **Publish**: write the doc with `status: draft`. Show its path and, per milestone, its waves and task count. Ask the user to approve or change it. On approval, set `status: approved`.
+6. **Publish**: write the doc with `status: draft`. Show its path and, per milestone, its task count and what the user has to check by hand. Ask the user to approve or change it. On approval, set `status: approved`.
 
 ## Interview
 
@@ -32,11 +32,17 @@ Write `.context/plans/<slug>/technical-plan.md`: the top-level doc for the chang
 - Write each answer to `.context/decisions/product.md` or `technical.md` as soon as you get it, in the format the `agent-plugin:gather-context` skill gives. Log defaults you pick without asking too, with `by: default`.
 - If the code contradicts an active decision, ask again and mark the old entry superseded.
 
+## Length
+
+- Aim for 200 words a milestone, By hand included, and go over 250 only when a milestone has more than about 6 criteria. Count with `wc -w`, table markup included. The user reads this after three other docs, so every extra line costs approval.
+- Over the limit, cut in this order: lists of names in Design cells, Watch out lines that a design link or the breakdown's Changes and Leaves behind already cover, By hand steps that repeat a setup, then behaviors that say more than the result.
+
 ## Review
 
-- Spawn a fresh sub-agent. Give it the draft's path, the absolute paths of this skill's `references/scoring-sheet.md` and `references/reviewer-guide.md`, the upstream docs, and the `.context/` files you read. Don't pass your reasoning.
-- It returns scores, hard fails, and findings. Fix the findings, then spawn a new reviewer. Never reuse one.
-- Stop when it passes, or after 3 rounds. Then show the user what still fails.
+- Spawn a fresh sub-agent. Give it the draft's path, the absolute paths of this skill's `references/template.md`, `references/scoring-sheet.md`, and `references/reviewer-guide.md`, the upstream docs, and the `.context/` files you read. Don't pass your reasoning.
+- It returns scores, hard fails, and findings. Reviewers look for gaps, so each round pushes the doc to grow. Fix a finding by rewording, merging, or cutting first, and stay within Length.
+- Fix every finding marked *(gap)*, even when the verdict is pass, then spawn a new reviewer. Never reuse one.
+- Stop when a reviewer passes the doc with no gaps, or after 3 rounds. If round 3 left hard fails or gaps, fix them, and at Publish quote each line no reviewer has read.
 - A finding only the user can settle becomes a question, not a guess.
 
 ## Writing
@@ -44,23 +50,27 @@ Write `.context/plans/<slug>/technical-plan.md`: the top-level doc for the chang
 - Plain English. Domain terms are fine; define one the first time a newcomer wouldn't know it.
 - Short sentences, one idea each. Bullets and tables over paragraphs.
 - The template's headings, in order. Leave out empty optional sections; never pad.
-- Every claim about the code has a `path` or `path:line`.
+- Every claim about the code has a `path` or `path:line`. Behavior cells don't make claims about the code.
 - No filler, hedging, or restating the request.
 - Write for someone who wasn't in the interview: cite decisions instead of "as discussed".
 
 ## Rules
 
 - Don't edit code. Write only under `.context/`, unless the user names another place.
-- One section per milestone, in the breakdown's order, with its PR title.
-- Every acceptance criterion in the breakdown, with each limit it states, is proven by a task's `test:` or a By hand line, at the level the design's Testing gives. Don't copy the criteria; they live in the breakdown.
-- Every task has exactly one type. Split a task that needs two.
+- **Link, don't copy.** The scope owns why, the design owns how it works, and the breakdown owns the PR titles and acceptance criteria. A copy makes the doc longer and goes wrong when the original changes. The plan owns only the tasks, their order, what proves each criterion, and the traps. A behavior may name the same outcome as its criterion, in fewer words; that isn't a copy.
+- One section per milestone, in the breakdown's order.
+- **Say what is true when the task is done, not what gets built.** The person approving may never open the code. The test: if the task were built with different classes, would the line still be right? Write "A failed event comes back after its consumer's retry delay", not "add `retry` to the outbox repository". Name only what a user, operator, or caller types or reads. Keep it to the result; rules, limits, and edge cases stay behind the links.
+- **Split by behavior, not by layer.** A table, a repository method, or a codec goes in the first task whose behavior needs it. `agent-plugin:implement` splits a task into slices itself, so two or three closely related outcomes can share a task. Split one too big for a single run by outcome.
+- Every task has exactly one type. Split a task that needs two. Within a milestone, order them `refactor`, then `fix`, then `feature`, then `cleanup`; each run of one type gets reviewed together.
   - `refactor`: changes structure, not behavior. The suite stays green throughout.
   - `fix`: corrects existing behavior. Starts from a test that reproduces the bug.
   - `feature`: adds behavior. Starts from a failing test for it.
   - `cleanup`: deletions, renames, and doc edits the change leaves behind.
-- A `fix` or `feature` task is one observable behavior, small enough for one `agent-plugin:implement` run. A `refactor` or `cleanup` task is one structural change, small enough for one `agent-plugin:refactor` move.
-- A wave holds one type. Within a milestone, order the waves `refactor`, then `fix`, then `feature`, then `cleanup`.
 - A bug or cleanup the scope didn't ask for is not a task. It goes under Follow-ups.
-- Tasks in a wave touch no file in common and need nothing from each other. A task depends only on earlier waves of its milestone, or on earlier milestones.
-- A task names the design it builds under `design:`: the file, then a number, heading, table, or interface, such as `domain-model.md` Delivery, `domain-logic.md` R3, or `data-flow.md` When something goes wrong. A `refactor` task from the design names `technical-design.md` Fit, and a task for design kept in the overview names its How it works. Coders read only what's named there, so every part of the design that needs building is named by a task. If the design doesn't cover a task, leave `design:` out.
-- Add no behavior, interface, or storage the breakdown and design don't have. A gap goes to Open questions. Files, test cases, and doc edits first appear here; the design leaves them out.
+- Number tasks through the whole plan, T1 to the last, so each number means one task. Tasks run top to bottom, and each needs only the ones above it. Mark a task "with T<n>" when it can run at the same time as T<n>: same type, neither needs the other, and no file in common.
+- **Proves** names the breakdown's acceptance criteria that the task's tests show, at the level the design's Testing gives. When a criterion takes several tasks, put it on the one that makes it true. Put a criterion about the docs on the `cleanup` task that edits them; reading them is the proof. Every criterion, with each limit it states, is under Proves or By hand. It's under both only when a test can show part of it, such as real locking behind a fake store. When a criterion stands for the whole scope, use the scope's check numbers instead, and say so on the line above the table. The checks under the breakdown's Every milestone are covered by the command that runs before each PR.
+- If the breakdown's criteria have no numbers, number them there (AC1, AC2, … in each milestone) and change nothing else.
+- **Design** links each part of the design the task builds, as short links: one per section, with its number, heading, or table as the text, such as [R1–R2], [flow 3], or [failure 2.3]. When a whole section applies, don't list what's in it. Name one item only when the rest of the section belongs to another task. Include the failure cases. Don't link Testing, which every coder follows, except from a task that edits the docs it lists. Coders read only what's linked, so every part of the design that needs building is linked by a task. A `refactor` task from the design links its Fit; a task for design kept in the overview links its How it works. If the design doesn't cover a task, leave the cell empty.
+- **Watch out** is for what a coder would get wrong without being told: a change that breaks a test or caller somewhere unexpected, a step that has to land early, a helper to reuse, which docs to edit. Don't list the files or test cases a coder would find anyway. They go stale as soon as an earlier task changes the code. Most tasks need no line; more than two on one task usually means the task is too big.
+- **By hand** gives one line per check: what to do, then what you should see. Say a setup once, in the first milestone that needs it. Later ones say only what's different.
+- Add no behavior, interface, or storage the breakdown and design don't have. When you find a gap, log a default if it's small and tell the user at Publish. If it would change what they approved, put it under Open questions.

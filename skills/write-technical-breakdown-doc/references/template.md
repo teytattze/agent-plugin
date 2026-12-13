@@ -14,7 +14,7 @@ needs: [scope](technical-scope.md) · [design](technical-design.md)
 ### M1: <behavior someone can check>
 
 - **Acceptance criteria**:
-  - <one outcome that is true once this merges, with any limit on it> (<the scope check it meets, e.g. 1.2, or "part of 1.2" if a later milestone finishes it; or the design part, e.g. R5, if the scope has none>)
+  - AC1: <one outcome that is true once this merges, with any limit on it> (<the scope check it meets, e.g. 1.2, or "part of 1.2" if a later milestone finishes it; or the design part, e.g. R5, if the scope has none>)
 - **Changes**: <the design parts, e.g. R1–R3 or a table, and the code areas it touches> — `path`
 - **Depends on**: none | M<n>
 - **Leaves behind**: <flags, stubs, or limits users will notice; leave out if none>
