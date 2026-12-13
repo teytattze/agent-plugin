@@ -12,6 +12,7 @@ You orchestrate. Sub-agents implement and review. Every step runs in a new, fres
 - Get the plan: `.context/plans/<slug>/technical-plan.md`. If the user named one, use it. If there's no approved plan for the request, run the `agent-plugin:technical-planning` skill first.
 - Run the `agent-plugin:gather-context` skill with the request as its focus. Read `.context/index.md`, the focus file, and the area files the plan touches.
 - Read the plan, the scope, design, and breakdown docs it links, the files in `design/` the design links, and the root `AGENTS.md` and any nested ones on the path.
+- If any of those docs holds only a `remote:` link, it's published: read it from its page, as Published docs in the `agent-plugin:gather-context` skill says, and give sub-agents the paths of the temporary copies. If a page was edited on a later day than both the doc's `updated:` date and the one in `published.md`, show the user what you can of the edit and ask whether the plan still stands before running anything from it.
 - Run the plan's test command once. If it's already red, stop and tell the user.
 - Run this skill's `scripts/task-worktree.sh list`. A line means an earlier run stopped before its parallel tasks were done. Show the user each worktree and what it changed, and ask whether to `collect` it, `remove` it, or leave it. Don't remove one without their yes: it may hold the only copy of that work.
 

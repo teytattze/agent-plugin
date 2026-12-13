@@ -12,6 +12,7 @@ Write `.context/plans/<slug>/technical-breakdown.md`: the milestones the change 
 - Run the `agent-plugin:gather-context` skill with the request as its focus, unless your caller says context is already gathered and names the focus file. `<slug>` is the focus file's slug.
 - Read `.context/index.md`, the focus file, and the area files the request touches. Read the root `AGENTS.md` and any nested ones on the path.
 - Read `.context/decisions/product.md` and `.context/decisions/technical.md` if they exist.
+- If a doc or decision under `.context/` holds only a `remote:` link, it's published: read it from its page, and make any update there instead of in `.context/`, as Published docs in the `agent-plugin:gather-context` skill says.
 - **Needs** `technical-scope.md` and `technical-design.md`. If one is missing, say so and ask whether to run its skill first (`agent-plugin:write-technical-scope-doc`, `agent-plugin:write-technical-design-doc`). If one is a draft, say so and go on. Read the files in `design/` that the design links too.
 - If `technical-breakdown.md` already exists, update it instead of starting over.
 
@@ -50,7 +51,7 @@ Write `.context/plans/<slug>/technical-breakdown.md`: the milestones the change 
 
 ## Rules
 
-- Don't edit code. Write only under `.context/`, unless the user names another place.
+- Don't edit code. Write only under `.context/` and to the pages of published docs, unless the user names another place.
 - Slice by behavior, not by layer. "Add the models" is not a milestone; "users can save a draft" is. A release order in the design, such as the server before the web app, is not a reason to split a small change: keep it one PR and put the order under Order and Risks.
 - The one exception is a `refactor` milestone: restructuring the design's Fit section calls for, with no behavior change, ahead of the milestones that need it. Its PR type is `refactor`, and its acceptance criteria name the behavior that must stay the same, with no scope check. Don't fold that restructuring into a `feat` or `fix` milestone.
 - **Depends on** names the milestones whose work this one uses. A preferred order is not a dependency: say it under Order.

@@ -11,6 +11,7 @@ Produce an approved `.context/plans/<slug>/technical-plan.md` for the request. Y
 
 - Run the `agent-plugin:gather-context` skill with the request as its focus. `<slug>` is the focus file's slug.
 - Read the docs already in `.context/plans/<slug>/`, and `.context/decisions/product.md` and `technical.md` if they exist.
+- If a doc or decision under `.context/` holds only a `remote:` link, it's published: read it from its page, and make any update there instead of in `.context/`, as Published docs in the `agent-plugin:gather-context` skill says.
 - If the request is one behavior that a single `agent-plugin:implement` run covers, say so and ask whether to skip planning.
 
 ## Docs
@@ -31,7 +32,7 @@ Produce an approved `.context/plans/<slug>/technical-plan.md` for the request. Y
 
 ## Rules
 
-- Don't edit code. Write only under `.context/`, unless the user names another place.
+- Don't edit code. Write only under `.context/` and to the pages of published docs, unless the user names another place.
 - Don't write a doc yourself. If a skill stops, tell the user why and where it stopped.
 
 ## Output

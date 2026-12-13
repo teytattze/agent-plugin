@@ -12,6 +12,7 @@ Write `.context/plans/<slug>/technical-scope.md`: what the change is for, what's
 - Run the `agent-plugin:gather-context` skill with the request as its focus, unless your caller says context is already gathered and names the focus file. `<slug>` is the focus file's slug.
 - Read `.context/index.md`, the focus file, and the area files the request touches. Read the root `AGENTS.md` and any nested ones on the path.
 - Read `.context/decisions/product.md` and `.context/decisions/technical.md` if they exist.
+- If a doc or decision under `.context/` holds only a `remote:` link, it's published: read it from its page, and make any update there instead of in `.context/`, as Published docs in the `agent-plugin:gather-context` skill says.
 - If `technical-scope.md` already exists, update it instead of starting over.
 
 ## Steps
@@ -63,4 +64,4 @@ Write `.context/plans/<slug>/technical-scope.md`: what the change is for, what's
 
 ## Rules
 
-- Don't edit code. Write only under `.context/`, unless the user names another place.
+- Don't edit code. Write only under `.context/` and to the pages of published docs, unless the user names another place.
