@@ -36,4 +36,4 @@ Produce an approved `.context/plans/<slug>/technical-plan.md` for the request. Y
 
 ## Output
 
-The plan's path, one line per milestone with its PR title, any open questions left, and the next step: `agent-plugin:multi-stages-implement` with the plan's path.
+The plan's path, one line per milestone with its PR title from the breakdown, any open questions left, and the next step: `agent-plugin:multi-stages-implement` with the plan's path.

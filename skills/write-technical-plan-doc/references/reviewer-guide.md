@@ -7,17 +7,17 @@ You review a draft plan doc against the scoring sheet. Report only; don't edit t
 - The draft, the scope, design, and breakdown docs it links, the files in `design/` the design links, and the scoring sheet.
 - `.context/index.md`, the focus file, and the area files you were given.
 - `.context/decisions/product.md` and `technical.md`.
-- Every file a task lists, and the repo's test setup (scripts, Makefile, CI config).
+- The code and tests each task changes, and the repo's test setup (scripts, Makefile, CI config).
 
 ## Check
 
-- **Compare with the breakdown.** Same milestones, same order, same PR titles. For each acceptance criterion in the breakdown, name the task test or By hand line that would fail if it were false. Flag any with neither.
-- **Check every wave for collisions.** List the files of each task in a wave. Any file in two tasks is a hard fail.
-- **Check every dependency.** For each task, ask what it uses that another task adds. That task must be in an earlier wave or milestone.
-- **Look for missing files.** For each task, think about what it really changes: callers, exports, config, fixtures, docs. Flag files the task will need that aren't listed, since they can cause collisions the plan doesn't show.
-- **Check the design links.** Each `design:` entry exists and is what the task builds. Every part of the design files that needs building is named by a task: entities, their properties and states, rules, logic, validation, settings, parts, flows and their failures, interfaces and their callers, tables, queries, migration steps, anything in an extra design file or kept in the overview's How it works instead of one, and build notes. A task with no `design:` is one the design doesn't cover.
-- **Check the paths.** Each path exists, or is marked new, matches the design where it gives the path, and follows the repo's layout.
-- **Check the tests.** Each task names a test that would fail without it. Flag tests that only restate the code.
+- **Read only the Behavior column first.** Would someone who has never opened the code know what they get? Flag a row that names an internal part, or a layer nobody can observe, and say which behavior it belongs to.
+- **Compare with the breakdown.** Same milestones, same order. For each acceptance criterion, find the task that proves it and ask whether a test of that behavior would fail if the criterion were false. Flag one proven nowhere, or on the wrong task. Where a criterion stands for the whole scope, do this for each scope check.
+- **Look for repeats.** For each line, ask whether another doc already says it. If so, the fix is a link.
+- **Look for what to cut.** Count the words in each milestone. Flag a Design cell that lists what's inside a section it already links, a Watch out line the links or the breakdown cover, and a setup said twice.
+- **Check the design links.** Open each one. Then go the other way: every part of the design that needs building is linked by a task: entities, their properties and states, rules, logic, validation, settings, parts, flows and their failures, interfaces and their callers, tables, queries, migration steps, build notes, and anything in an extra design file or the overview's How it works.
+- **Trace the files yourself.** The plan doesn't list them, so work out what each task touches: callers, exports, config, fixtures, docs. Use that to check the order, and that tasks marked to run together don't overlap. Report a file only when it's a surprise; its fix is a Watch out line.
+- **Be the coder.** With only the row, its design links, and its Watch out lines, could you write the first failing test? If not, say what's missing.
 - **Check the test command.** It matches the repo's scripts or CI and covers where the new tests go.
 - **Check the decisions.** Every cited entry exists and is active. Nothing contradicts an active entry.
 
@@ -31,7 +31,7 @@ Hard fails
 - <which one, and where>   (or "none")
 
 Findings
-- <section>: <the problem> → <the fix>
+- <section>: <the problem> → <the fix>   (add *(gap)* when a coder would build the wrong thing, or something would go unproven)
 
 Needs the user
 - <a question only the user can answer>   (leave out if none)
@@ -39,4 +39,4 @@ Needs the user
 Verdict: pass | revise (<total>/16)
 ```
 
-Findings must be specific enough to fix without asking you. Skip taste.
+Findings must be specific enough to fix without asking you. Skip taste. A fix that adds file lists, test cases, or copied text is the wrong fix.

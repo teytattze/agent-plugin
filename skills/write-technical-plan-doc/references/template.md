@@ -1,47 +1,45 @@
 # Plan: <the request in one line>
 
 plan: `<slug>` · status: draft | approved · updated: <YYYY-MM-DD>
-
-## Docs
-
-- [Scope](technical-scope.md): <the goal and the boundary, 1–2 lines>
-- [Design](technical-design.md): <the approach, 1–2 lines>
-- [Breakdown](technical-breakdown.md): <n> milestones, one PR each
+needs: [scope](technical-scope.md) · [design](technical-design.md) · [breakdown](technical-breakdown.md)
 
 ## Test command
 
-`<command>`
+- Each task: `<command>`
+- Before each PR: `<command>` <leave out if it's the same>
 
-## M1: <behavior someone can check>
+## M1: <its title in the breakdown>
 
-PR: `<type>: <title, as in the breakdown>`
+PR and acceptance criteria: [breakdown M1](technical-breakdown.md)
 
-### Wave 1: refactor
+| Task | Type | Behavior | Proves | Design |
+|---|---|---|---|---|
+| T1 | refactor | <what gets simpler or moves, and what stays the same, in plain words> | AC1 | [Fit](technical-design.md) |
+| T2 | feature | <what is true when it's done> | AC2, AC3 | [R1–R2](design/domain-logic.md), [failures 1.2](design/data-flow.md) |
+| T3, with T2 | feature | <what is true when it's done> | AC4 | [orders](design/database-schema.md) |
+| T4 | cleanup | <what's gone, or what the docs now say> | AC5 | |
 
-- **T1** <one structural change> — design: `technical-design.md` Fit — files: `path`, `path` (new) — test: <the tests that pin the behavior, and their file>
+<tasks run top to bottom, numbered through the whole plan; "with T2" means it can run at the same time as T2>
 
-### Wave 2: feature
+**Watch out**
 
-- **T2** <one behavior> — needs: T1 — design: `domain-logic.md` R1–R2, `data-flow.md` N1 — files: `path` — test: <the test that proves it, and its file>
-- **T3** <one behavior> — design: <…> — files: `path` — test: <…>
+- T2: <something the coder can't learn from the behavior, the design, or a quick look at the code> — `path`
 
-### By hand
+**By hand**
 
-<only for acceptance criteria no task's test proves; leave out if none>
+<only for what no task's test can show; leave out if none>
 
 Setup: <what to start or create first; leave out if nothing special>
 
-- <scope check or design part>: <what to set up and do> → <what you should see>
-
-## Risks
-
-- <what could go wrong while running this, e.g. a task that may touch more files than listed>
+- AC6: <what to do> → <what you should see>
 
 ## Follow-ups
 
 - <a bug or cleanup found on the way that the scope didn't ask for> — `path`
 
 ## Decisions
+
+<only decisions first made in this doc>
 
 - <decision> — product | technical: "<the entry's heading in `.context/decisions/`>"
 
