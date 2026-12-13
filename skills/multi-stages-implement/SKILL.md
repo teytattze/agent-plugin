@@ -13,6 +13,7 @@ You orchestrate. Sub-agents implement and review. Every step runs in a new, fres
 - Run the `agent-plugin:gather-context` skill with the request as its focus. Read `.context/index.md`, the focus file, and the area files the plan touches.
 - Read the plan, the scope, design, and breakdown docs it links, the files in `design/` the design links, and the root `AGENTS.md` and any nested ones on the path.
 - Run the plan's test command once. If it's already red, stop and tell the user.
+- Run this skill's `scripts/task-worktree.sh list`. A line means an earlier run stopped before its parallel tasks were done. Show the user each worktree and what it changed, and ask whether to `collect` it, `remove` it, or leave it. Don't remove one without their yes: it may hold the only copy of that work.
 
 ## Milestones
 
@@ -28,11 +29,11 @@ For each stage:
 
 **Parallel tasks**
 
-Each task writes a failing test first. In one checkout that turns every other task's suite red, and reviewers see each other's half-done code. So give each task its own worktree, with this skill's `scripts/task-worktree.sh`, run from the main checkout:
-- `start <task>` prints the path of a worktree that holds the current files, uncommitted ones too, and links `.context/`. It commits nothing to the branch. Make all of the set's worktrees before any task starts.
+Each task writes a failing test first. In one checkout that turns every other task's suite red, and reviewers see each other's half-done code. So give each task its own worktree, with this skill's `scripts/task-worktree.sh`, run from the checkout you're building in:
+- `start <task>` prints the path of a worktree that holds the current files, uncommitted ones too, and links `.context/`. It sits in the project's `.claude/worktrees/`, as `<this checkout>-<task>`, and commits nothing to the branch. Make all of the set's worktrees before any task starts.
 - Files git ignores, such as installed dependencies and `.env`, aren't in it. Install what the suite needs, then run the test command there. If it isn't green, or the suites share something outside the checkout, such as a database or a port, remove the worktrees and run the set one after another.
 - Give each sub-agent its worktree's path as the only place to work. Tell it that its own diff is `git add -N . && git diff HEAD -- . ':!.context'` there, to pass both on to every sub-agent it spawns, and not to commit.
-- When all return, `collect <path>` each in task order. It applies that worktree's changes to the main checkout. If one doesn't apply, the tasks overlapped after all: leave it out and run that task again, alone, on the current files.
+- When all return, `collect <path>` each in task order. It applies that worktree's changes to your checkout, and refuses one that another checkout started. If one doesn't apply, the tasks overlapped after all: leave it out and run that task again, alone, on the current files.
 - `remove <path>` each worktree once its changes are in, or its task is being run again. Then run the suite: tasks that pass alone can still break each other.
 
 **REVIEW** (sub-agent)

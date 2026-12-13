@@ -1,70 +1,120 @@
 #!/usr/bin/env bash
 # Gives each parallel task its own checkout, without committing to the user's branch.
-# Run from the main checkout.
+# Run from the checkout the tasks belong to. It can be a worktree itself.
 #
 #   task-worktree.sh start <name>    print the path of a new worktree holding the current
 #                                    files, uncommitted and untracked ones included
-#   task-worktree.sh collect <path>  apply the worktree's changes to the main checkout;
+#   task-worktree.sh collect <path>  apply the worktree's changes to this checkout;
 #                                    exits 1 and changes nothing if they don't apply
 #   task-worktree.sh remove <path>   delete the worktree
+#   task-worktree.sh list            print this checkout's task worktrees, each with how many
+#                                    files it changed, and any whose checkout is gone
+#
+# Worktrees go in .claude/worktrees/ of the main checkout, as <this checkout>-<name>.
 set -euo pipefail
 
-usage() { sed -n '5,10p' "$0" | cut -c3- >&2; exit 2; }
-[ $# -eq 2 ] || usage
+usage() { sed -n '5,12p' "$0" | cut -c3- >&2; exit 2; }
+fail() { echo "$2" >&2; exit "$1"; }
 
 root=$(git rev-parse --show-toplevel)
-cd "$root"
 
-# The base commit is kept in the worktree's private git dir. Its presence also proves
-# that this script made the worktree.
-base_file() {
+# Each task worktree's private git dir holds task-base (the commit it started from) and
+# task-origin (the checkout it belongs to). They also prove that this script made it.
+private_dir() { git -C "$1" rev-parse --absolute-git-dir; }
+
+# Sets path, base, and origin.
+open_task() {
   local dir
-  dir=$(git -C "$1" rev-parse --absolute-git-dir) || exit 2
-  [ "$dir" != "$(git rev-parse --absolute-git-dir)" ] || { echo "not a task worktree: $1" >&2; exit 2; }
-  echo "$dir/task-base"
+  path=$(cd "$1" 2>/dev/null && pwd -P) || fail 2 "no such worktree: $1"
+  dir=$(private_dir "$path") || exit 2
+  [ -f "$dir/task-base" ] && [ -f "$dir/task-origin" ] || fail 2 "not a task worktree: $1"
+  base=$(cat "$dir/task-base")
+  origin=$(cat "$dir/task-origin")
 }
 
-require_task() {
-  [ -f "$(base_file "$1")" ] || { echo "not a task worktree: $1" >&2; exit 2; }
-}
+start() {
+  local name=$1 main parent path exclude tmp tree base dir
+  case $name in '' | .* | *[!A-Za-z0-9._-]*) fail 2 "use letters, digits, dots, dashes, and underscores: $name" ;; esac
+  main=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
+  [ -e "$main/.git" ] || main=$root
+  parent="$main/.claude/worktrees"
+  path="$parent/$(basename "$root")-$name"
+  [ ! -e "$path" ] || fail 1 "already exists, see list: $path"
 
-case $1 in
-start)
-  tmp=$(mktemp -d "${TMPDIR:-/tmp}/task-XXXXXX")
+  # Without this, git add -A in the main checkout would stage the worktrees.
+  if ! git -C "$main" check-ignore -q .claude/worktrees/task; then
+    exclude=$(git rev-parse --git-path info/exclude)
+    mkdir -p "$(dirname "$exclude")"
+    echo ".claude/worktrees/" >> "$exclude"
+  fi
+
   # A throwaway index, so the user's staged changes stay as they are.
+  tmp=$(mktemp -d "${TMPDIR:-/tmp}/task-index-XXXXXX")
   export GIT_INDEX_FILE="$tmp/index"
   git read-tree HEAD
   git add -A
   tree=$(git write-tree)
   unset GIT_INDEX_FILE
-  rm -f "$tmp/index"
+  rm -rf "$tmp"
   base=$(GIT_AUTHOR_NAME=task GIT_AUTHOR_EMAIL=task@localhost \
     GIT_COMMITTER_NAME=task GIT_COMMITTER_EMAIL=task@localhost \
     git commit-tree "$tree" -p HEAD -m "task base")
-  path="$tmp/$2"
+
+  mkdir -p "$parent"
   git worktree add --quiet --detach "$path" "$base" >&2
-  echo "$base" > "$(base_file "$path")"
+  dir=$(private_dir "$path")
+  echo "$base" > "$dir/task-base"
+  echo "$root" > "$dir/task-origin"
   # .context/ is kept out of git, so a new worktree doesn't have it.
   if [ -d .context ] && [ ! -e "$path/.context" ]; then ln -s "$root/.context" "$path/.context"; fi
   echo "$path"
-  ;;
-collect)
-  require_task "$2"
-  base=$(cat "$(base_file "$2")")
+}
+
+collect() {
+  open_task "$1"
+  [ "$origin" = "$root" ] || fail 2 "belongs to $origin, not $root: $path"
   patch=$(mktemp "${TMPDIR:-/tmp}/task-patch-XXXXXX")
   trap 'rm -f "$patch"' EXIT
-  git -C "$2" add -A
-  if [ -L "$2/.context" ]; then git -C "$2" rm --quiet --cached --ignore-unmatch .context; fi
-  git -C "$2" diff --cached --binary "$base" > "$patch"
-  if [ ! -s "$patch" ]; then echo "no changes in $2"; exit 0; fi
-  git apply --check "$patch" || { echo "doesn't apply: $2" >&2; exit 1; }
+  git -C "$path" add -A
+  if [ -L "$path/.context" ]; then git -C "$path" rm --quiet --cached --ignore-unmatch .context; fi
+  git -C "$path" diff --cached --binary "$base" > "$patch"
+  if [ ! -s "$patch" ]; then echo "no changes in $path"; return; fi
+  git apply --check "$patch" || fail 1 "doesn't apply: $path"
   git apply "$patch"
   git apply --numstat "$patch" | cut -f3
+}
+
+remove() {
+  open_task "$1"
+  [ "$origin" = "$root" ] || [ ! -e "$origin" ] || fail 2 "belongs to $origin, not $root: $path"
+  git worktree remove --force "$path"
+}
+
+list() {
+  local worktree dir count note
+  git worktree list --porcelain | sed -n 's/^worktree //p' | while IFS= read -r worktree; do
+    [ -d "$worktree" ] || continue
+    dir=$(private_dir "$worktree" 2>/dev/null) || continue
+    [ -f "$dir/task-base" ] && [ -f "$dir/task-origin" ] || continue
+    open_task "$worktree"
+    note=""
+    if [ "$origin" != "$root" ]; then
+      [ ! -e "$origin" ] || continue
+      note=", its checkout is gone: $origin"
+    fi
+    count=$({ git -C "$path" diff --name-only "$base"; git -C "$path" ls-files --others --exclude-standard; } |
+      sed '/^\.context$/d' | sort -u | wc -l | tr -d ' ')
+    echo "$path (files changed: $count$note)"
+  done
+}
+
+case "${1:-}:$#" in
+start:2) cd "$root"; start "$2" ;;
+collect:2 | remove:2)
+  target=$(cd "$2" 2>/dev/null && pwd -P) || fail 2 "no such worktree: $2"
+  cd "$root"
+  "$1" "$target"
   ;;
-remove)
-  require_task "$2"
-  git worktree remove --force "$2"
-  rmdir "$(dirname "$2")" 2>/dev/null || true
-  ;;
+list:1) cd "$root"; list ;;
 *) usage ;;
 esac
