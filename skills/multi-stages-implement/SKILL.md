@@ -9,12 +9,14 @@ You orchestrate. Sub-agents implement and review. Every step runs in a new, fres
 
 ## Before starting
 
-- Get the plan: `.context/plans/<slug>/technical-plan.md`. If the user named one, use it. If there's no approved plan for the request, run the `agent-plugin:technical-planning` skill first.
+- Get the plan: `.context/plans/<slug>/technical-plan.md`. If the user named one, use it. If there's no approved plan for the request, run the `agent-plugin:technical-planning` skill first. If it decides the change needs no plan, follow the next step it gives instead of this skill.
 - Run the `agent-plugin:gather-context` skill with the request as its focus. Read `.context/index.md`, the focus file, and the area files the plan touches.
-- Read the plan, the scope, design, and breakdown docs it links, the files in `design/` the design links, and the root `AGENTS.md` and any nested ones on the path.
+- Read the plan, the scope, design, and breakdown docs it links (a small change has only some of them), the files in `design/` the design links, and the root `AGENTS.md` and any nested ones on the path.
 - If any of those docs holds only a `remote:` link, it's published: read it from its page, as Published docs in the `agent-plugin:gather-context` skill says, and give sub-agents the paths of the temporary copies. If a page was edited on a later day than both the doc's `updated:` date and the one in `published.md`, show the user what you can of the edit and ask whether the plan still stands before running anything from it.
 - Run the plan's test command once. If it's already red, stop and tell the user.
 - Run this skill's `scripts/task-worktree.sh list`. A line means an earlier run stopped before its parallel tasks were done. Show the user each worktree and what it changed, and ask whether to `collect` it, `remove` it, or leave it. Don't remove one without their yes: it may hold the only copy of that work.
+
+- With no breakdown, the scope's numbered checks are the acceptance criteria, and the PR title is in the plan. With no design, the tags on those checks say how each is tested, and each task gets the scope's path and the pattern to follow (from the plan's Watch out or the breakdown's Changes) instead of design parts. Tell it the scope is background: it covers only the criteria it proves and the Blast radius rows it touches.
 
 ## Milestones
 
@@ -25,7 +27,7 @@ For each stage:
 **IMPLEMENT** (1 sub-agent per task)
 - Run the tasks one after another, top to bottom. Run a set marked "with T<n>" in parallel, each in its own worktree (see Parallel tasks). First list the files each will touch, from its design links and the code as it is now. If any overlap, run those one after another too. A shared doc, such as a README that lists commands, doesn't count: tell the tasks to leave it, and have the stage's review update it.
 - Spawn each with `model: "opus"` and `effort: "medium"`.
-- Give each the request, its task and type, the text of the breakdown's acceptance criteria it proves, its Watch out lines, the design's Testing section, the test command, and the plan's path. If the task has design links, also give it the paths of those design files and the parts to read and pass on. Tell it context is already gathered in `.context/` and name the focus file. Have it run `agent-plugin:refactor` on a `refactor` or `cleanup` task, or `agent-plugin:implement` on a `fix` or `feature` task, and report the files it changed, the suite output, and its Follow-ups.
+- Give each the request, its task and type, the text of the acceptance criteria it proves, its Watch out lines, the design's Testing section, the test command, and the plan's path. If the task has design links, also give it the paths of those design files and the parts to read and pass on. Tell it context is already gathered in `.context/` and name the focus file. Have it run `agent-plugin:refactor` on a `refactor` or `cleanup` task, or `agent-plugin:implement` on a `fix` or `feature` task, and report the files it changed, the suite output, and its Follow-ups.
 - After each task, or each parallel set, run the suite yourself. If it's red, send the failure to a new sub-agent for the task that caused it.
 
 **Parallel tasks**
@@ -47,8 +49,8 @@ Each task writes a failing test first. In one checkout that turns every other ta
 When the milestone's last stage is done:
 
 **MILESTONE REVIEW** (sub-agent)
-- Have it run the `agent-plugin:code-review` skill on the whole milestone's changes, run the milestone's By hand steps it can, and mark each of its acceptance criteria in the breakdown met, not met, or not checked, with what showed it. Reading the code isn't enough for met. Not met is a finding. Then have it address the findings about code the milestone changed and report what it changed. The rest are Follow-ups. Loop with a new sub-agent until clean.
-- Report the milestone to the user, with any criterion not met or not checked and the By hand steps left for them. If they asked for PRs, ship it with the `agent-plugin:ship-pr` skill, giving it the milestone's PR title from the breakdown. Name the other milestones that can start now, from the breakdown's Can start: the user can run each in its own session, on its own branch. Here, run one at a time. Wait for the user before starting the next milestone.
+- Have it run the `agent-plugin:code-review` skill on the whole milestone's changes, run the milestone's By hand steps it can, and mark each of its acceptance criteria met, not met, or not checked, with what showed it. Reading the code isn't enough for met. Not met is a finding. Then have it address the findings about code the milestone changed and report what it changed. The rest are Follow-ups. Loop with a new sub-agent until clean.
+- Report the milestone to the user, with any criterion not met or not checked and the By hand steps left for them. If they asked for PRs, ship it with the `agent-plugin:ship-pr` skill, giving it the milestone's PR title. Name the other milestones that can start now, from the breakdown's Can start if there is one: the user can run each in its own session, on its own branch. Here, run one at a time. Wait for the user before starting the next milestone.
 
 ## Rules
 

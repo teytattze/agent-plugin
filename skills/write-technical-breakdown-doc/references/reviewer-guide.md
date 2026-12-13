@@ -21,6 +21,8 @@ You review a draft breakdown doc against the scoring sheet. Report only; don't e
 - **Gauge the size.** Flag a milestone that touches many areas or would be a PR too big to review in one sitting, and say where to split it.
 - **Check the decisions.** Every cited entry exists and is active. Nothing contradicts an active entry.
 
+- **If the design was skipped on purpose**, don't flag that it's missing. Use the scope, its Blast radius, and the pattern Changes names in its place. Flag a milestone that needs a choice neither the scope nor the code settles: the change needs a design.
+
 ## Report
 
 ```

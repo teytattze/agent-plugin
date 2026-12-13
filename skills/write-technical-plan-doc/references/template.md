@@ -12,6 +12,8 @@ needs: [scope](technical-scope.md) · [design](technical-design.md) · [breakdow
 
 PR and acceptance criteria: [breakdown M1](technical-breakdown.md)
 
+<with no breakdown, this line instead: PR: `<type>: <conventional commit title>` · acceptance criteria: the numbered checks in the [scope](technical-scope.md)>
+
 | Task | Type | Behavior | Proves | Design |
 |---|---|---|---|---|
 | T1 | refactor | <what gets simpler or moves, and what stays the same, in plain words> | AC1 | [Fit](technical-design.md) |
@@ -19,7 +21,7 @@ PR and acceptance criteria: [breakdown M1](technical-breakdown.md)
 | T3, with T2 | feature | <what is true when it's done> | AC4 | [orders](design/database-schema.md) |
 | T4 | cleanup | <what's gone, or what the docs now say> | AC5 | |
 
-<tasks run top to bottom, numbered through the whole plan; "with T2" means it can run at the same time as T2; in a bigger set, each names the first>
+<with no design, leave out the Design column; tasks run top to bottom, numbered through the whole plan; "with T2" means it can run at the same time as T2; in a bigger set, each names the first>
 
 **Watch out**
 

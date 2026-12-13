@@ -10,16 +10,17 @@ Pin the current behavior, change the structure, prove the behavior didn't move. 
 ## Before starting
 
 - Run the `agent-plugin:gather-context` skill with the request as its focus, unless your caller says context is already gathered and names the focus file. Read `.context/index.md`, the focus file, and the area files the request touches to find the code to restructure, its callers, and its tests.
-- Read the request, any design parts your caller named, and the code it touches. Read the root `AGENTS.md` and any nested ones on the path.
+- Read the request, any technical docs or parts of them your caller named, and the code it touches. Read the root `AGENTS.md` and any nested ones on the path.
 - Find the test command. Run the suite once. If it's already red, stop and tell the user.
 - Write down the target: the structure the code should have when you're done, and, if this prepares for a feature, what that feature needs from it.
 - Split the work into moves: one structural change each (extract, move, rename, inline, delete), each leaving the suite green. Run the cycle once per move.
+- If you were given technical docs as the whole job, not as background for one task of a plan, read the files in `design/` the design links too. The moves together cover each numbered check in the scope, each Blast radius row that changes, and each rule, failure, and change in the design.
 
 ## Spawning a phase
 
 - Spawn a new sub-agent for every phase, including every retry. Never reuse or message an earlier one.
 - Spawn it with `model: "opus"` and `effort: "medium"`.
-- Give it only what it needs: the user's request, the target, the move, the test command, the relevant file paths, the `.context/` focus and area files to read first, any design files and parts your caller named, and, on a retry, the findings it must address. Don't pass your own reasoning or earlier agents' explanations.
+- Give it only what it needs: the user's request, the target, the move, the test command, the relevant file paths, the `.context/` focus and area files to read first, any technical docs and parts your caller named, and, on a retry, the findings it must address. Don't pass your own reasoning or earlier agents' explanations.
 - Tell it to report the files it changed and the suite output.
 - After it returns, run the suite yourself and check the result matches what the phase requires before moving on.
 
@@ -49,4 +50,4 @@ After the last move, have a sub-agent run the `agent-plugin:code-review` skill o
 
 ## Output
 
-When every move is done: one line per move with the tests added, then Follow-ups: bugs found and findings left unfixed, each with a `path:line` and why.
+When every move is done: one line per move with the tests added, any scope check no test shows and how to check it, then Follow-ups: bugs found and findings left unfixed, each with a `path:line` and why.

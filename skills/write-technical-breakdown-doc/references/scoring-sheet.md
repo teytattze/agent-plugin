@@ -4,6 +4,8 @@ Score each criterion 0 (missing or wrong), 1 (partly), or 2 (fully).
 
 **Pass**: no hard fail, no criterion at 0, a 2 on criterion 6, and a total of at least 13 of 16.
 
+If the design was skipped on purpose, read "the design" below as the scope and the existing pattern Changes names. One area of a repeated edit that changes no behavior is a valid `refactor` milestone, not a layer.
+
 ## Hard fails
 
 - A milestone that's a layer (only models, only UI, only plumbing) with nothing someone can check. A `refactor` milestone for restructuring the design's Fit section names is not a layer.

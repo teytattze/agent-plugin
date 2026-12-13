@@ -1,6 +1,6 @@
 ---
 name: write-technical-plan-doc
-description: Write the technical plan doc for a change: for each milestone in the breakdown, a short table of tasks in order, each one a behavior with the acceptance criteria it proves and the design it builds, ready for `multi-stages-implement`. Interviews the user, researches the code, and loops a fresh reviewer over the draft before publishing to `.context/plans/`. Use when asked to turn a breakdown into an execution plan, or write a plan doc.
+description: Write the technical plan doc for a change: for each milestone in the breakdown, or for the one PR when there's no breakdown, a short table of tasks in order, each one a behavior with the acceptance criteria it proves and the design it builds, ready for `multi-stages-implement`. Interviews the user, researches the code, and loops a fresh reviewer over the draft before publishing to `.context/plans/`. Use when asked to turn a breakdown into an execution plan, or write a plan doc.
 ---
 
 # Write technical plan doc
@@ -13,7 +13,7 @@ Write `.context/plans/<slug>/technical-plan.md`: how each milestone in the break
 - Read `.context/index.md`, the focus file, and the area files the request touches. Read the root `AGENTS.md` and any nested ones on the path.
 - Read `.context/decisions/product.md` and `.context/decisions/technical.md` if they exist.
 - If a doc or decision under `.context/` holds only a `remote:` link, it's published: read it from its page, and make any update there instead of in `.context/`, as Published docs in the `agent-plugin:gather-context` skill says.
-- **Needs** `technical-scope.md`, `technical-design.md`, and `technical-breakdown.md`. If one is missing, say so and ask whether to run its skill first (`agent-plugin:write-technical-scope-doc`, `agent-plugin:write-technical-design-doc`, `agent-plugin:write-technical-breakdown-doc`). If one is a draft, say so and go on. Read the files in `design/` that the design links too.
+- **Needs** `technical-scope.md`, `technical-design.md`, and `technical-breakdown.md`. If the design or breakdown is missing because it was skipped on purpose, go on without it (see Skipped docs): your caller says so, or the active entry ``Which docs does `<slug>` need?`` in `.context/decisions/technical.md` does. If one is missing otherwise, say so and ask whether to run its skill first (`agent-plugin:write-technical-scope-doc`, `agent-plugin:write-technical-design-doc`, `agent-plugin:write-technical-breakdown-doc`). If one is a draft, say so and go on. Read the files in `design/` that the design links too.
 - If `technical-plan.md` already exists, update it instead of starting over.
 
 ## Steps
@@ -24,6 +24,14 @@ Write `.context/plans/<slug>/technical-plan.md`: how each milestone in the break
 4. **Draft**: fill `references/template.md`. Split each milestone into tasks and order them (see Rules). Then reread it, cut every line another doc already says, and count the words (see Length).
 5. **Review**: run the loop in Review.
 6. **Publish**: write the doc with `status: draft`. Show its path and, per milestone, its task count and what the user has to check by hand. Ask the user to approve or change it. On approval, set `status: approved`.
+
+## Skipped docs
+
+Leave a skipped doc out of the `needs:` line, and don't recreate it here.
+
+- **No breakdown**: the change is one PR, so the plan has one milestone, M1, titled with what the change delivers. Give its PR title in place of the breakdown link. The scope's checks are the acceptance criteria: Proves uses their numbers, and every one is under Proves or By hand. If the tasks won't fit one PR, or restructuring has to land before the rest, stop and say the change needs a breakdown.
+- **No design**: leave out the Design column. Each task follows the pattern the code already has; name it once under Watch out, with its path. Every row of the scope's Blast radius that changes is covered by a task. The tags on the scope's checks give the test level. If a task needs a choice neither the scope nor the code settles, stop and say the change needs a design. If your caller says the user skipped the design knowing the risk, ask them the question instead, log the answer, and go on.
+- Say it to your caller, or to the user if there is none.
 
 ## Interview
 
@@ -40,7 +48,7 @@ Write `.context/plans/<slug>/technical-plan.md`: how each milestone in the break
 
 ## Review
 
-- Spawn a fresh sub-agent. Give it the draft's path, the absolute paths of this skill's `references/template.md`, `references/scoring-sheet.md`, and `references/reviewer-guide.md`, the upstream docs, and the `.context/` files you read. Don't pass your reasoning.
+- Spawn a fresh sub-agent. Give it the draft's path, the absolute paths of this skill's `references/template.md`, `references/scoring-sheet.md`, and `references/reviewer-guide.md`, the upstream docs, which of them were skipped on purpose, and the `.context/` files you read. Don't pass your reasoning.
 - It returns scores, hard fails, and findings. Reviewers look for gaps, so each round pushes the doc to grow. Fix a finding by rewording, merging, or cutting first, and stay within Length.
 - Fix every finding marked *(gap)*, even when the verdict is pass, then spawn a new reviewer. Never reuse one.
 - Stop when a reviewer passes the doc with no gaps, or after 3 rounds. If round 3 left hard fails or gaps, fix them, and at Publish quote each line no reviewer has read.

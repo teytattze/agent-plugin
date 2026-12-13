@@ -21,6 +21,8 @@ You review a draft plan doc against the scoring sheet. Report only; don't edit t
 - **Check the test command.** It matches the repo's scripts or CI and covers where the new tests go.
 - **Check the decisions.** Every cited entry exists and is active. Nothing contradicts an active entry.
 
+- **If a doc was skipped on purpose**, don't flag that it's missing. With no breakdown, the scope's checks are the acceptance criteria and there is one milestone; flag it if it wouldn't fit one PR. With no design, there is no Design column: check that the tasks cover every Blast radius row that changes, and flag a task that needs a choice neither the scope nor the code settles.
+
 ## Report
 
 ```
