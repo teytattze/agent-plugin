@@ -11,7 +11,7 @@ You orchestrate. Sub-agents implement and review. Every step runs in a new, fres
 
 - Get the plan: `.context/plans/<slug>/technical-plan.md`. If the user named one, use it. If there's no approved plan for the request, run the `agent-plugin:technical-planning` skill first.
 - Run the `agent-plugin:gather-context` skill with the request as its focus. Read `.context/index.md`, the focus file, and the area files the plan touches.
-- Read the plan, the breakdown and design docs it links, and the root `AGENTS.md` and any nested ones on the path.
+- Read the plan, the breakdown and design docs it links, the files in `design/` the design links, and the root `AGENTS.md` and any nested ones on the path.
 - Run the plan's test command once. If it's already red, stop and tell the user.
 
 ## Milestones
@@ -22,7 +22,7 @@ For each wave:
 
 **IMPLEMENT** (1 sub-agent per task, in parallel)
 - Spawn each with `model: "opus"` and `effort: "medium"`.
-- Give each the request, its task and type, the files and test the plan lists for it, the test command, and the plan's path. Tell it context is already gathered in `.context/` and name the focus file. Have it run `agent-plugin:refactor` on a `refactor` or `cleanup` task, or `agent-plugin:implement` on a `fix` or `feature` task, and report the files it changed, the suite output, and its Follow-ups.
+- Give each the request, its task and type, the files and test the plan lists for it, the test command, and the plan's path. If the task has a `design:` entry, also give it the paths of those design files and the parts to read and pass on. Tell it context is already gathered in `.context/` and name the focus file. Have it run `agent-plugin:refactor` on a `refactor` or `cleanup` task, or `agent-plugin:implement` on a `fix` or `feature` task, and report the files it changed, the suite output, and its Follow-ups.
 - When all return, run the suite yourself. If it's red, send the failure to a new sub-agent for the task that caused it.
 
 **REVIEW** (sub-agent)

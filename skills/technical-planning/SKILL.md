@@ -18,7 +18,7 @@ Produce an approved `.context/plans/<slug>/technical-plan.md` for the request. Y
 | # | Doc | Skill | Needs |
 |---|---|---|---|
 | 1 | `technical-scope.md` | `agent-plugin:write-technical-scope-doc` | — |
-| 2 | `technical-design.md` | `agent-plugin:write-technical-design-doc` | 1 |
+| 2 | `technical-design.md`, with its files in `design/` | `agent-plugin:write-technical-design-doc` | 1 |
 | 3 | `technical-breakdown.md` | `agent-plugin:write-technical-breakdown-doc` | 1, 2 |
 | 4 | `technical-plan.md` | `agent-plugin:write-technical-plan-doc` | 1, 2, 3 |
 
