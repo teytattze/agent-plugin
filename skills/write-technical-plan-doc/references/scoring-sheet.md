@@ -10,7 +10,8 @@ Score each criterion 0 (missing or wrong), 1 (partly), or 2 (fully).
 - An acceptance criterion with neither a task that proves it nor a By hand line.
 - A design link that doesn't exist or isn't what the task builds, or a task the design covers with no link.
 - Text copied from the scope, design, or breakdown: a PR title, a criterion, a rule, a default value, a doc summary. Milestone titles are fine, and so is a behavior that names its criterion's outcome in its own words.
-- A task that needs a later one, or tasks marked to run together that need each other or touch the same file.
+- A task that needs a later one, or the code of a milestone that the breakdown lets its own start before.
+- Tasks marked to run together that need each other or touch the same file.
 - A task with no type or more than one, or types out of order within a milestone.
 - No test command, or one that doesn't run.
 

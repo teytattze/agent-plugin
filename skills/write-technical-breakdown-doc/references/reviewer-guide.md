@@ -16,7 +16,8 @@ You review a draft breakdown doc against the scoring sheet. Report only; don't e
 - **Spot layers.** Flag a milestone whose Delivers names a part of the system instead of a behavior.
 - **Trace coverage both ways.** Every numbered scope check is met by a criterion, the parts of a split check add up to the whole, and every milestone except a `refactor` one meets at least one.
 - **Check what the design handed over.** The order follows its Rollout, and each question under For the breakdown is settled or under Open questions.
-- **Check the dependencies.** Each "Depends on" is real (it uses something the earlier milestone adds) and none is missing.
+- **Check the dependencies.** Each "Depends on" is real (it uses something the earlier milestone adds) and none is missing. Flag one that's only a preferred order.
+- **Check when each can start.** For a milestone that starts before another merges, open the code both change: it must be different code, and anything it uses from the other must already be fixed by the design. For one that waits, ask what it would be missing if it started now. If nothing, it shouldn't wait.
 - **Gauge the size.** Flag a milestone that touches many areas or would be a PR too big to review in one sitting, and say where to split it.
 - **Check the decisions.** Every cited entry exists and is active. Nothing contradicts an active entry.
 
