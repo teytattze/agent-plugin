@@ -12,6 +12,7 @@ Write `.context/plans/<slug>/technical-plan.md`: how each milestone in the break
 - Run the `agent-plugin:gather-context` skill with the request as its focus, unless your caller says context is already gathered and names the focus file. `<slug>` is the focus file's slug.
 - Read `.context/index.md`, the focus file, and the area files the request touches. Read the root `AGENTS.md` and any nested ones on the path.
 - Read `.context/decisions/product.md` and `.context/decisions/technical.md` if they exist.
+- If a doc or decision under `.context/` holds only a `remote:` link, it's published: read it from its page, and make any update there instead of in `.context/`, as Published docs in the `agent-plugin:gather-context` skill says.
 - **Needs** `technical-scope.md`, `technical-design.md`, and `technical-breakdown.md`. If one is missing, say so and ask whether to run its skill first (`agent-plugin:write-technical-scope-doc`, `agent-plugin:write-technical-design-doc`, `agent-plugin:write-technical-breakdown-doc`). If one is a draft, say so and go on. Read the files in `design/` that the design links too.
 - If `technical-plan.md` already exists, update it instead of starting over.
 
@@ -56,7 +57,7 @@ Write `.context/plans/<slug>/technical-plan.md`: how each milestone in the break
 
 ## Rules
 
-- Don't edit code. Write only under `.context/`, unless the user names another place.
+- Don't edit code. Write only under `.context/` and to the pages of published docs, unless the user names another place.
 - **Link, don't copy.** The scope owns why, the design owns how it works, and the breakdown owns the PR titles and acceptance criteria. A copy makes the doc longer and goes wrong when the original changes. The plan owns only the tasks, their order, what proves each criterion, and the traps. A behavior may name the same outcome as its criterion, in fewer words; that isn't a copy.
 - One section per milestone, in the breakdown's order.
 - **Say what is true when the task is done, not what gets built.** The person approving may never open the code. The test: if the task were built with different classes, would the line still be right? Write "A failed event comes back after its consumer's retry delay", not "add `retry` to the outbox repository". Name only what a user, operator, or caller types or reads. Keep it to the result; rules, limits, and edge cases stay behind the links.

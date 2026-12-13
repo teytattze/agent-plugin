@@ -32,6 +32,7 @@ Write `.context/plans/<slug>/technical-design.md`, an overview a person can appr
 - Run the `agent-plugin:gather-context` skill with the request as its focus, unless your caller says context is already gathered and names the focus file. `<slug>` is the focus file's slug.
 - Read `.context/index.md`, the focus file, and the area files the request touches. Read the root `AGENTS.md` and any nested ones on the path.
 - Read `.context/decisions/product.md` and `.context/decisions/technical.md` if they exist.
+- If a doc or decision under `.context/` holds only a `remote:` link, it's published: read it from its page, and make any update there instead of in `.context/`, as Published docs in the `agent-plugin:gather-context` skill says.
 - **Needs** `technical-scope.md`. If it's missing, say so and ask whether to run `agent-plugin:write-technical-scope-doc` first. If it's a draft, say so and go on.
 - If `technical-design.md` already exists, update it and its design files instead of starting over. If it holds everything in one file, split it.
 
@@ -121,6 +122,6 @@ Write `.context/plans/<slug>/technical-design.md`, an overview a person can appr
 
 ## Rules
 
-- Don't edit code. Write only under `.context/`, unless the user names another place.
+- Don't edit code. Write only under `.context/` and to the pages of published docs, unless the user names another place.
 - Reuse what the codebase already has before designing anything new. Follow its conventions.
 - Don't widen the scope. Anything the design needs that the scope leaves out goes to Open questions.
