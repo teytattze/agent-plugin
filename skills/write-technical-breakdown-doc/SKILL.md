@@ -1,6 +1,6 @@
 ---
 name: write-technical-breakdown-doc
-description: Write the technical breakdown doc for a designed change: milestones that are vertical slices, each one PR that delivers a behavior someone can check, in dependency order. Interviews the user, researches the code, and loops a fresh reviewer over the draft before publishing to `.context/plans/`. Use when asked to break a change into milestones, PRs, or phases, or write a breakdown doc.
+description: Write the technical breakdown doc for a designed change: milestones that are vertical slices, each one PR that delivers a behavior someone can check, in dependency order, with when each can start. Interviews the user, researches the code, and loops a fresh reviewer over the draft before publishing to `.context/plans/`. Use when asked to break a change into milestones, PRs, or phases, or write a breakdown doc.
 ---
 
 # Write technical breakdown doc
@@ -22,7 +22,7 @@ Write `.context/plans/<slug>/technical-breakdown.md`: the milestones the change 
 3. **Deep dive**: interview the user (see Interview) on which behavior should ship first, what's worth a PR on its own, what can wait, flags or rollout, and what must be true to accept each milestone.
 4. **Draft**: fill `references/template.md`. A small change is one milestone; that's fine.
 5. **Review**: run the loop in Review.
-6. **Publish**: write the doc with `status: draft`. Show its path and one line per milestone. Ask the user to approve or change it. On approval, set `status: approved`. If you changed a doc that was already approved, set every later doc in `.context/plans/<slug>/` back to `status: draft`.
+6. **Publish**: write the doc with `status: draft`. Show its path and one line per milestone, with when it can start. Ask the user to approve or change it. On approval, set `status: approved`. If you changed a doc that was already approved, set every later doc in `.context/plans/<slug>/` back to `status: draft`.
 
 ## Interview
 
@@ -53,6 +53,13 @@ Write `.context/plans/<slug>/technical-breakdown.md`: the milestones the change 
 - Don't edit code. Write only under `.context/`, unless the user names another place.
 - Slice by behavior, not by layer. "Add the models" is not a milestone; "users can save a draft" is. A release order in the design, such as the server before the web app, is not a reason to split a small change: keep it one PR and put the order under Order and Risks.
 - The one exception is a `refactor` milestone: restructuring the design's Fit section calls for, with no behavior change, ahead of the milestones that need it. Its PR type is `refactor`, and its acceptance criteria name the behavior that must stay the same, with no scope check. Don't fold that restructuring into a `feat` or `fix` milestone.
+- **Depends on** names the milestones whose work this one uses. A preferred order is not a dependency: say it under Order.
+- **Can start** tells a team who has to wait, which is less often than Depends on suggests. Use one of:
+  - "now": it uses nothing that isn't merged yet.
+  - "now, merges after M1": it uses something M1 adds, but the design already fixes its shape, such as a stored field or a signature. It can be built and tested without M1's code, and it changes different code.
+  - "after M1 merges": it needs M1's code to build or test, or both change the same code, such as one loop, or both add a migration. This holds even when neither depends on the other: the later one waits, and Order says why.
+- Adding a line each to a shared list, such as a README or a route table, is no reason to wait. Name the file under Risks.
+- When several milestones need the same new piece, put it in the first one whose behavior uses it. Don't split a small change just to get parallel milestones: each PR costs a review.
 - Acceptance criteria say what happens, not how it's built or tested, because the person accepting the PR may never open the code. The test: if the milestone were rebuilt with different classes and tests, could they still say yes or no to the line? They can be a user, an operator, or a developer who uses the result, so name only what that person types or reads. Write "An event whose stored data can't be read is retried, then dead-lettered", not "bus test for an undecodable payload". Tests, commands, and by-hand steps go in the plan.
 - Number the criteria AC1, AC2, … in each milestone, so the plan can point to them. One outcome per criterion: split a line when one half could be true and the other false. Say what happens when things fail, too.
 - Promise no more than the scope and design do. When the design says a check can fail, such as an upload that can be lost while offline, put that limit in the line, in every milestone it applies to. If the limit contradicts the scope check, add it to Open questions too.

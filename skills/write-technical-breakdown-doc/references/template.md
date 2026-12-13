@@ -5,9 +5,10 @@ needs: [scope](technical-scope.md) · [design](technical-design.md)
 
 ## Milestones
 
-| # | Delivers | Depends on | PR |
-|---|---|---|---|
-| M1 | <behavior someone can check> | — | `<type>: <conventional commit title>` |
+| # | Delivers | Depends on | Can start | PR |
+|---|---|---|---|---|
+| M1 | <behavior someone can check> | — | now | `<type>: <conventional commit title>` |
+| M2 | <…> | M1 | now, merges after M1 \| after M1 merges | `<…>` |
 
 **Every milestone**: <scope checks that apply to every PR, such as a green build, with their numbers; leave out if none>
 
@@ -21,7 +22,7 @@ needs: [scope](technical-scope.md) · [design](technical-design.md)
 
 ## Order
 
-<why this order, and which milestones could go in parallel>
+<why this order; why each milestone that waits has to; for a preferred order that isn't a dependency, the reason>
 
 ## Not covered
 
