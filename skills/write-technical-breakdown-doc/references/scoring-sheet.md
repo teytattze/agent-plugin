@@ -22,5 +22,5 @@ Score each criterion 0 (missing or wrong), 1 (partly), or 2 (fully).
 | 4 | Order | Dependencies are explicit and point backward only. The order is explained. |
 | 5 | Size | Each milestone fits one PR a reviewer can read in one sitting. |
 | 6 | Verify | Each milestone says how a reviewer checks it works. |
-| 7 | Matches the design | Changes map to parts of the design. Nothing new is added. |
+| 7 | Matches the design | Changes map to parts of the design. No behavior, interface, or storage is added. |
 | 8 | Conventions | Plain English, short sentences, the template's headings in order, no filler, no empty sections, readable by someone who wasn't in the interview. |

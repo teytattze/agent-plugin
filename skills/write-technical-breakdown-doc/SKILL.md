@@ -12,13 +12,13 @@ Write `.context/plans/<slug>/technical-breakdown.md`: the milestones the change 
 - Run the `agent-plugin:gather-context` skill with the request as its focus, unless your caller says context is already gathered and names the focus file. `<slug>` is the focus file's slug.
 - Read `.context/index.md`, the focus file, and the area files the request touches. Read the root `AGENTS.md` and any nested ones on the path.
 - Read `.context/decisions/product.md` and `.context/decisions/technical.md` if they exist.
-- **Needs** `technical-scope.md` and `technical-design.md`. If one is missing, say so and ask whether to run its skill first (`agent-plugin:write-technical-scope-doc`, `agent-plugin:write-technical-design-doc`). If one is a draft, say so and go on.
+- **Needs** `technical-scope.md` and `technical-design.md`. If one is missing, say so and ask whether to run its skill first (`agent-plugin:write-technical-scope-doc`, `agent-plugin:write-technical-design-doc`). If one is a draft, say so and go on. Read the files in `design/` that the design links too.
 - If `technical-breakdown.md` already exists, update it instead of starting over.
 
 ## Steps
 
 1. **Frame** (optional): if how the change should reach users is unclear (all at once, behind a flag, in phases), ask 1–3 high-level questions. Skip when the scope or design already says.
-2. **Research**: map each numbered check from the scope's In scope section and each part of the design to the code it touches. Find the seams where the change splits cleanly.
+2. **Research**: map each numbered check from the scope's In scope section and each part of the design to the code it touches. Find the seams where the change splits cleanly. Follow the design's Rollout. Settle each of its questions under For the breakdown, or carry it into Open questions.
 3. **Deep dive**: interview the user (see Interview) on which behavior should ship first, what's worth a PR on its own, what can wait, flags or rollout, and what a reviewer checks for each milestone.
 4. **Draft**: fill `references/template.md`. A small change is one milestone; that's fine.
 5. **Review**: run the loop in Review.
@@ -53,4 +53,4 @@ Write `.context/plans/<slug>/technical-breakdown.md`: the milestones the change 
 - Don't edit code. Write only under `.context/`, unless the user names another place.
 - Slice by behavior, not by layer. "Add the models" is not a milestone; "users can save a draft" is.
 - The one exception is a `refactor` milestone: restructuring the design's Fit section calls for, with no behavior change, ahead of the milestones that need it. Its PR type is `refactor`, and its Verify is that the suite stays green and behavior is unchanged. Don't fold that restructuring into a `feat` or `fix` milestone.
-- Add nothing the design doesn't have. A gap in the design goes to Open questions.
+- Add no behavior, interface, or storage the design doesn't have. A gap in the design goes to Open questions. Work a scope check needs but the design leaves out, such as doc edits, is fine.

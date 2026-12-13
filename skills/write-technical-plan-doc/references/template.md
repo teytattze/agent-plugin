@@ -19,12 +19,12 @@ Verify: <as in the breakdown>
 
 ### Wave 1: refactor
 
-- **T1** <one structural change> — files: `path`, `path` (new) — test: <the tests that pin the behavior, and their file>
+- **T1** <one structural change> — design: `technical-design.md` Fit — files: `path`, `path` (new) — test: <the tests that pin the behavior, and their file>
 
 ### Wave 2: feature
 
-- **T2** <one behavior> — needs: T1 — files: `path` — test: <the test that proves it, and its file>
-- **T3** <one behavior> — files: `path` — test: <…>
+- **T2** <one behavior> — needs: T1 — design: `domain-logic.md` R1–R2, `data-flow.md` N1 — files: `path` — test: <the test that proves it, and its file>
+- **T3** <one behavior> — design: <…> — files: `path` — test: <…>
 
 ## Risks
 

@@ -12,7 +12,7 @@ Write `.context/plans/<slug>/technical-plan.md`: the top-level doc for the chang
 - Run the `agent-plugin:gather-context` skill with the request as its focus, unless your caller says context is already gathered and names the focus file. `<slug>` is the focus file's slug.
 - Read `.context/index.md`, the focus file, and the area files the request touches. Read the root `AGENTS.md` and any nested ones on the path.
 - Read `.context/decisions/product.md` and `.context/decisions/technical.md` if they exist.
-- **Needs** `technical-scope.md`, `technical-design.md`, and `technical-breakdown.md`. If one is missing, say so and ask whether to run its skill first (`agent-plugin:write-technical-scope-doc`, `agent-plugin:write-technical-design-doc`, `agent-plugin:write-technical-breakdown-doc`). If one is a draft, say so and go on.
+- **Needs** `technical-scope.md`, `technical-design.md`, and `technical-breakdown.md`. If one is missing, say so and ask whether to run its skill first (`agent-plugin:write-technical-scope-doc`, `agent-plugin:write-technical-design-doc`, `agent-plugin:write-technical-breakdown-doc`). If one is a draft, say so and go on. Read the files in `design/` that the design links too.
 - If `technical-plan.md` already exists, update it instead of starting over.
 
 ## Steps
@@ -61,4 +61,5 @@ Write `.context/plans/<slug>/technical-plan.md`: the top-level doc for the chang
 - A wave holds one type. Within a milestone, order the waves `refactor`, then `fix`, then `feature`, then `cleanup`.
 - A bug or cleanup the scope didn't ask for is not a task. It goes under Follow-ups.
 - Tasks in a wave touch no file in common and need nothing from each other. A task depends only on earlier waves of its milestone, or on earlier milestones.
-- Add nothing the breakdown and design don't have. A gap goes to Open questions.
+- A task names the design it builds under `design:`: the file, then a number, heading, table, or interface, such as `domain-model.md` Delivery, `domain-logic.md` R3, or `data-flow.md` When something goes wrong. A `refactor` task from the design names `technical-design.md` Fit, and a task for design kept in the overview names its How it works. Coders read only what's named there, so every part of the design that needs building is named by a task. If the design doesn't cover a task, leave `design:` out.
+- Add no behavior, interface, or storage the breakdown and design don't have. A gap goes to Open questions. Files, test cases, and doc edits first appear here; the design leaves them out.
