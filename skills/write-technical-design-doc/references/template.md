@@ -13,7 +13,7 @@ needs: [scope](technical-scope.md)
 
 ## How it works
 
-<one picture of the whole change: trigger → steps → outcomes; for a refactor, before and after; for a small screen change with no file of its own, a line or two on what the user sees. For a screen with its own file, also say in 2–4 short lines what's on it. Leave out for a one-place change>
+<one picture of the whole change: trigger → steps → outcomes; for a refactor, before and after; for a small screen change with no file of its own, a line or two on what the user sees; for a screen with its own file, also 2–4 short lines on what's on it. Leave out for a one-place change>
 
 ```mermaid
 flowchart TD
@@ -53,7 +53,7 @@ For the breakdown:
 
 | File | What it settles |
 |---|---|
-| [Domain model](design/domain-model.md) | <what this file settles for this change, in a few words> |
+| [Domain model](design/domain-model.md) | <what it settles for this change, in a few words> |
 | [Domain logic](design/domain-logic.md) | <…> |
 | [Data flow](design/data-flow.md) | <…> |
 | [API schema](design/api-schema.md) | <…> |
@@ -64,11 +64,11 @@ Not changed: <the ones with no file, e.g. database schema>
 
 ## Fit
 
-<leave out if it fits as is; otherwise one line each: the structure that blocks the change today, or that a refactor replaces → the structure it needs, with no behavior change — `path`>
+<one line each: the structure that blocks the change today, or that a refactor replaces → the structure it needs, with no behavior change — `path`; leave out if it fits as is>
 
 ## Rollout
 
-- <what must go first, how it's switched on, how it's undone, and what old code does with values the new code stored; leave out if nothing special>
+- <what must go first, how it's switched on and undone, and what old code does with values the new code stored; leave out if nothing special>
 
 ## Testing
 

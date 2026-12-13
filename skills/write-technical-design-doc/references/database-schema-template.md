@@ -8,7 +8,7 @@ part of: [design](../technical-design.md)
 |---|---|---|
 | `<table>` | <an entity from the domain model> | new |
 
-<columns every table gets from a repo rule, listed once here with their types and whether they can be null>
+<columns a repo rule adds to every table, listed once here with their types and whether they can be null>
 
 <how the tables relate, keys only; leave out for a single table>
 
@@ -19,7 +19,7 @@ erDiagram
 
 ## `<table>`
 
-<leave out Null or Default when it's the same in every row, and say it once>
+<when Null or Default is the same in every row, leave it out and say it once>
 
 | | Column | Type | Null | Default | Holds |
 |---|---|---|---|---|---|
@@ -35,7 +35,7 @@ erDiagram
 
 ## Queries
 
-<only a query that is hard to get right; state what it must return, its order, and its locking>
+<only a query that is hard to get right: what it must return, its order, and its locking>
 
 ## Migration
 

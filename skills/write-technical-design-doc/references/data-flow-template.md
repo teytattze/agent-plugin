@@ -12,7 +12,7 @@ part of: [design](../technical-design.md)
 
 ## <What starts it, e.g. "A customer places an order">
 
-<one section per trigger; numbered steps when one or two parts act, a sequence diagram instead when three or more take turns. If part of it is the repo's normal path, such as how any request is handled, or a stretch this change doesn't touch, collapse it into one `...` step and list only what differs. When the domain logic lists the outcomes, end with "apply the outcome" and point there>
+<one section per trigger; numbered steps when one or two parts act, a sequence diagram instead when three or more take turns. Collapse the repo's normal path, such as how any request is handled, or a stretch this change doesn't touch, into one `...` step and list only what differs. When the domain logic lists the outcomes, end with "apply the outcome" and point there>
 
 1. `+` **<Part>** <does one thing with one piece of data>.
 2. **<Part>** <reads or writes what, where> (`<the method or endpoint it uses, name only>`).

@@ -62,7 +62,7 @@ Response `<status>`:
 
 ## Compatibility
 
-<what breaks for existing callers, and how they move; every caller, tests too, with callers that need the same edit in one row; leave out if every interface is new>
+<what breaks for existing callers, and how they move; every caller, tests too; callers that need the same edit share a row; leave out if every interface is new>
 
 | Changed interface | Caller | What it must do |
 |---|---|---|

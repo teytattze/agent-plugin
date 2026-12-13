@@ -22,7 +22,7 @@ part of: [design](../technical-design.md)
 1. If <condition>, <outcome>.
 2. Otherwise, <outcome>.
 
-<with three or more branches, draw it instead of listing it, and add below only what the drawing can't say>
+<with three or more branches, draw it instead, and add below only what the drawing can't say>
 
 ```mermaid
 flowchart TD

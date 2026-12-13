@@ -22,7 +22,7 @@ needs: [scope](technical-scope.md) · [design](technical-design.md)
 
 ## Order
 
-<why this order; why each milestone that waits has to; for a preferred order that isn't a dependency, the reason>
+<why this order, why each milestone that waits has to, and the reason for any preferred order that isn't a dependency>
 
 ## Not covered
 

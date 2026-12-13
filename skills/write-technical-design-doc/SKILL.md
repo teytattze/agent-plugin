@@ -5,7 +5,7 @@ description: Write the technical design doc for a scoped change: a one-read over
 
 # Write technical design doc
 
-Write `.context/plans/<slug>/technical-design.md`, an overview a person can approve in one read, and one file per concept in `.context/plans/<slug>/design/`, with the detail a coder needs. Together they say how the scoped change works and why this approach over the others. The argument is the request.
+Write an overview a person can approve in one read, `.context/plans/<slug>/technical-design.md`, and one file per concept in `.context/plans/<slug>/design/`, with the detail a coder needs. Together they say how the scoped change works and why this approach over the others. The argument is the request.
 
 ## Files
 
@@ -18,74 +18,88 @@ Write `.context/plans/<slug>/technical-design.md`, an overview a person can appr
 | `design/api-schema.md` | the exact shape of what other code uses: endpoints, page URLs, events, commands, config keys, code interfaces, how they're wired together, and who calls the changed ones | what only one file sees, steps, columns | `api-schema-template.md` | 1,400 |
 | `design/database-schema.md` | tables, columns, keys, indexes, migration | what an entity or property means, business rules | `database-schema-template.md` | 900 |
 
-- Always write the overview. Write a design file only when the change adds or alters what it owns, and list the others under Not changed.
-- **Which code goes in the API schema**: a signature, constructor, or exception belongs there, even when only its own module uses it, if it exists today and changes, or if it's new and one part in the data flow calls it on another. Two people building the two sides would otherwise have to guess it. A helper only its own file uses stays out.
-- Limits are for a large change and leave out Sources. Aim for half on a small one. Count with `awk '/^## Sources/{exit} /^```mermaid/{s=1} !s{for(i=1;i<=NF;i++) if($i ~ /[[:alnum:]]/) n++} /^```$/{s=0} END{print n}' <file>`, which skips Mermaid blocks. Never pad to reach one, and never cut a cost, a contract, or a failure to fit one: if it doesn't fit, ask the user whether it's two changes. If they say it's one, log that decision and let the file run over.
-- **When something fits none of the five**, such as screens, infrastructure, a prompt, or a security model, don't squeeze it in or drop it. Propose an extra file: its name, what it owns, its headings, and why none of the five fits. Ask with AskUserQuestion before writing it, along with the choice to put it in the overview instead, under How it works. Log the answer in `.context/decisions/technical.md` and cite it in the overview's Sources. An extra file is `design/<what-it-owns>.md`, at most 900 words, starts with the same `part of:` line, ends with Build notes and Sources, and is listed under Design files.
-- **For a screen**, propose `design/screens.md` with these headings, one set per screen: Layout (a plain-text sketch, then what's in each area, in order), Controls (what each one does, and when it's hidden or disabled), States (loading, empty, error, and partly loaded, with what the user sees and the exact words), and Look (existing components to reuse, and what color or format means). The page's URL goes in the API schema, which data is allowed or compared in the domain logic, and when data loads in the data flow. Recommend the overview instead only when a line or two describes the whole change, such as a new label or column. Anything that needs a sketch, a dialog, or several states gets the file, even on a small change: in the overview it crowds out what the approver has to decide.
-- Only the overview has a status. Approving it approves the design files too.
-- A refactor that moves responsibilities needs a design too. The Result says what stays the same, How it works shows before and after, Fit lists each piece of restructuring, and Testing says what pins today's behavior.
-- Test cases, file lists, and doc edits belong to the plan. What only one file sees, and log text, belong to the code. Leave them all out.
+- Always write the overview. Write a design file only when the change adds or alters what it owns; list the others under Not changed.
+- **Which code goes in the API schema**: any signature, constructor, or exception that changes, or that's new and one part in the data flow calls on another, even if only its own module uses it. Otherwise whoever builds each side has to guess it. A helper only its own file uses stays out.
+- Limits are for a large change and exclude Sources; aim for half on a small one. Count with `awk '/^## Sources/{exit} /^```mermaid/{s=1} !s{for(i=1;i<=NF;i++) if($i ~ /[[:alnum:]]/) n++} /^```$/{s=0} END{print n}' <file>`, which skips Mermaid blocks. Never pad to reach a limit, or cut a cost, a contract, or a failure to fit one. If a file doesn't fit, ask the user whether it's two changes; if not, log that and let it run over.
+- **When something fits none of the five**, such as screens, infrastructure, a prompt, or a security model, propose an extra file instead of squeezing it in or dropping it. Give its name, what it owns, its headings, and why none of the five fits. Before writing it, ask with AskUserQuestion, offering How it works in the overview as the alternative. Log the answer in `.context/decisions/technical.md` and cite it in the overview's Sources. The file is `design/<what-it-owns>.md`, at most 900 words, starts with the same `part of:` line, ends with Build notes and Sources, and is listed under Design files.
+- **For a screen**, propose `design/screens.md` with these headings, one set per screen:
+  - Layout: a plain-text sketch, then what's in each area, in order.
+  - Controls: what each one does, and when it's hidden or disabled.
+  - States: loading, empty, error, and partly loaded, with what the user sees and the exact words.
+  - Look: existing components to reuse, and what color or format means.
+
+  The page's URL goes in the API schema, which data is allowed or compared in the domain logic, and when data loads in the data flow. Recommend the overview instead only when a line or two describes the whole change, such as a new label or column. Anything that needs a sketch, a dialog, or several states gets the file, even on a small change: in the overview it crowds out what the approver must decide.
+- Only the overview has a status; approving it approves the design files too.
+- A refactor that moves responsibilities needs a design too. Result says what stays the same, How it works shows before and after, Fit lists each piece of restructuring, and Testing says what pins today's behavior.
+- Leave test cases, file lists, and doc edits to the plan, and log text and what only one file sees to the code.
 
 ## Before starting
 
 - Run the `agent-plugin:gather-context` skill with the request as its focus, unless your caller says context is already gathered and names the focus file. `<slug>` is the focus file's slug.
-- Read `.context/index.md`, the focus file, and the area files the request touches. Read the root `AGENTS.md` and any nested ones on the path.
-- Read `.context/decisions/product.md` and `.context/decisions/technical.md` if they exist.
-- If a doc or decision under `.context/` holds only a `remote:` link, it's published: read it from its page, and make any update there instead of in `.context/`, as Published docs in the `agent-plugin:gather-context` skill says.
+- Read `.context/index.md`, the focus file, the area files the request touches, and the root `AGENTS.md` with any nested ones on the path.
+- Read `.context/decisions/product.md` and `technical.md` if they exist.
+- A doc or decision under `.context/` that holds only a `remote:` link is published: read and update it on its page, not in `.context/`, as Published docs in the `agent-plugin:gather-context` skill says.
 - **Needs** `technical-scope.md`. If it's missing, say so and ask whether to run `agent-plugin:write-technical-scope-doc` first. If it's a draft, say so and go on.
-- Find out whether a breakdown follows: your caller says, or the active entry ``Which docs does `<slug>` need?`` in `.context/decisions/technical.md` does. If none follows, leave out For the breakdown and settle its questions under Rollout. If the change then turns out to need more than one PR, or restructuring that has to land before a feature or fix, tell your caller at Publish.
-- If `technical-design.md` already exists, update it and its design files instead of starting over. If it holds everything in one file, split it.
+- Find out from your caller, or the active entry ``Which docs does `<slug>` need?`` in `.context/decisions/technical.md`, whether a breakdown follows. If not, leave out For the breakdown and settle its questions under Rollout. If the change then needs more than one PR, or restructuring that must land before a feature or fix, tell your caller at Publish.
+- Update an existing `technical-design.md` and its design files instead of starting over. If it holds everything in one file, split it.
 
 ## Steps
 
-1. **Frame** (optional): if the scope leaves the overall approach open, ask 1–3 high-level questions about it. Skip when the scope or the code already settles it.
-2. **Research**: trace the current flow end to end. Find every caller of anything that changes, and the patterns and code the design can reuse. Check the fit: can the current structure take this change as it is, or does something need restructuring first? Settle each of the scope's questions under For the design doc, or carry it into Open questions. List what the change alters that none of the five files owns, and propose a file for it (see Files). If the change needs no design, meaning it alters nothing the five files own and nothing that would need an extra one, skip step 3. If `agent-plugin:technical-planning` called you and didn't say the user asked for this doc, stop instead and tell it why no design is needed, so it can drop this doc.
-3. **Deep dive**: interview the user (see Interview) on the entities, their properties, and who owns them, the business rules, the flow and where it can fail, API and database shape, compatibility and migration, the options worth weighing, and how to test it.
-4. **Draft**: fill the templates in `references/` and write the files in place, with `status: draft` in the overview. Write the design files in the order of the Files table, so the later ones use the words and rule numbers of the earlier ones. Write the overview last, at no more than about 650 words, since review adds to it. For What you're agreeing to, go through every rule, failure, and choice, and keep the ones an approver would object to or be surprised by. Check the Result against every exception in the rules, so it promises no more than they do. Test every rule, promise, and diagram that says never, always, only, or exactly once: go through each write in the data flow, including the ones on a failure, a retry, a late or second worker, or an old version still running during a release, and name what stops it from breaking the rule. If nothing does, add the guard or write the exception into the rule. Then cut every fact stated twice and count each file's words. If the change needs no design, write only the overview's Summary, `No design changes: <why>`, Sources, and any of the overview's other sections that have something to say, and still review.
+1. **Frame** (optional): ask 1–3 high-level questions about the overall approach if neither the scope nor the code settles it.
+2. **Research**: trace the current flow end to end. Find every caller of anything that changes, the patterns and code to reuse, and whether the current structure needs restructuring first. Settle each scope question under For the design doc, or carry it into Open questions. Propose a file for anything the change alters that none of the five files owns (see Files).
+
+   If the change alters nothing the five files or an extra one would own, it needs no design, so skip step 3. But if `agent-plugin:technical-planning` called you and didn't say the user asked for this doc, stop and tell it why, so it can drop this doc.
+3. **Deep dive**: interview the user (see Interview) on the entities, their properties, and who owns them; business rules; the flow and where it can fail; API and database shape; compatibility and migration; options worth weighing; and testing.
+4. **Draft**: fill the templates in `references/` and write the files in place, with `status: draft` in the overview.
+   - Write the design files in the Files table's order, so later ones reuse earlier words and rule numbers. Write the overview last, in at most about 650 words, since review adds to it.
+   - For What you're agreeing to, go through every rule, failure, and choice, and keep those an approver would object to or be surprised by.
+   - Check that the Result promises no more than the rules and their exceptions do.
+   - Test every rule, promise, and diagram that says never, always, only, or exactly once against each write in the data flow, including those on a failure, a retry, a late or second worker, or an old version still running during a release. Name what stops each write from breaking it, or else add the guard or write the exception into the rule.
+   - Then cut every fact stated twice and count each file's words.
+   - If no design is needed, write only the overview's Summary, `No design changes: <why>`, Sources, and any other overview section with something to say. Still review it.
 5. **Review**: run the loop in Review.
-6. **Publish**: show the overview's path, its Summary, What you're agreeing to, the questions under For you, and a link to each design file. Ask the user to answer those questions. Log each answer in `.context/decisions/`, update the files to match, and remove the question. Then ask them to approve or change the design. Set `status: approved` only when they approve and For you is empty. If you added this doc, or changed one that was already approved, set every later doc in `.context/plans/<slug>/` back to `status: draft`.
+6. **Publish**: show the overview's path, Summary, What you're agreeing to, the For you questions, and a link to each design file. Ask the user to answer the questions. Log each answer in `.context/decisions/`, update the files, and remove the question. Then ask them to approve or change the design. Set `status: approved` only when they approve and For you is empty. If you added this doc or changed an approved one, set every later doc in `.context/plans/<slug>/` back to `status: draft`.
 
 ## Interview
 
-- Draft 7–12 questions. Drop each one that an active entry in `.context/decisions/`, an upstream doc, or the code already answers, and cite that source under Sources instead. If none are left, skip the interview.
-- Tag each question product (what users see, scope, priorities) or technical (data, interfaces, libraries, patterns).
-- Ask with the AskUserQuestion tool, up to 4 per call. Put your recommended answer first, marked (Recommended).
-- Write each answer to `.context/decisions/product.md` or `technical.md` as soon as you get it, in the format the `agent-plugin:gather-context` skill gives. Log defaults you pick without asking too, with `by: default`.
+- Draft 7–12 questions. Drop any that an active entry in `.context/decisions/`, an upstream doc, or the code already answers, and cite that source under Sources instead. If none are left, skip the interview.
+- Tag each product (what users see, scope, priorities) or technical (data, interfaces, libraries, patterns).
+- Ask with the AskUserQuestion tool, up to 4 per call, your recommended answer first, marked (Recommended).
+- Log each answer in `.context/decisions/product.md` or `technical.md` as soon as you get it, in the format the `agent-plugin:gather-context` skill gives. Log defaults you pick without asking too, with `by: default`.
 - If the code contradicts an active decision, ask again and mark the old entry superseded.
 
 ## Review
 
-- Spawn a fresh sub-agent. Give it the paths of the overview and every design file, the absolute paths of this `SKILL.md` and its `references/` folder, the upstream docs, and the `.context/` files you read. Don't pass your reasoning.
-- It returns scores, hard fails, and findings. Fix the findings by rewording, moving, or cutting before adding, and recount the words. Put a missing condition or exception in the design file that owns it; the overview changes only when the approver would decide differently. After each round, read the overview again as the approver, and split or cut any sentence you had to read twice. Then spawn a new reviewer. Never reuse one. Stop when it passes, or after 3 rounds.
-- **Check the last fixes.** The last round's findings get fixed too, even after a pass, and a late fix is as likely to be wrong as the draft was. If any of those fixes changed what gets built or what the approver accepts, such as a rule, an outcome, an interface, a column, or a cost, or cleared a hard fail, spawn one more fresh sub-agent. Give it the same files, plus a list of those fixes: the finding, what changed, and where. It follows Checking fixes in the reviewer guide: only whether each fix works, not a fourth review. Fix what it finds, and don't check again.
-- If the last round didn't pass, the design has passed once the fix check finds its hard fails and every `[design]` fix settled, so what's left is only wording. Otherwise, tell the user what still fails. Either way, tell them about any change to the design that nobody has checked.
+- Give a fresh sub-agent the paths of the overview and every design file, the absolute paths of this `SKILL.md` and its `references/` folder, the upstream docs, and the `.context/` files you read. Don't pass your reasoning.
+- Fix the reviewer's findings by rewording, moving, or cutting before adding, and recount the words. Put a missing condition or exception in the design file that owns it; change the overview only when the approver would decide differently. Then reread the overview as the approver, and split or cut any sentence you had to read twice. Spawn a new reviewer each round; never reuse one. Stop when it passes, or after 3 rounds.
+- **Check the last fixes.** Fix the last round's findings too, even after a pass. Late fixes are as likely to be wrong as the draft, so spawn one more fresh sub-agent if any cleared a hard fail, or changed what gets built or what the approver accepts, such as a rule, an outcome, an interface, a column, or a cost. Give it the same files and, for each of those fixes, the finding, what changed, and where. It follows Checking fixes in the reviewer guide; it's not a fourth review. Fix what it finds, and don't check again.
+- If the last round didn't pass, the design has passed once the fix check finds its hard fails and every `[design]` fix settled, since only wording is left. Otherwise, tell the user what still fails. Either way, tell them about any design change nobody has checked.
 - A finding only the user can settle becomes a question, not a guess.
 
 ## Writing
 
-- Plain English. Domain terms are fine; define one the first time a newcomer wouldn't know it.
-- Short sentences, one idea each. Bullets and tables over paragraphs.
+- Plain English, short sentences, one idea each. Bullets and tables over paragraphs. Domain terms are fine; define one the first time a newcomer wouldn't know it.
 - Each template's headings, in order. Leave out empty sections; never pad.
-- **Say each fact once**, in the file that owns it. Elsewhere, point to it with its number and a few words: "R5, in order per entity". The overview may preview a design file, without its detail.
-- **Show the change, not the whole thing.** Mark each property, column, signature, setting, or rule `+` added, `~` changed, or `-` removed. Collapse everything untouched into one `...`. For a changed one, say what it was: "was `int`, in seconds". Name an untouched thing only when a changed one can't be understood without it.
-  - Class diagram: the mark goes in front of the property or the relation's label, and the entity's tag says `new`, `changed`, or `removed`. An entity is changed only if its own properties or states change. One that only gains or loses a relation stays untouched: it shows `...`, and the mark goes on the relation.
-  - Table: the mark goes in a narrow first column, and `...` is one row. Leave the column out when everything in the table is new.
+- **Say each fact once**, in the file that owns it. Elsewhere, point to it with its number and a few words: "R5, in order per entity". The overview may preview a design file, without its detail. A property may appear in up to three files: the domain model alone gives its meaning, the API schema its exact shape in a signature or payload, and the database schema its column.
+- **Show the change, not the whole thing.** Mark each property, column, signature, setting, or rule `+` added, `~` changed, or `-` removed, and say what a changed one was: "was `int`, in seconds". Collapse everything untouched into one `...`; name an untouched thing only when a changed one can't be understood without it.
+  - Class diagram: put the mark in front of the property or the relation's label, and tag the entity `new`, `changed`, or `removed`. An entity is changed only if its own properties or states change. One that only gains or loses a relation shows `...`, with the mark on the relation.
+  - Table: marks go in a narrow first column, left out when the whole table is new. `...` is one row.
   - Code or payload: a `diff` block for an existing one, a normal block for a new one.
-  - Rules: the mark goes in front of the number. A removed rule stays listed with what replaces it; if it never had a number, it gets the next one.
-  - A file where everything is new says `Everything here is new.` in place of the legend, and uses no marks outside diagrams. In a diagram it keeps the color.
-  - Flow: the mark goes at the start of a numbered step. A removed step goes under Today, not in the diagram or the numbering.
-  - Flow: one message, step, or box named `...` for an untouched stretch.
-- **A property appears in up to three files, each with its own job.** The domain model says what it means. The API schema gives its exact shape in a signature or payload, and the database schema its column. Neither explains it again.
+  - Rules: the mark goes before the number. A removed rule stays listed with what replaces it; if it had no number, it gets the next one.
+  - An all-new file says `Everything here is new.` instead of the legend, and uses marks only in diagrams, which keep the color.
+  - Flow: the mark starts a numbered step, and an untouched stretch is one message, step, or box named `...`. A removed step goes under Today, not in the diagram or the numbering.
 - **One name per thing** in every file. When code must use another word, the domain model's In code column, the API schema, or the Parts table says which entity or part it stands for.
-- **What you're agreeing to**: about 6 points at most, one idea each, the one most likely to change the approver's mind first. Consequences, not features. Turn settings into effects: "about 8 minutes of failures, then we give up", not "10 attempts". Two short sentences at most: the effect, then what it means in practice. Its exact conditions, numbers, and exceptions stay in the file that owns them, with a pointer such as "(R5)". If there are more than 6, leave the ones that wouldn't change the approver's decision in their design files. Add a seventh rather than pack separate gaps into one point, because the approver then misses all of them. A cost stated in Choices doesn't need a point too. Leave the section out if there's nothing to accept.
-- **For you** holds only questions whose answer changes what the approver accepts. Settle smaller technical ones yourself: pick the safe default, log it with `by: default`, and put it in the file that owns it.
+- **What you're agreeing to**: about 6 points at most, the one most likely to change the approver's mind first. Leave the section out if there's nothing to accept.
+  - Each point is one idea, in at most two short sentences: the effect, then what it means in practice. Exact conditions, numbers, and exceptions stay in the file that owns them, with a pointer such as "(R5)".
+  - Give consequences, not features or settings: "about 8 minutes of failures, then we give up", not "10 attempts".
+  - Past 6, leave points that wouldn't change the approver's decision in their design files. Add a seventh rather than pack separate gaps into one, where the approver would miss them all.
+  - A cost stated in Choices doesn't need a point too.
+- **For you** holds only questions whose answer changes what the approver accepts. For smaller technical ones, pick the safe default, log it with `by: default`, and put it in the file that owns it.
 - **Choices**: up to 5, hardest to undo first. The rest stay in `.context/decisions/`.
-- **Numbers**: P for points, R for rules, N for build notes. Build notes count up across files, so each number is used once. After approval, numbers never change: add at the end, and don't reuse a removed one.
+- **Numbers**: P for points, R for rules, N for build notes, which count up across files so each number is used once. After approval, never change or reuse a number; add at the end.
 - **Build notes**: only what a capable coder would get wrong and the code wouldn't tell them.
-- **Diagrams**: use Mermaid wherever the table in Diagrams says one helps. A diagram replaces the prose or column it shows; it never sits next to a copy of it.
-- **Tables**: leave out a column that would say the same in every row, and say it once above the table.
-- Leave out a link to a design file this change doesn't have.
+- **Tables**: if a column would say the same in every row, say it once above the table instead.
+- Don't link to a design file this change doesn't have.
 - Every claim about today's code has a `path` or `path:line` in that file's Sources. Elsewhere, paths appear only under Fit, Parts, Compatibility, and Migration.
 - No filler, hedging, or restating the request.
 - Write for someone who wasn't in the interview: say what was decided instead of "as discussed".
@@ -102,7 +116,8 @@ Write `.context/plans/<slug>/technical-design.md`, an overview a person can appr
 | database schema | `erDiagram` with keys only, no other columns | two or more related tables | sentences about relations |
 | extra file | whichever of these fits | as above | as above |
 
-- Color what changed, like a git diff, and leave what's unchanged uncolored. The fills are see-through, so they work on light and dark pages. Copy them exactly:
+- Use Mermaid for each diagram the table calls for, in place of the prose or column it shows, never beside a copy.
+- Color only what changed, like a git diff. Copy these fills exactly:
 
   | | Color | Style |
   |---|---|---|
@@ -110,19 +125,19 @@ Write `.context/plans/<slug>/technical-design.md`, an overview a person can appr
   | changed | yellow | `fill:#d2992233,stroke:#d29922` |
   | removed | red | `fill:#f8514933,stroke:#f85149` |
 
-  - Flowchart and state diagram: one `classDef` per color used, then `class <ids> added`. Put a mark on the label of an arrow that changed between two unchanged boxes.
-  - Class diagram: `style <Name> <style>` per entity. Mermaid can't color a single property, so the marks show those.
+  - Flowchart and state diagram: one `classDef` per color used, then `class <ids> added`. Mark the label of an arrow that changed between two unchanged boxes.
+  - Class diagram: `style <Name> <style>` per entity. Marks show the changed properties, since Mermaid can't color a single one.
   - Sequence diagram: wrap the steps in `rect rgba(46,160,67,0.15)` for added, `rgba(210,153,34,0.15)` for changed, or `rgba(248,81,73,0.15)` for removed, and close it with `end`.
-  - ER diagram: no color, since older Mermaid versions fail on it. Put the mark on the relation's label.
-- Never put a space after a mark in a label: `+pays`, not `+ pays`. Some Mermaid versions read the space as a list and show an error.
-- None for the API schema: signatures and examples say it better. The order of calls belongs to the data flow.
-- Keep tables for failures, settings, validation, and columns. Sketch a screen in plain text, since Mermaid can't draw one.
-- At most about 12 boxes, or 12 messages. Split a bigger one. Use the same names as the text, in plain words.
-- In flowcharts and ER diagrams, put labels with punctuation in double quotes. In class diagrams, quote only the how-many. Leave sequence messages and state labels unquoted. Don't use `;` or `#` in any label.
-- Render every diagram if a Mermaid tool is installed. If not, read each one line by line for syntax, and tell the user they weren't rendered.
+  - ER diagram: no color, since older Mermaid versions fail on it. Mark the relation's label.
+- Never put a space after a mark in a label: `+pays`, not `+ pays`, which some Mermaid versions read as a list and reject.
+- Draw none for the API schema: signatures and examples say it better, and the order of calls belongs to the data flow.
+- Keep tables for failures, settings, validation, and columns. Sketch a screen in plain text.
+- Use at most about 12 boxes or 12 messages; split a bigger diagram. Use the text's names, in plain words.
+- Double-quote labels with punctuation in flowcharts and ER diagrams. In class diagrams, quote only the how-many. Leave sequence messages and state labels unquoted. Don't use `;` or `#` in any label.
+- Render every diagram if a Mermaid tool is installed. Otherwise, check the syntax line by line and tell the user they weren't rendered.
 
 ## Rules
 
 - Don't edit code. Write only under `.context/` and to the pages of published docs, unless the user names another place.
-- Reuse what the codebase already has before designing anything new. Follow its conventions.
+- Reuse what the codebase already has before designing anything new, and follow its conventions.
 - Don't widen the scope. Anything the design needs that the scope leaves out goes to Open questions.
