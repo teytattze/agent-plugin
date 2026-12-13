@@ -8,7 +8,7 @@ plan: `<slug>` · status: draft | approved · updated: <YYYY-MM-DD>
 
 **Goal.** <what changes for them; what, not how; 1 sentence>
 
-**What ships.** <the change in 1–2 sentences, defining only the terms the rest of the doc needs; leave out if the Goal already says it>
+**What ships.** <the change in 1–2 sentences, defining only the terms the rest of the doc needs; leave out if the Goal says it>
 
 ## What you're agreeing to
 
@@ -30,7 +30,7 @@ Each numbered line is a Done when check. <What each tag used below means, e.g. *
 
 ### 1. <A behavior this change delivers, as a short sentence>
 
-<a rule or limit the checks don't show, 1–2 sentences; leave out if none>
+<a rule or limit the checks don't show, 1–2 sentences, if any>
 
 - **1.1** <one outcome someone else can check> *(<tag>)*
 

@@ -8,7 +8,7 @@ part of: [design](../technical-design.md)
 
 ## Entities
 
-<every new or changed entity, value object, and enum, with its added, changed, and removed properties in domain types, and any untouched one it relates to. A class, type, or interface that only carries data across a boundary belongs to the API schema>
+<every new or changed entity, value object, and enum, with its added, changed, and removed properties in domain types, and any untouched one it relates to. A type that only carries data across a boundary belongs to the API schema>
 
 ```mermaid
 classDiagram
