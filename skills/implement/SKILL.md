@@ -1,56 +1,69 @@
 ---
 name: implement
-description: Implement a feature or bug fix test-first with a RED → GREEN → REVIEW → REFACTOR → REVIEW cycle, each phase run by a fresh sub-agent. Use when asked to implement, build, add, or fix behavior in a codebase that has tests or should have them, or when the user says "TDD", "test-first", or "red-green-refactor".
+description: Implement a feature or bug fix with tests in a LIST → BUILD → PROVE → REVIEW → FIX flow, where one sub-agent builds the whole task and a fresh one reviews it. Use when asked to implement, build, add, or fix behavior in a codebase that has tests or should have them.
 ---
 
 # Implement
 
-You plan and orchestrate. Sub-agents run the phases.
+List every behavior, have one sub-agent build and test them all, prove the tests catch a break, then get a fresh review. You plan and orchestrate. The agent that builds keeps its context from design to green suite; the agent that reviews never sees its reasoning.
+
+If the user asks for TDD or test-first, have BUILD write each behavior's failing test before its code. The rest of the flow stays the same.
 
 ## Before starting
 
 - Run the `agent-plugin:gather-context` skill with the request as its focus, unless your caller says context is already gathered and names the focus file.
-- Read `.context/index.md`, the focus file, the area files the request touches, the code and tests the slices touch, any technical docs or parts your caller named, and the root `AGENTS.md` with any nested ones on the path.
+- Read `.context/index.md`, the focus file, the area files the request touches, the code and tests it will use or change, any technical docs or parts your caller named, and the root `AGENTS.md` with any nested ones on the path.
 - Find the test command and run the suite once. If it's already red, stop and tell the user.
-- Split the work into slices, one observable behavior each, and run the cycle once per slice.
-- If technical docs are the whole job, not background for one task of a plan, also read the `design/` files the design links. Together, the slices cover every numbered scope check, every Blast radius row that changes, and every design rule, failure, and change. Make doc edits after the last slice, in their own sub-agent, with no test.
+- If technical docs are the whole job, not background for one task of a plan, also read the `design/` files the design links.
 
-## Spawning a phase
+## Spawning a sub-agent
 
-- Spawn a fresh sub-agent for every phase and retry, with `model: "opus"` and `effort: "medium"`. Never reuse or message an earlier one: a phase shouldn't inherit another's reasoning.
-- Give it only the user's request, the slice, the test command, the relevant file paths, the `.context/` focus and area files to read first, any technical docs and parts your caller named, and, on a retry, the findings to address. Leave out your reasoning and earlier agents' explanations.
-- Have it report the files it changed and the suite output. Then run the suite yourself and check the phase did what it must before moving on.
+- Spawn a fresh sub-agent for BUILD, for every REVIEW, and for every FIX, with `model: "opus"` and `effort: "medium"`. Never reuse or message an earlier one.
+- Give it only the user's request, the behavior list, the test command, the relevant file paths, the `.context/` focus and area files to read first, and any technical docs and parts your caller named. Leave out your reasoning and earlier agents' explanations.
+- Have BUILD and FIX report the files they changed, the suite output, and what PROVE showed. Then run the suite yourself before moving on.
 
-## Cycle
+## Flow
 
-**RED**
-- Write the smallest test that pins the slice's behavior from the outside. For a bug, reproduce it. Don't touch production code.
-- The test must fail on an assertion about the missing behavior, not on an import, syntax, or setup error.
+Run it once for the whole task. If the task is too big for one agent to build, split it into parts that each work on their own, and run the flow once per part.
 
-**GREEN**
-- Write the least code that passes the test: no extra features, no cleanup, no test edits.
+**LIST** (you)
+- Write down every behavior the request needs, including edge cases and errors, each as one outcome a test can observe from the outside. Include what happens when saved data refers to a record that has since been edited or deleted. Mark each one `feature` or `bug`.
+- If technical docs are the whole job, the list covers every numbered scope check, every Blast radius row that changes, and every design rule, failure, and change. List their doc edits separately: they need no test.
+
+**BUILD** (1 sub-agent)
+- Design for the whole list before writing code. Reuse what the codebase already has.
+- For a `bug`, first write a test that reproduces it, and see it fail on an assertion about the wrong behavior, not on an import, syntax, or setup error. Then fix it.
+- For a `feature`, write code and tests in any order, in small steps, running the related tests often.
+- Test every behavior on the list from the outside. Expected values come from the request, not from running the code.
+- Clean up before finishing: names, duplication, dead code. Touch only code this task added or changed.
+- Make any listed doc edits last.
 - The whole suite must be green.
 
-**REVIEW** (correctness)
-- Give it the request, the slice, and the diff. Ask whether the code is correct and the tests cover what the user asked for, including edge cases and errors. Findings only, no edits.
-- Missing or wrong test: back to RED. Wrong code: back to GREEN. Clear: continue.
+**PROVE** (the same sub-agent, before it reports)
+- For each `feature` behavior, break the production code that delivers it and check that its test fails on an assertion about that behavior. One break can cover several behaviors. A `bug` is already proved by its failing test.
+- If the test still passes, fix the test and prove it again.
+- Make and undo each break by editing the code. Don't use `git checkout`, `git restore`, or `git stash`: they can lose uncommitted work.
+- With every break undone, the whole suite must be green again. Report each behavior with its test, the break, and the failure.
 
-**REFACTOR**
-- Improve names, remove duplication, and reuse existing code, only in what this slice added or changed. Don't change behavior or weaken the tests.
-- The whole suite must stay green.
+**REVIEW** (1 fresh sub-agent)
+- Give it the request, the behavior list, the diff, and what PROVE showed. Findings only, no edits.
+- Ask whether the list misses anything the user asked for, whether the tests cover the list, and whether the code is correct. Then have it go through the checks in the `agent-plugin:code-review` skill itself, without spawning sub-agents.
+- Have it mark each finding "must fix" or "note". Must fix: a missing or wrong behavior, a bug, security hole, or broken written rule in code this task added or changed, a listed behavior with no test that would catch a break, a doc this task made wrong (not `.context/`, which `gather-context` refreshes), or code this task added that should be deleted or replaced with something that already exists. Everything else is a note, including problems the code already had.
+- A must-fix bug needs a trigger from normal use: something a user can enter, or a record the code refers to being edited or deleted, even if today's data has no such case. Trust the format of the project's own data: malformed records, and kinds of values it has never held, are notes.
+- Any must fix: FIX. None: done. Notes go under Follow-ups; they never start a FIX.
 
-**REVIEW** (quality)
-- Have it run the `agent-plugin:code-review` skill on the diff. Findings only, no edits.
-- Real findings about code this slice added or changed: bugs back to GREEN, the rest to REFACTOR. Findings about other code: Follow-ups. Clear: start the next slice.
+**FIX** (1 sub-agent)
+- Give it the diff and all the must-fix findings at once. It fixes them, adds any missing test, and runs PROVE on every test it added or changed, starting from a failing test when the finding is a bug.
+- The whole suite must be green. If it changed production code, run REVIEW again with a fresh sub-agent. If it changed only tests or docs, check them yourself instead: each finding is answered, PROVE covered each new or changed test, and no test was weakened.
 
 ## Rules
 
-- List bugs and cleanups outside the request under Follow-ups; don't fix them.
-- If a slice needs existing code restructured first, stop and tell the user what's in the way. That's `agent-plugin:refactor`'s job, not GREEN's.
-- No phase edits a test to make it pass. Send a wrong test back to RED with the reason.
-- Stop and ask the user when a finding needs a product decision, or after the same review fails twice.
+- Stay in scope. Don't fix bugs or clean up code the request didn't ask about. List them under Follow-ups.
+- If the task can't be built without restructuring existing code first, stop and tell the user what's in the way. That's a job for `agent-plugin:refactor`.
+- Never weaken a test to make it pass. Change an existing test only when the request changes the behavior it pins, and report why.
+- Stop and ask the user when a finding needs a product decision, or when a second FIX still leaves a must-fix finding.
 - Commit only if the user asked for commits.
 
 ## Output
 
-When every slice is done: one line per slice with the tests added, any scope check no test shows and how to check it, then Follow-ups: out-of-scope bugs and cleanups, and unfixed findings, each with a `path:line` and why.
+When the task is done: one line per behavior with its test and how it was proved, any scope check no test shows and how to check it, then Follow-ups: out-of-scope bugs and cleanups, and unfixed findings, each with a `path:line` and why.

@@ -69,11 +69,11 @@ Leave a skipped doc out of the `needs:` line, and don't recreate it here. When a
 - **Link, don't copy.** A copy goes wrong when the original changes. The scope owns why, the design how it works, and the breakdown the PR titles and acceptance criteria. The plan owns only the tasks, their order, what proves each criterion, and the traps. A behavior may name its criterion's outcome in fewer words.
 - One section per milestone, in the breakdown's order.
 - **Say what is true when the task is done, not what gets built.** The person approving may never open the code. The test: would the line still be right if the task were built with different classes? Write "A failed event comes back after its consumer's retry delay", not "add `retry` to the outbox repository". Name only what a user, operator, or caller types or reads, and only the result. Rules, limits, and edge cases stay behind the links.
-- **Split by behavior, not by layer.** A table, a repository method, or a codec goes in the first task whose behavior needs it. Two or three closely related outcomes can share a task, since `agent-plugin:implement` slices it further. Split a task too big for one run by outcome.
+- **Split by behavior, not by layer.** A table, a repository method, or a codec goes in the first task whose behavior needs it. Two or three closely related outcomes can share a task, since `agent-plugin:implement` lists its behaviors itself. Split a task too big for one run by outcome.
 - Every task has exactly one type; split a task that needs two. Within a milestone, order them by type as listed below, since each run of one type gets reviewed together.
   - `refactor`: changes structure, not behavior. The suite stays green throughout.
   - `fix`: corrects existing behavior. Starts from a test that reproduces the bug.
-  - `feature`: adds behavior. Starts from a failing test for it.
+  - `feature`: adds behavior, with a test for it that fails when the behavior is broken.
   - `cleanup`: deletions, renames, and doc edits the change leaves behind.
 - A bug or cleanup the scope didn't ask for goes under Follow-ups, not in a task.
 - Number tasks from T1 through the whole plan. They run top to bottom, each needing only those above it.

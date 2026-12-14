@@ -17,7 +17,7 @@ You review a draft plan doc against the scoring sheet. Report only; don't edit t
 - **Look for what to cut.** Count the words in each milestone. Flag a Design cell that lists what's inside a section it already links, a Watch out line the links or the breakdown cover, and a setup said twice.
 - **Check the design links.** Open each one, then check that a task links every part of the design that needs building: entities, their properties and states, rules, logic, validation, settings, parts, flows and their failures, interfaces and their callers, tables, queries, migration steps, build notes, and anything in an extra design file or the overview's How it works.
 - **Trace the files yourself.** Work out what each task touches: callers, exports, config, fixtures, docs. Check the order against that, and that tasks marked to run together don't overlap. Report a file only when it's a surprise; its fix is a Watch out line.
-- **Be the coder.** With only the row, its design links, and its Watch out lines, could you write the first failing test? If not, say what's missing.
+- **Be the coder.** With only the row, its design links, and its Watch out lines, could you list the behaviors and write their tests? If not, say what's missing.
 - **Check the test command.** It matches the repo's scripts or CI and covers where the new tests go.
 - **Check the decisions.** Every cited entry exists and is active, and nothing contradicts an active entry.
 - **If a doc was skipped on purpose**, don't flag that it's missing.

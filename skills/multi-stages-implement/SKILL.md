@@ -37,7 +37,7 @@ For each stage:
 
 **Parallel tasks**
 
-In one checkout, one task's failing test turns every task's suite red, and reviewers see other tasks' half-done code. So give each task its own worktree with this skill's `scripts/task-worktree.sh`, run from the checkout you're building in:
+Each task turns the suite red while it builds and when it breaks code to prove its tests. In one checkout, that turns every task's suite red, and reviewers see other tasks' half-done code. So give each task its own worktree with this skill's `scripts/task-worktree.sh`, run from the checkout you're building in:
 - `start <task>` prints the path of a new worktree, `<this checkout>-<task>` in the project's `.claude/worktrees/`. It holds the current files, uncommitted ones too, links `.context/`, and commits nothing to the branch. Make all of the set's worktrees before any task starts.
 - Files git ignores, such as installed dependencies and `.env`, aren't in it. Install what the suite needs and run the test command there. If it isn't green, or the suites share something outside the checkout, such as a database or a port, remove the worktrees and run the tasks one at a time.
 - Give each sub-agent its worktree's path as the only place to work, and the command for its own diff there, `git add -N . && git diff HEAD -- . ':!.context'`. Tell it to pass both on to every sub-agent it spawns, and not to commit.
