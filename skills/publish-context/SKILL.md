@@ -11,7 +11,7 @@ The arguments are the destination and what to publish, both optional. How other 
 
 ## What to publish
 
-- **A plan** (default): everything in `.context/plans/<slug>/` that isn't a reference yet, plus the full entries in `.context/decisions/` with that `plan:`. If it's unclear which plan, ask. If nothing is left to publish, give the parent page's URL and stop.
+- **A plan** (default): everything in `.context/plans/<slug>/` that isn't a reference yet, plus the full entries in `.context/decisions/` with that `plan:`, except a `How is … split?` entry, which stays local because the other parts' sessions read it there. If it's unclear which plan, ask. If nothing is left to publish, give the parent page's URL and stop.
 - **The map or a focus file**, only when asked: a copy. The local files stay, because they're rebuilt from the code.
 
 **Destination**: where the plan is already published, else the one the user named, else the only one connected, else ask. One plan lives in one place. Use its MCP tools, loading them if deferred. If it isn't connected, stop and say so; don't use tokens, scripts, or a browser instead.

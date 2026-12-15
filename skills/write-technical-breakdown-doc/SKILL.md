@@ -71,6 +71,7 @@ The scope and the code's existing pattern stand in for a skipped design:
   - "now": it uses nothing that isn't merged yet.
   - "now, merges after M1": it uses something M1 adds whose shape the design already fixes, such as a stored field or a signature, but can be built and tested without M1's code and changes different code.
   - "after M1 merges": it needs M1's code to build or test, or both change the same code, such as one loop, or both add a migration. This holds even when neither depends on the other; Order says why the later one waits.
+  - "after `<part slug>` merges", with its milestone if it has a breakdown: it uses a part of a split that the scope's Constraints say has to merge first.
 - Milestones that each add a line to a shared list, such as a README or a route table, needn't wait. Name the file under Risks.
 - Acceptance criteria say what happens, not how it's built or tested: the person accepting may never open the code. The test: if the milestone were rebuilt with different classes and tests, could they still judge the line?
   - That person can be a user, an operator, or a developer who uses the result. Name only what they type or read: "An event whose stored data can't be read is retried, then dead-lettered", not "bus test for an undecodable payload". Tests, commands, and by-hand steps go in the plan.
