@@ -96,7 +96,7 @@ Skip this without an argument. Do it after the common layer is current.
 - Look in `.context/focus/` for a file whose focus matches the argument. Reuse it if git knows its commit and no file in its areas changed since. Then stop.
 - Otherwise pick the areas the focus touches from `index.md`, usually 1–3.
 - Run the `agent-plugin:explore-codebase` skill with the argument as its focus, those areas as its areas, and focus only.
-- Write the focus file, replacing a stale one for the same focus. If `plans/` already has a folder for this request, use its slug.
+- Write the focus file, replacing a stale one for the same focus. If `plans/` already has a folder for this request, or an active `How is … split?` entry in `decisions/product.md` lists it as a part, use that slug.
 
 ## Decisions
 
@@ -115,6 +115,7 @@ Skills that interview the user log each answer so no later skill asks again.
 - status: active | superseded by "<the newer entry's heading>"
 ```
 
+- Other sessions may add entries while you work. Read the file again right before you append, and never write back an older copy.
 - Never delete or rewrite an entry. When an answer changes, append the new one and mark the old one superseded.
 - Before asking the user anything, check for an active entry that answers it, fetching published entries whose heading fits the question. If one does, use it and cite its heading.
 

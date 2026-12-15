@@ -13,7 +13,7 @@ Review a draft scope doc against the scoring sheet. Report only; don't edit the 
 
 - **Read only the text above In scope first, then stop.** Write down what ships, what the approver accepts, and what they must answer. Then read the rest. Anything there that would have changed your view belongs at the top.
 - **Look for what to cut.** Count the words with `sed '/^## Sources/,$d' <doc> | wc -w` and compare with the limit you were given. List every design detail, sentence the approver doesn't need, and fact stated twice, and say cut, merge, or leave to the design. Exceptions: the Summary may preview In scope, a point may name an item's or exclusion's consequence, and an open question may name its check.
-- **Look for what was dropped.** Flag any deliverable, boundary, or limit in this plan's active entries in `.context/decisions/` that the draft lost.
+- **Look for what was dropped.** Flag any deliverable, boundary, or limit that the draft lost from this plan's active entries in `.context/decisions/`, or from the checks an active `How is … split?` entry moves to this plan. If it was cut to fit the limit, the fix is to split the change, unless an active `How is … split?` entry keeps it as one: put that under Needs the user.
 - **Try to break the boundaries.** Name things a user would expect that neither In nor Out of scope covers. Flag only what would change the approval.
 - **Test each check.** If you can't say how you would carry it out, it fails, unless it's tagged *(open)* and listed under Open questions.
 - **Match checks to promises.** Each item's checks prove its heading, and every promise in the Goal has a check or an open question.
