@@ -23,7 +23,7 @@ A criterion or hard fail about a doc that was skipped on purpose doesn't apply; 
 | # | Criterion | 2 means |
 |---|---|---|
 | 1 | Behavior | Each `fix` or `feature` row says what is true when it's done, for a user or a caller. A `refactor` or `cleanup` row says what changes and what stays the same. None names a class, method, file, or column, unless the reader types or reads it. |
-| 2 | Tasks | Each `fix` or `feature` task can be observed on its own and fits one `implement` run; none is a layer that only a later task makes useful. Each `refactor` or `cleanup` task fits one `refactor` run. Together they deliver the milestone. |
+| 2 | Tasks | Each `fix` or `feature` task can be observed on its own and fits one `implement` run; none is a layer that only a later task makes useful. Each `refactor` or `cleanup` task fits one `implement` run too. Together they deliver the milestone. |
 | 3 | Proof | Each criterion sits on the task whose test would fail if it were false, at the level the design's Testing gives. By hand holds only what no test can show, with steps someone can follow. |
 | 4 | Design links | Every part of the design that needs building is linked by a task, failure cases too. |
 | 5 | Order | Each task needs only earlier ones. Tasks that can safely run together are marked. |
