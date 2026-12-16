@@ -1,6 +1,6 @@
 ---
 name: structure-it
-description: Restructure an existing document so a person can follow it, without changing what it says. Fixes the breakdown, the heading levels, the grouping, and the order. One fresh sub-agent restructures from a checklist and another checks that the meaning survived. Use when asked to structure, restructure, reorganize, or reorder a doc, fix its hierarchy or flow, or when someone says a doc, spec, guide, README, or prompt is messy, all over the place, or hard to follow. Not for shortening text (`concise-it`), organizing raw thoughts (`dissect-it`), or restructuring code (`refactor`).
+description: Restructure an existing document so a person can follow it, without changing what it says. Fixes the breakdown, the heading levels, the grouping, and the order. One fresh sub-agent restructures from a checklist and another checks that the meaning survived. Use when asked to structure, restructure, reorganize, or reorder a doc, fix its hierarchy or flow, or when someone says a doc, spec, guide, README, or prompt is messy, all over the place, or hard to follow. Not for shortening text (`concise-it`), organizing raw thoughts (`dissect-it`), or restructuring code (`implement`).
 ---
 
 # Structure it

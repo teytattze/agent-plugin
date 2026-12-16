@@ -1,6 +1,6 @@
 ---
 name: multi-stages-implement
-description: Implement a large feature from its technical plan: milestones in order, each one PR, each built in stages, each stage one type of change (refactor, fix, feature, or cleanup), each task through the `refactor` or `implement` skill and each stage through `code-review`. Use when a request is too big for one `implement` run, when it needs restructuring before the feature, or when the user says "multi-stage", "waves", "milestones", or "plan then implement".
+description: Implement a large feature from its technical plan: milestones in order, each one PR, each built in stages, each stage one type of change (refactor, fix, feature, or cleanup), each task through the `implement` skill and each stage through `code-review`. Use when a request is too big for one `implement` run, when it needs restructuring before the feature, or when the user says "multi-stage", "waves", "milestones", or "plan then implement".
 ---
 
 # Multi-stages implement
@@ -32,7 +32,7 @@ For each stage:
   - the design's Testing section, the test command, and the plan's path
   - if it has design links, the paths of those files and the parts to read and pass on
   - the focus file's name, and that context is already gathered in `.context/`
-- Have it run `agent-plugin:refactor` for a `refactor` or `cleanup` task, or `agent-plugin:implement` for a `fix` or `feature` task, and report the files it changed, the suite output, and its Follow-ups.
+- Have it run `agent-plugin:implement` with the task's type, and report the files it changed, the suite output, and its Follow-ups.
 - After each task or parallel set, run the suite yourself. If it's red, send the failure to a new sub-agent for the task that caused it.
 
 **Parallel tasks**
