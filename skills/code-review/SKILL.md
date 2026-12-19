@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review a diff for correctness bugs, security holes, the repo's own conventions, over-engineering, and docs it makes stale. Use when asked to review changes, a branch, a PR, or a commit.
+description: Review a diff for correctness bugs, security holes, the repo's own conventions, over-engineering, misleading or inconsistent names, and docs it makes stale. Use when asked to review changes, a branch, a PR, or a commit.
 ---
 
 # Code review
@@ -13,7 +13,7 @@ What to review, unless the user names something else: the current branch's chang
 
 Read the `project-docs` skill first. It says which file owns which rules.
 
-You orchestrate. Spawn every sub-agent below in a single message so they run in parallel. Give each one the diff command from Target, the changed files it covers, and its check's bullets. Each reads its files in full and reports in the Output line format.
+You orchestrate. Spawn every sub-agent below in a single message so they run in parallel; only the Naming discussion comes after. Give each one the diff command from Target, the changed files it covers, and its check's bullets. Each reads its files in full and reports in the Output line format.
 
 **Correctness** (1 sub-agent)
 - Flag logic errors, unhandled edge cases or errors, and callers the change breaks. Name the input that triggers each.
@@ -31,6 +31,11 @@ You orchestrate. Spawn every sub-agent below in a single message so they run in 
 - Flag code that could be deleted or done with less: things that already exist in the codebase, the standard library, or an installed dependency; abstractions with a single user; config for values that never change; dead code; duplication.
 - For each finding, name what replaces it.
 
+**Naming** (1 sub-agent, then the discussion)
+- Have the sub-agent read the `agent-plugin:review-name` skill and do only its Screen step on the names the diff adds or changes. It reports each name it keeps, with the problem and the evidence.
+- If it keeps any, run the rest of that skill on them yourself, from Brief on. If you were told not to spawn sub-agents, do its roles yourself.
+- Report a name only when the skill recommends a different one. The fix is the recommended name, with why it won, in the one-line format below. If the skill says the code is what's wrong, report that under Correctness instead, with any new name in the same line.
+
 **Doc drift** (1 sub-agent)
 - Read the `project-docs` skill and every README.md, AGENTS.md, PRODUCT.md, and `doc/engineering/` file the change could affect.
 - Flag changes that make README.md, AGENTS.md, PRODUCT.md, or a `doc/engineering/` file wrong: setup steps, commands, paths in Structure, rules the code now breaks, a changed Solution.
@@ -39,6 +44,6 @@ You orchestrate. Spawn every sub-agent below in a single message so they run in 
 
 ## Output
 
-Merge your findings with the sub-agents' and drop duplicates. One line per finding, grouped under Correctness, Security, Conventions, Simplicity, and Doc drift. Write each as `file:line`, then the problem, then the fix. Leave out empty groups. If there are no findings, say so in one line.
+Merge your findings with the sub-agents' and drop duplicates: a finding that breaks a written rule goes under Conventions only. One line per finding, grouped under Correctness, Security, Conventions, Simplicity, Naming, and Doc drift. Write each as `file:line`, then the problem, then the fix. Leave out empty groups. If there are no findings, say so in one line.
 
 Report only. Don't edit anything unless the user asks.
