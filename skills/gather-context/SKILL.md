@@ -1,6 +1,6 @@
 ---
 name: gather-context
-description: Build or refresh `.context/`, the shared codebase context that other skills and fresh sub-agents read instead of exploring again. Two layers: a common map of the whole codebase, reused across requests, and a focus file with more detail for one request, given as the argument. Re-explores only what changed. Use before planning, implementing, or any multi-agent work, or when asked to gather or rebuild context. To update everything already in `.context/`, use `refresh-context` instead.
+description: Build or refresh `.context/`, the shared codebase context that other skills and fresh sub-agents read instead of exploring again. Two layers: a common map of the whole codebase, reused across requests, and a focus file with more detail for one request, given as the argument. Re-explores only what changed. Use before planning, implementing, or any multi-agent work, or when asked to gather, refresh, or rebuild context.
 ---
 
 # Gather context
@@ -20,8 +20,9 @@ description: Build or refresh `.context/`, the shared codebase context that othe
 - `.context/plans/<slug>/`: the technical docs for one request, with the same `<slug>` as its focus. Written by the `write-technical-*-doc` skills.
 - `.context/plans/<slug>/published.md`: where that plan's pages are in Linear or Notion, once published. See Published docs.
 - `.context/published/`: where copies of the map and focus files were published.
+- `.context/sessions/<slug>.md`: where an unfinished task was left. Written by `agent-plugin:dump-context`.
 
-The map (`index.md`, `conventions.md`, area files, `focus/`) can be rebuilt. `decisions/`, `plans/`, and `published/` can't: never delete them.
+The map (`index.md`, `conventions.md`, area files, `focus/`) can be rebuilt. `decisions/`, `plans/`, `published/`, and `sessions/` can't: never delete them, except a session file whose task the user says is done or dropped.
 
 `index.md`:
 
@@ -77,7 +78,7 @@ areas: <the area paths it covers>
 - Otherwise: Refresh.
 
 **Build**
-- Delete `.context/index.md`, `.context/conventions.md`, the area files, and `.context/focus/` if they exist. Keep `decisions/`, `plans/`, and `published/`.
+- Delete `.context/index.md`, `.context/conventions.md`, the area files, and `.context/focus/` if they exist. Keep `decisions/`, `plans/`, `published/`, and `sessions/`.
 - Run the `agent-plugin:explore-codebase` skill with no focus, so the map serves every request.
 - Write each area's report to its file. Write its `## Conventions` to `conventions.md`, then write the index with its `## Gaps`.
 - Keep it out of git: if `git check-ignore -q .context` fails, append `.context/` to the file `git rev-parse --git-path info/exclude` names.
@@ -130,7 +131,7 @@ Skills that interview the user log each answer so no later skill asks again.
 
 ## Output
 
-One line per layer: reused, refreshed (name the areas), or built. For a focus, give the focus file's path. If any docs are missing, one more line naming them and suggesting the `agent-plugin:project-docs` skill to add them. Don't print the reports.
+One line per layer: reused, refreshed (name the areas), or built. For a focus, give the focus file's path. If `.context/sessions/` has a file for the same task as the argument, one more line giving its path and next step, and offering to resume it with `agent-plugin:dump-context`. If any docs are missing, one more line naming them and suggesting the `agent-plugin:project-docs` skill to add them. Don't print the reports.
 
 ## Reading the context
 

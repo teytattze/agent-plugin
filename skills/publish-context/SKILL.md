@@ -14,14 +14,22 @@ The arguments are the destination and what to publish, both optional. How other 
 - **A plan** (default): everything in `.context/plans/<slug>/` that isn't a reference yet, plus the full entries in `.context/decisions/` with that `plan:`. If it's unclear which plan, ask. If nothing is left to publish, give the parent page's URL and stop.
 - **The map or a focus file**, only when asked: a copy. The local files stay, because they're rebuilt from the code.
 
-**Destination**: where the plan is already published, else the one the user named, else the only one connected, else ask. One plan lives in one place. Use its MCP tools, loading them if deferred. If it isn't connected, stop and say so; don't use tokens, scripts, or a browser instead.
+**Destination**: where the plan is already published, else the one the user named, else the repo's default, else the only one connected, else ask. One plan lives in one place. Use its MCP tools, loading them if deferred. If it isn't connected, stop and say so; don't use tokens, scripts, or a browser instead.
+
+**Default**: one line under `## Rule` in the root `AGENTS.md`, shared by everyone working in the repo:
+
+```
+- Publish context to <Linear | Notion>: [<project, issue, team, or page name>](<url>).
+```
+
+Add or change it only when the user says so. Naming another location for one publish doesn't change it. If there's no `AGENTS.md`, create it as `agent-plugin:project-docs` says. Leave the edit uncommitted and mention it in the output.
 
 ## Steps
 
-1. **Locate**: use the location in the plan's `published.md` or the copy's record, else the one the user named, else suggest likely ones and ask. If pages with the same titles are already there, show how they differ and ask which to keep.
+1. **Locate**: use the location in the plan's `published.md` or the copy's record, else the one the user named, else the repo's default if it's in the chosen destination, else suggest likely ones and ask. If the default can't be found, say so and ask. If pages with the same titles are already there, show how they differ and ask which to keep.
 2. **Check for secrets**: if a file holds a credential or customer data, stop and give its path and line, not the value.
-3. **Confirm**: show the location, the pages (name any drafts), and the local files that will become references. Say the pages will be the only copy. Wait for a yes.
-4. **Write**: create a parent page titled after the scope doc, with the docs, design files, and decisions nested under it. Record each page in `published.md` as you create it, so a failed run can continue.
+3. **Confirm**: show the location, the pages (name any drafts), and the local files that will become references. Say the pages will be the only copy. If the repo has no default, offer to add this location to `AGENTS.md` as the default. Wait for a yes.
+4. **Write**: add the default if the user accepted it. Create a parent page titled after the scope doc, with the docs, design files, and decisions nested under it. Record each page in `published.md` as you create it, so a failed run can continue.
 5. **Link**: point links between the docs at their page URLs, and list the pages on the parent. Turn links to unpublished files into plain paths.
 6. **Verify**: fetch each page and compare it with its local file. All its text must be there, apart from changed links. Fix what isn't.
 7. **Replace**: turn each verified doc and decision entry into a reference. Leave any that failed as they are.
