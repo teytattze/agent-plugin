@@ -13,7 +13,7 @@ Three files, one reader each, plus engineering rule files. Every fact lives in e
 | `README.md` | A person getting the project running | Overview · Project Setup · Command · Reference |
 | `AGENTS.md` | A coding agent working in the repo | Structure · Rule · Reference |
 | `doc/engineering/AGENTS.md` | A coding agent looking for a rule | Index |
-| `doc/engineering/<topic>.md` | A coding agent applying a rule | Rule · Reference |
+| `doc/engineering/**/<topic>.md` | A coding agent applying a rule | Rule · Reference |
 
 To create a file, start from its template in `references/`, at the same relative path (`doc/engineering/topic.md` for a topic file). Replace every `<placeholder>`, and fix the links for nested files.
 
@@ -50,14 +50,16 @@ Next to every `AGENTS.md`, root or nested, there must be a `CLAUDE.md` that cont
 
 ## doc/engineering/
 
-- `AGENTS.md` is an index only. **Index**: a table with columns File · Paths · Description, one row per rule file. File links to `[<topic>.md](<topic>.md)`. Paths lists one or more globs the rules apply to, comma-separated, such as `src/api/**`, `test/api/**`, or `**` for everything. Description says what the file covers in a few words. No rules here.
+- `AGENTS.md` is an index only. **Index**: a table with columns File · Paths · Description, one row per rule file. File links to the rule file by its path from the index, such as `[error-handling.md](error-handling.md)` or `[platform/scope.md](platform/scope.md)`. Paths lists one or more globs the rules apply to, comma-separated, such as `src/api/**`, `test/api/**`, or `**` for everything. Description says what the file covers in a few words. No rules here.
 - An app's index starts with a line linking to the root index, above the table.
-- Each `<topic>.md` covers one topic, such as `code-style.md`, `error-handling.md`, or `api-design.md`. Name it after the topic.
+- Each `<topic>.md` covers one topic, such as `code-style.md`, `error-handling.md`, or `api-design.md`.
+- How the topic files are laid out is the repo's choice: flat, or grouped in subfolders. Follow the layout already there, and start flat if there is none. The path from `doc/engineering/` must say which topic it is: `platform/scope.md` is fine, a bare `scope.md` isn't.
+- The one index covers every topic file, including those in subfolders. Don't add an index per subfolder.
 - Each `<topic>.md` starts with YAML frontmatter, `paths:`, listing the globs its rules apply to. Its row in the index lists the same globs.
 - **Rule**: one-line imperatives. Add a short code example only when the rule is unclear without one.
 - **Reference**: links only.
-- An app's `<topic>.md` holds only rules that add to or override the root's file of the same name. Where they conflict, the app's rule wins inside that app.
-- Adding, renaming, or removing a rule file means updating the index in the same change.
+- An app's `<topic>.md` holds only rules that add to or override the root's file at the same path under `doc/engineering/`. Where they conflict, the app's rule wins inside that app.
+- Adding, moving, renaming, or removing a rule file means updating the index in the same change.
 
 ## Rules
 

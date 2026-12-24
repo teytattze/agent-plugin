@@ -4,4 +4,4 @@
 
 | File | Paths | Description |
 |---|---|---|
-| [<topic>.md](<topic>.md) | `<glob>`, `<glob>` | <what it covers> |
+| [<path/to/topic>.md](<path/to/topic>.md) | `<glob>`, `<glob>` | <what it covers> |
