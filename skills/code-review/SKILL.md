@@ -24,7 +24,7 @@ You orchestrate. Spawn every sub-agent below in a single message so they run in 
 **Conventions** (you, plus 1 sub-agent per topic)
 - Read the root `AGENTS.md` and every nested `AGENTS.md` on the path to each changed file. Check the change against their Rule sections yourself.
 - Read the root `doc/engineering/AGENTS.md` and, in a monorepo, the one in each changed file's app, if they exist. A topic applies when a changed file matches a glob in its Paths column.
-- Give each topic's sub-agent its rule file (plus the app's file of the same name, if there is one, which wins inside that app) and only the changed files that match its globs. It checks that topic's rules only.
+- Give each topic's sub-agent its rule file (plus the app's file at the same path under its `doc/engineering/`, if there is one, which wins inside that app) and only the changed files that match its globs. It checks that topic's rules only.
 - Flag only real violations of a written rule, and quote the rule. Taste is not a finding. Drop findings that don't quote a rule.
 
 **Simplicity** (1 sub-agent)

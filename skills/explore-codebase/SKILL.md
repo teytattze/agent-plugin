@@ -16,7 +16,7 @@ If the caller names the areas to explore, explore exactly those and skip the spl
 ## Plan
 
 - Read the `agent-plugin:project-docs` skill. It says where the project docs live and what each one holds.
-- List the top-level layout yourself (`git ls-files`, or the directory tree), and read the root `README.md`, `AGENTS.md`, `PRODUCT.md`, `doc/engineering/AGENTS.md`, and its topic files if present.
+- List the top-level layout yourself (`git ls-files`, or the directory tree), and read the root `README.md`, `AGENTS.md`, `PRODUCT.md`, `doc/engineering/AGENTS.md`, and the topic files under `doc/engineering/`, subfolders included, if present.
 - Check the root docs against `project-docs`. Note as missing any of `README.md`, `AGENTS.md`, `CLAUDE.md` (containing only `@AGENTS.md`), `PRODUCT.md`, and `doc/engineering/AGENTS.md` that doesn't exist, plus any topic file the index doesn't list and any index row whose file is gone.
 - Note the repo-wide conventions: each documented rule with its source file and globs, then conventions the docs don't state but root config shows (formatter, linter, type checker, test runner, CI, commit style from `git log --oneline -20`), each with the file that shows it.
 - Split the codebase into 3–6 independent areas: by top-level directory, package, or layer. Weight the split toward the focus.
