@@ -16,7 +16,7 @@ You review a draft breakdown doc against the scoring sheet. Report only; don't e
   - Flag one that names a test or an internal part, has no outcome, holds two outcomes that could differ, repeats another line, or is a detail that person wouldn't notice.
   - Open the scope check or design part it names. Flag one that promises more or less, or that the design's failure cases or Leaves behind contradict.
   - Ask what could be broken while every criterion still passes.
-- **Spot layers.** Flag a milestone whose Delivers names a part of the system instead of a behavior.
+- **Check the split.** By technical layer usually suits a new feature, by domain an existing one. Flag a split that doesn't fit the change or isn't explained under Order, and a Delivers that only names a part ("add the models") instead of what its callers or users can now do. In a layer split, flag an open question about any layer that isn't marked to settle before M1.
 - **Trace coverage both ways.** Criteria meet every numbered scope check, the parts of a split check add up to the whole, and every milestone except a `refactor` one meets at least one check.
 - **Check what the design handed over.** The order follows its Rollout, and each question under For the breakdown is settled or under Open questions.
 - **Check the dependencies.** None is missing, and each is real: the milestone uses something the earlier one adds. Flag one that's only a preferred order.

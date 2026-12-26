@@ -11,7 +11,7 @@ You review a draft plan doc against the scoring sheet. Report only; don't edit t
 
 ## Check
 
-- **Read only the Behavior column first.** Would someone who has never opened the code know what they get? Flag a row that names an internal part, or a layer nobody can observe, and say which behavior it belongs to.
+- **Read only the Behavior column first.** Would someone who has never opened the code know what they get? Flag a row that names an internal part, or a layer nobody can observe, and say which behavior it belongs to. In a milestone that is one technical layer, the reader is a developer calling that layer.
 - **Compare with the breakdown.** Same milestones, same order. For each acceptance criterion, or each scope check when a criterion stands for the whole scope, find the task that proves it. Would a test of that behavior fail if the criterion were false? Flag one proven nowhere, or on the wrong task.
 - **Look for repeats.** If another doc already says a line, the fix is a link.
 - **Look for what to cut.** Count the words in each milestone. Flag a Design cell that lists what's inside a section it already links, a Watch out line the links or the breakdown cover, and a setup said twice.
