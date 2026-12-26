@@ -48,7 +48,7 @@ Each numbered line is a Done when check. <What each tag used below means, e.g. *
 
 ## Constraints
 
-- <a deadline, compatibility, performance, or policy limit specific to this change, not a standing repo rule; leave out if none>
+- <a deadline, compatibility, performance, or policy limit specific to this change (not a standing repo rule), or a part of a split that has to merge first; leave out if none>
 
 ## Sources
 

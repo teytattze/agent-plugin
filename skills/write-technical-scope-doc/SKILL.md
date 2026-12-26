@@ -20,10 +20,11 @@ Write `.context/plans/<slug>/technical-scope.md`: what the change is for, what's
 
 1. **Frame** (optional): if the goal or who it's for is unclear, ask 1–3 high-level questions.
 2. **Research**: read the code the request touches to find what exists today, who uses it, and what limits the change. Use this to set the boundary, but don't list it in the doc: the design skill reads the code again.
-3. **Deep dive**: interview the user (see Interview) on who has the problem, what's in and out, the edge cases users hit, what done looks like, and constraints such as compatibility, performance, or deadlines.
-4. **Draft**: pick the word limit from the request (see Length) before grouping anything into items. Fill `references/template.md`, In scope and Out of scope first. Then go through every item, exclusion, and decision, and put those an approver would object to or be surprised by under What you're agreeing to. Write the Summary last, then cut until the word count fits.
-5. **Review**: run the loop in Review.
-6. **Publish**:
+3. **Size it**: list everything that would ship, one line each, before grouping any of it. If it won't fit the large limit (see Length), propose a split as `../technical-planning/references/splitting.md` says, unless the user or an active decision already settled it. Doing it now keeps the interview to this part.
+4. **Deep dive**: interview the user (see Interview) on who has the problem, what's in and out, the edge cases users hit, what done looks like, and constraints such as compatibility, performance, or deadlines.
+5. **Draft**: pick the word limit from the request (see Length) before grouping anything into items. Fill `references/template.md`, In scope and Out of scope first. Then go through every item, exclusion, and decision, and put those an approver would object to or be surprised by under What you're agreeing to. Write the Summary last, then cut until the word count fits.
+6. **Review**: run the loop in Review.
+7. **Publish**:
    - Write the doc with `status: draft`. Show its path, its Summary, What you're agreeing to, the questions under For you, and any unreviewed lines (see Review).
    - Ask the user to answer the questions. Log each answer in `.context/decisions/`, update the doc, remove the question, and show the changed lines, which no reviewer has read.
    - Then ask them to approve or change the doc. Set `status: approved` only when they approve and For you is empty.
@@ -73,8 +74,9 @@ With no design, a coder builds straight from this doc, so it must settle what a 
   - Large, limit 1,000: changes in several places users see, several ways to deliver it, or a request that leaves open what to build.
   - No design follows: add 100 to either limit, for Blast radius.
   - For an update, size the whole change the doc describes, not the edit.
+  - If an active `How is … split?` entry keeps the change as one, its length is the limit.
   - Count with `sed '/^## Sources/,$d' <doc> | wc -w`. The Summary is about 100 at most.
-  - To fit, cut in this order: repetition, code detail, points that wouldn't change the approver's mind, checks that another check covers. Never cut a deliverable, a boundary, the check for what happens when it fails, a Blast radius row for a place that could break, or a warning about lost data or wrong records. If it still doesn't fit, ask the user whether it's two changes.
+  - To fit, cut in this order: repetition, code detail, points that wouldn't change the approver's mind, checks that another check covers. Never cut a deliverable, a boundary, the check for what happens when it fails, a Blast radius row for a place that could break, or a warning about lost data or wrong records. If it still doesn't fit, propose a split as in step 3.
 - **Say each fact once.** The exceptions, without repeating detail: the Summary may preview In scope, a point may name an item's or exclusion's consequence, an open question may name its check, and a Blast radius row may name its check and the point it's behind.
 - **What you're agreeing to**: up to 6 points, the one most likely to change the approver's mind first. Consequences, not features.
 - **In scope**: 1–8 items, in the order things happen. The headings alone tell the whole scope, and each check adds to its heading. Once the doc is approved or a later doc uses it, numbers never change: add new ones at the end and don't reuse removed ones.

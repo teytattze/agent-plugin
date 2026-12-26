@@ -13,6 +13,7 @@ You orchestrate. Each step runs in its own fresh sub-agent; never reuse or messa
 - Run the `agent-plugin:gather-context` skill with the request as its focus.
 - Read `.context/index.md`, the focus file, the area files the plan touches, the plan, any scope, design, and breakdown docs it links, the `design/` files the design links, and the root `AGENTS.md` with any nested ones on the path.
 - If one of those docs holds only a `remote:` link, read it from its page, as Published docs in the `agent-plugin:gather-context` skill says, and give sub-agents the paths of the temporary copies. If the page was edited on a later day than both the doc's `updated:` date and the one in `published.md`, show the user what you can of the edit and ask whether the plan still stands before running any of it.
+- With no breakdown, if the scope's Constraints name a part of a split that has to merge first, and it hasn't, stop and tell the user. With one, its Can start says which milestones wait.
 - Run the plan's test command once. If it's already red, stop and tell the user.
 - Run this skill's `scripts/task-worktree.sh list`. It lists worktrees left by interrupted runs. Show the user each one's changes and ask whether to `collect`, `remove`, or leave it. Never remove one without their yes: it may hold the only copy of that work.
 - With no breakdown, the scope's numbered checks are the acceptance criteria, and the PR title is in the plan.
