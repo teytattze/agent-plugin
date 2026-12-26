@@ -1,11 +1,11 @@
 ---
 name: implement
-description: Implement a feature, bug fix, or refactor with tests in a LIST → BUILD → PROVE → REVIEW → FIX flow, where one sub-agent builds the whole task and a fresh one reviews it. Use when asked to implement, build, add, or fix behavior, or to refactor, restructure, extract, move, rename, or clean up code without changing its behavior, in a codebase that has tests or should have them.
+description: Implement a feature, bug fix, or refactor with tests in a LIST → BUILD → MOVE & CUT → PROVE → REVIEW → FIX flow, where one sub-agent builds the whole task, a fresh one moves misplaced changes and cuts what isn't needed, and another reviews it. Use when asked to implement, build, add, or fix behavior, or to refactor, restructure, extract, move, rename, or clean up code without changing its behavior, in a codebase that has tests or should have them.
 ---
 
 # Implement
 
-List every behavior, have one sub-agent build and test them all, prove the tests catch a break, then get a fresh review. You plan and orchestrate. The agent that builds keeps its context from design to green suite; the agent that reviews never sees its reasoning.
+List every behavior, have one sub-agent build and test them all, have a fresh one put the change in the right place, cut what isn't needed, and prove the tests catch a break, then get a fresh review. You plan and orchestrate. The agent that builds keeps its context from design to green suite; the agents after it never see its reasoning.
 
 If the user asks for TDD or test-first, have BUILD write each behavior's failing test before its code. The rest of the flow stays the same.
 
@@ -18,9 +18,9 @@ If the user asks for TDD or test-first, have BUILD write each behavior's failing
 
 ## Spawning a sub-agent
 
-- Spawn a fresh sub-agent for BUILD, for every REVIEW, and for every FIX, with `model: "opus"` and `effort: "medium"`. Never reuse or message an earlier one.
+- Spawn a fresh sub-agent for BUILD, for MOVE & CUT, for every REVIEW, and for every FIX, with `model: "opus"` and `effort: "medium"`. Never reuse or message an earlier one.
 - Give it only the user's request, the behavior list, the test command, the relevant file paths, the `.context/` focus and area files to read first, and any technical docs and parts your caller named. Leave out your reasoning and earlier agents' explanations.
-- Have BUILD and FIX report the files they changed, the suite output, and what PROVE showed. Then run the suite yourself before moving on.
+- Have BUILD, MOVE & CUT, and FIX each report the files they changed and the suite output. BUILD adds how each `bug` test failed before the fix. MOVE & CUT adds what it moved or cut and why, and what PROVE showed. FIX adds what PROVE showed. Then run the suite yourself before moving on.
 
 ## Slow suites
 
@@ -53,15 +53,25 @@ Run it once for the whole task. If the task is too big for one agent to build, s
 - Make any listed doc edits last.
 - The whole suite must be green.
 
-**PROVE** (the same sub-agent, before it reports)
-- For each `feature` or `keep` behavior, break the production code that delivers it and check that its test fails on an assertion about that behavior. One break can cover several behaviors. A `bug` is already proved by its failing test.
+**MOVE & CUT** (1 fresh sub-agent)
+- Give it the diff, and how each `bug` test failed before the fix. The goal is the smallest change that still delivers the whole list and reads clearly.
+- First ask whether the change is in the right place. Find where the codebase already owns this behavior, from its written rules, module boundaries, and how similar code is done. Signs it's in the wrong place: the same guard or special case in several callers, a layer doing another layer's job, a value corrected after it's produced instead of where it's produced, data passed through code that doesn't use it, a base or shared class holding one feature's logic, or a caller making a decision that belongs to the code it calls. Move the change to where the behavior belongs, and undo what that makes unnecessary, if the result is smaller, fixes a broken rule or boundary, or is about the same size and puts the logic with the code that owns that job. If nothing owns it yet, that can be a new class or file. Don't move code that is only a matter of taste: name the sign it shows and the owner. If that means restructuring code the task didn't need to touch, leave it and report it.
+- Then go through every hunk, tests included, and ask which listed behavior or doc edit, or for a refactor which part of the target structure, needs it. Undo the hunk if none does: unrelated edits, reformatting, renames, and comments on code the task didn't need to touch.
+- In what's left, cut what the task doesn't need: options, parameters, and config nobody uses, abstractions with one user, checks for cases that can't happen, dead code, duplicate tests, and code that the codebase, the standard library, or an installed dependency already covers.
+- Never cut a listed behavior, its test, or its error handling, validation at a boundary, or a security check. If you can't tell whether something is needed, keep it and report it.
+- Simpler means less to understand, not fewer lines. Don't compress clear code, drop a name that explains something, or break the repo's written rules.
+- Apart from moving a change to its right place, touch only what this task added or changed. Leave the logic of code moved or merged from existing code as BUILD wrote it: its comparison with the original is already done. If you change any other logic that replaced existing code, compare old and new again as BUILD does, with the original taken from the diff, and undo the change if it adds a difference the request didn't ask for that real data or a real caller can reach.
+- Run the related tests after each move or cut, and undo one that turns a test red. Change a test only to follow a move, keeping what it checks. If nothing needs moving or cutting, say so and go on to PROVE.
+
+**PROVE** (the same sub-agent as MOVE & CUT, or as FIX, before it reports)
+- For each `feature` or `keep` behavior, break the production code that delivers it and check that its test fails on an assertion about that behavior. One break can cover several behaviors. A `bug` is already proved by its failing test, unless MOVE & CUT changed that test or the fix.
 - After each break, run only the tests that should catch it, by file or name, never the whole suite.
 - If the test still passes, fix the test and prove it again.
 - Make and undo each break by editing the code. Don't use `git checkout`, `git restore`, or `git stash`: they can lose uncommitted work.
 - With every break undone, the whole suite must be green again. Report each behavior with its test, the break, and the failure.
 
 **REVIEW** (1 fresh sub-agent)
-- Give it the request, the behavior list, the diff, and what PROVE showed. Findings only, no edits.
+- Give it the request, the behavior list, the diff, and what PROVE showed, but not what MOVE & CUT moved or cut. Findings only, no edits.
 - Ask whether the list misses anything the user asked for, whether the tests cover the list, and whether the code is correct. Then have it go through the checks in the `agent-plugin:code-review` skill itself, without spawning sub-agents.
 - Have it mark each finding "must fix" or "note". Must fix: a missing or wrong behavior, any change to behavior the request didn't ask to change, a bug, security hole, or broken written rule in code this task added or changed, a listed behavior with no test that would catch a break, a doc this task made wrong (not `.context/`, which `gather-context` refreshes), or code this task added that should be deleted or replaced with something that already exists. Everything else is a note, including problems the code already had.
 - A must-fix bug needs a trigger from normal use: something a user can enter, or a record the code refers to being edited or deleted, even if today's data has no such case. Trust the format of the project's own data: malformed records, and kinds of values it has never held, are notes.
