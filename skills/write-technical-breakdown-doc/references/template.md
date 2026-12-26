@@ -7,12 +7,12 @@ needs: [scope](technical-scope.md) · [design](technical-design.md)
 
 | # | Delivers | Depends on | Can start | PR |
 |---|---|---|---|---|
-| M1 | <behavior someone can check> | — | now | `<type>: <conventional commit title>` |
+| M1 | <what someone can check: a behavior, or what a layer now offers> | — | now | `<type>: <conventional commit title>` |
 | M2 | <…> | M1 | now, merges after M1 \| after M1 merges | `<…>` |
 
 **Every milestone**: <scope checks that apply to every PR, such as a green build, with their numbers; leave out if none>
 
-### M1: <behavior someone can check>
+### M1: <the same line as its row>
 
 - **Acceptance criteria**:
   - AC1: <one outcome that is true once this merges, with any limit on it> (<the scope check it meets, e.g. 1.2, or "part of 1.2" if a later milestone finishes it; or the design part, e.g. R5, if the scope has none>)
@@ -22,7 +22,7 @@ needs: [scope](technical-scope.md) · [design](technical-design.md)
 
 ## Order
 
-<why this order, why each milestone that waits has to, and the reason for any preferred order that isn't a dependency>
+<which split, by technical layer or by domain, and why; why this order, why each milestone that waits has to, and the reason for any preferred order that isn't a dependency>
 
 ## Not covered
 
@@ -38,4 +38,4 @@ needs: [scope](technical-scope.md) · [design](technical-design.md)
 
 ## Open questions
 
-- <anything still open, and who decides it>
+- <anything still open, who decides it, and which milestone it must be settled before; M1 for every question in a layer split>

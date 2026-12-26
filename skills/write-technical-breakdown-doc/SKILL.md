@@ -1,11 +1,11 @@
 ---
 name: write-technical-breakdown-doc
-description: Write the technical breakdown doc for a designed change: milestones that are vertical slices, each one PR that delivers a behavior someone can check, in dependency order, with when each can start. Interviews the user, researches the code, and loops a fresh reviewer over the draft before publishing to `.context/plans/`. Use when asked to break a change into milestones, PRs, or phases, or write a breakdown doc.
+description: Write the technical breakdown doc for a designed change: milestones, each one PR, split by technical layer (usually a new feature) or by domain (usually an existing one), in dependency order, with when each can start. Interviews the user, researches the code, and loops a fresh reviewer over the draft before publishing to `.context/plans/`. Use when asked to break a change into milestones, PRs, or phases, or write a breakdown doc.
 ---
 
 # Write technical breakdown doc
 
-Write `.context/plans/<slug>/technical-breakdown.md`: the milestones a change ships in. Each is a vertical slice: one PR that delivers a behavior someone can check and leaves the main branch working. The argument is the request.
+Write `.context/plans/<slug>/technical-breakdown.md`: the milestones a change ships in. Each is one PR that delivers something someone can check and leaves the main branch working. The argument is the request.
 
 ## Before starting
 
@@ -62,13 +62,19 @@ The scope and the code's existing pattern stand in for a skipped design:
 ## Rules
 
 - Don't edit code. Write only under `.context/` and to the pages of published docs, unless the user names another place.
-- Slice by behavior, not by layer. "Add the models" is not a milestone; "users can save a draft" is.
-- The one exception is a `refactor` milestone for behavior-preserving restructuring that the design's Fit section calls for, ahead of the milestones that need it and never folded into a `feat` or `fix` one. Its PR type is `refactor`, and its criteria name the behavior that must stay the same, with no scope check.
+- When a change needs more than one PR, pick the split that fits it:
+  - **By technical layer**, usually for a new feature: entity, database, query, command, use case, API, and so on. Go from the inside out, so each PR builds on the ones before it and users see nothing until the last. Small neighboring layers can share a PR.
+  - **By domain**, usually for an existing feature: one bounded context or sub-domain per PR, through all the layers it touches.
+- A layer milestone still delivers something to check: what the next layer, or a developer calling it, can now do. "Orders can be saved and loaded by ID", not "add the models". Its criteria are often "part of" a scope check that a later milestone finishes.
+- When splitting by layer, settle every layer's open questions, the API's included, before M1 starts: a late answer can mean reworking merged layers. Ask them in the interview. Mark any still open "before M1", and M1 can start "once the open questions are settled".
+- Put restructuring in its own `refactor` milestone, whichever split you use. This is for behavior-preserving restructuring that the design's Fit section calls for, ahead of the milestones that need it and never folded into a `feat` or `fix` one. Its PR type is `refactor`, and its criteria name the behavior that must stay the same, with no scope check.
+- Each PR must be under 1000 changed lines, added plus deleted, tests included. Split a milestone you estimate would reach that. This is a limit, not a target: don't merge milestones to fill it.
 - Each PR costs a review, so don't split a small change just for parallel milestones or the design's release order, such as the server before the web app. Put that order under Order and Risks.
-- When several milestones need a new piece, put it in the first whose behavior uses it.
+- When several milestones need a new piece, put it in its layer's milestone, or in the first that uses it when splitting by domain.
 - **Depends on** names the milestones whose work this one uses. A preferred order is not a dependency; put it under Order.
 - **Can start** tells a team who has to wait, which is less often than Depends on suggests. Use one of:
   - "now": it uses nothing that isn't merged yet.
+  - "once the open questions are settled": only for M1 of a layer split that still has some.
   - "now, merges after M1": it uses something M1 adds whose shape the design already fixes, such as a stored field or a signature, but can be built and tested without M1's code and changes different code.
   - "after M1 merges": it needs M1's code to build or test, or both change the same code, such as one loop, or both add a migration. This holds even when neither depends on the other; Order says why the later one waits.
 - Milestones that each add a line to a shared list, such as a README or a route table, needn't wait. Name the file under Risks.
