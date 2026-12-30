@@ -8,6 +8,7 @@
   - When a function returns a status, let the caller switch on it. Don't wrap both in a `saveOrEnd`.
   - When the second part is just what the first one means, name the whole outcome: `settle`, not `saveSandboxAndStop`.
   - Name a failure handler after its event: `onResumeFailure`, not `resumeLaterOrTimeOut`.
+  - The only exception is a name the library defines: `getOrDefault`, `orElseThrow`. Lookups and test helpers get no pass: `findPlan(strategy, revision)`, not `findOneByStrategyAndRevision`.
 
   Yes, the decision is a value and the action does one job:
 
