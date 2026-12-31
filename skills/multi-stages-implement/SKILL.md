@@ -46,8 +46,7 @@ Each task turns the suite red while it builds and when it breaks code to prove i
 
 **REVIEW** (sub-agent)
 - Have it run the `agent-plugin:code-review` skill on the stage's changes only. Also ask for anything that isn't the stage's type: a behavior change in a `refactor` or `cleanup` stage, or restructuring of untouched code in a `fix` or `feature` stage.
-- Have it address the findings about code the stage changed, undo anything of the wrong type, report what it changed, and list the other findings as Follow-ups, unfixed.
-- After each fix, spawn a new review sub-agent, until one has no findings to address.
+- Have it undo anything of the wrong type. Loop as Review rounds says.
 - If this is the milestone's only stage, skip this review. Have the milestone review also check the stage's type and update the shared docs.
 - Run `agent-plugin:gather-context` again with the same focus so the next stage reads the new code, except after the last stage you'll run.
 
@@ -56,9 +55,22 @@ When the milestone's last stage is done:
 **MILESTONE REVIEW** (sub-agent)
 - Have it run the `agent-plugin:code-review` skill on the whole milestone's changes and do the By hand steps it can.
 - Have it mark each acceptance criterion met, not met, or not checked, with what showed it. Reading the code isn't enough for met. Not met is a finding.
-- Then have it address the findings about code the milestone changed and report what it changed. The rest are Follow-ups. Loop with a new sub-agent until clean.
+- Loop as Review rounds says.
+- If they asked for PRs, rebase onto the PR's base before shipping. If that brings in changes to a rule file or to code the milestone uses, or if the milestone is split into several PRs, run one more round on each PR's diff against its own base.
 - Report the milestone to the user, with any criterion not met or not checked and the By hand steps left for them. If they asked for PRs, ship it with the `agent-plugin:ship-pr` skill and the milestone's PR title.
 - Name the other milestones that can start now, from the breakdown's Can start if there is one. The user can run each in its own session and branch; here, run one at a time. Wait for the user before starting the next.
+
+## Review rounds
+
+Both reviews loop: a sub-agent reviews and fixes, then a new one does the same, until a round is clean.
+
+- Every round is a full review: every `code-review` check, on every file the stage or milestone changed, tests included. Name what the last round changed as something to look at too, never as the limit.
+- Don't tell a reviewer to skip a check, a file, or a kind of finding, such as test tidiness. You may list single findings already settled, each with its place and who settled it: the user, the plan, or an earlier round that showed it wrong.
+- Each round fixes every finding about code the stage or milestone changed, however small. It may leave one only if it shows the finding is wrong, if a later task in the plan does that work (name the task), or if it needs a product decision. The other findings are Follow-ups, unfixed.
+- A bug counts only if normal use can trigger it: something a user would plausibly enter or do, or a record being edited or deleted. A security hole always counts. Far-fetched triggers are Follow-ups, unfixed, and don't stop a round from being clean.
+- Each round reports what it changed, each finding it left with why, and `code-review`'s Checked line.
+- A round is clean when its Checked line covers every check and it had nothing to fix. If the line is missing a check or files, the round doesn't count: run it again.
+- If the third round or a later one finds no bugs, only smaller things, have it fix them and stop there. Say in the output that the last fixes weren't reviewed again.
 
 ## Rules
 
