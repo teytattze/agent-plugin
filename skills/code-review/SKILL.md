@@ -15,6 +15,8 @@ Read the `project-docs` skill first. It says which file owns which rules.
 
 You orchestrate. Spawn every sub-agent below in a single message so they run in parallel; only the Naming discussion comes after. Give each one the diff command from Target, the changed files it covers, and its check's bullets. Each reads its files in full and reports in the Output line format.
 
+Run every check on every changed file, tests included, even on a repeat review or when a caller points you at one area. Don't merge checks or topics into one sub-agent: it finds less in each. Leave a check out only if the user asked for that, and leave out single findings a caller lists as settled. If you can't spawn sub-agents, do the checks yourself, one at a time.
+
 **Correctness** (1 sub-agent)
 - Flag logic errors, unhandled edge cases or errors, and callers the change breaks. Name the input that triggers each.
 
@@ -45,5 +47,7 @@ You orchestrate. Spawn every sub-agent below in a single message so they run in 
 ## Output
 
 Merge your findings with the sub-agents' and drop duplicates: a finding that breaks a written rule goes under Conventions only. One line per finding, grouped under Correctness, Security, Conventions, Simplicity, Naming, and Doc drift. Write each as `file:line`, then the problem, then the fix. Leave out empty groups. If there are no findings, say so in one line.
+
+End with one Checked line: each check that ran, the rule files Conventions covered, and any check or changed file left out, with why.
 
 Report only. Don't edit anything unless the user asks.
